@@ -1,0 +1,103 @@
+Project 4: Building an AI Agent for Complex Biomedical Data Analysis
+
+In this project, you will build an AI agent that automatically analyzes complex biomedical datasets. Unlike the previous projects, this project does not focus on a particular machine learning method. Instead, your goal is to develop an intelligent system that determines an appropriate analysis strategy based on the characteristics of the data and the scientific question.
+
+Given a biomedical dataset and a user objective, your agent should automatically identify the major analytical challenges, select appropriate computational tools, execute the analysis, evaluate the results, and generate a comprehensive analysis report.
+
+Requirements
+
+Task
+
+Your agent should automatically perform the following steps:
+
+    Inspect the dataset and identify its characteristics (e.g., modality, sample size, feature dimension, missing values, batch effects, multimodality, structured vs. unstructured data, etc.).
+    Interpret the user objective.
+    Identify the major analytical challenges.
+    Develop an appropriate analysis plan.
+    Select and execute suitable computational methods.
+    Evaluate the analysis results using appropriate quantitative or qualitative criteria.
+    Generate visualizations and summaries.
+    Produce a final analysis report describing the analysis strategy, findings, and recommendations.
+
+The objective is to build a system that can automatically determine how a complex biomedical dataset should be analyzed rather than following a predefined analysis pipeline.
+
+Datasets
+
+Evaluate your agent on at least two multimodal biomedical datasets. You may use your own data (ideally related to your dissertation), or select from the following publicly available datasets:
+
+    Histopathology images + spatial transcriptomics (STimage-1K4M)
+    Radiology images + text reports (ROCOv2)
+    Single-cell RNA-seq + ATAC-seq (10x Genomics Multiome PBMC)
+    Histopathology images + clinical variables (TCGA-BRCA)
+    Perturbation (scPerturb)
+    CT scans (LIDC-IDRI)
+
+Deliverables
+
+Submit the following materials through Canvas.
+
+    Source code
+
+Your code should execute the complete pipeline with a single command and require minimal manual intervention after providing a dataset and a user objective.
+
+    Generated outputs
+
+For each of the two chosen datasets, your agent should automatically generate:
+
+    an analysis plan,
+    quantitative evaluation results,
+    visualizations,
+    a summary of the selected analytical methods,
+    a final analysis report.
+
+The exact format of these outputs is up to you. The two reports should be named generated_report_1 and generated_report_2.
+
+    Report
+
+Submit a PDF report named report of at most four pages (excluding references and appendices).
+
+Your report should include:
+
+    an overview of your system architecture,
+    how the agent identifies analytical challenges,
+    how the agent selects analysis strategies,
+    the tools or AI models used,
+    experimental results on all datasets,
+    strengths and limitations of your system.
+
+The report should focus on the design and behavior of the AI agent rather than the performance of any individual analysis method.
+
+    Presentation Slides
+
+In addition to the reports, please prepare and submit slides titled presentation for your final 8-minute presentation on Project 4. The slides submitted here will be used for all students, regardless of whether you present on the last day of class 12/1/26 or on exam day 12/8/26 (no changes to slides after this submission deadline on 11/30/26).
+
+ 
+
+Evaluation
+
+Projects will be evaluated based on the following criteria:
+
+    Degree of automation and autonomy of the analysis pipeline.
+    Quality of the analysis strategy developed by the agent.
+    Appropriate selection and integration of analytical methods.
+    Quality of the generated visualizations and interpretations.
+    Robustness on different biomedical datasets.
+    Overall software design and reproducibility.
+
+The emphasis of this project is on building an intelligent biomedical data analysis agent capable of adapting to diverse analytical challenges.
+
+Tools
+
+You may use any publicly available software packages or AI models. Libraries such as PyTorch, TensorFlow, Scanpy, Hugging Face Transformers, OpenAI APIs, Anthropic APIs, LangChain, LangGraph, or other agent frameworks are all acceptable.
+
+You are encouraged, but not required, to reuse or extend components developed in Projects 1–3.
+
+The specific implementation is entirely up to you.
+
+Submission
+
+Due Date: Nov 30, 11:59 PM EST
+
+Late Submission Policy. Late submissions will receive a 20% deduction from the total possible project score for each day (or portion of a day) that the submission is late. Submissions more than five days late will receive no credit.
+
+Submit your report and source code through Canvas.
