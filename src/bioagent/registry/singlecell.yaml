@@ -1,0 +1,221 @@
+- id: qc_metrics
+  module: bioagent.tools.singlecell
+  stage: qc
+  heritage: new
+  goals: {}
+  tasks: []
+  inputs:
+    counts: {types: [counts]}
+  outputs: {scores: scores, table: table}
+  params:
+    nmads: {default: 5.0, type: float, doc: "cells beyond this many MADs (log counts, log features, mito fraction upper tail) are flagged"}
+  requires: []
+  addresses: [qc_outliers, library_size_heterogeneity]
+  transductive: true
+  timeout_s: 300
+  evaluates: [median_total_counts, median_n_features, median_mito_frac, n_outliers, frac_outliers]
+  description: "Per-cell QC of a count modality (library size, detected features, MT- fraction for RNA) with MAD outlier flags and a robust outlier score; use as the mandatory QC gate. Flags only, no cells are removed."
+- id: normalize_hvg
+  module: bioagent.tools.singlecell
+  stage: preprocess
+  heritage: new
+  goals: {structure_discovery: supporting, integration: supporting}
+  tasks: [clustering, modality_fusion, representation_benchmark]
+  inputs:
+    counts: {types: [counts]}
+  outputs: {matrix: matrix}
+  params:
+    n_hvg: {default: 2000, type: int, doc: "number of highly variable genes (Seurat v3 flavour, training cells)"}
+    scale: {default: true, type: bool, doc: "z-score genes with training mean/sd, clip at 10 (dense output)"}
+  requires: [kind:rna_counts]
+  addresses: [library_size_heterogeneity, high_dimensional]
+  timeout_s: 300
+  baseline: true
+  evaluates: [n_hvg]
+  description: "Standard RNA preprocessing: log1p(CP10k), top Seurat-v3 HVGs chosen on training cells, optional z-scaling; feeds pca. RNA only (use tfidf_lsi for ATAC)."
+- id: pca
+  module: bioagent.tools.singlecell
+  stage: represent
+  heritage: dr
+  goals: {structure_discovery: supporting, integration: supporting}
+  tasks: [clustering, representation_benchmark, modality_fusion]
+  inputs:
+    matrix: {types: [matrix]}
+  outputs: {embedding: embedding}
+  params:
+    n_comps: {default: 50, type: int, doc: "number of principal components"}
+  requires: []
+  addresses: [high_dimensional]
+  timeout_s: 300
+  baseline: true
+  evaluates: [n_comps, explained_variance_ratio_sum]
+  description: "PCA fitted on training cells and applied to all cells (sparse input uses implicit centering); the baseline per-modality embedding for kNN graphs and fusion. Linear: misses nonlinear structure."
+- id: tfidf_lsi
+  module: bioagent.tools.singlecell
+  stage: represent
+  heritage: new
+  goals: {structure_discovery: supporting, integration: supporting}
+  tasks: [clustering, representation_benchmark, modality_fusion]
+  inputs:
+    counts: {types: [counts]}
+  outputs: {embedding: embedding}
+  params:
+    n_peaks: {default: 50000, type: int, doc: "keep the most frequently open peaks (training cells)"}
+    n_comps: {default: 50, type: int, doc: "number of LSI components"}
+    drop_first: {default: auto, type: str, doc: "drop LSI component 1: auto (when |r| with log depth > drop_depth_r), true or false"}
+    drop_depth_r: {default: 0.9, type: float, doc: "depth-correlation threshold for drop_first=auto"}
+    scale_components: {default: true, type: bool, doc: "standardize components (Signac RunSVD default)"}
+  requires: [kind:atac_counts]
+  addresses: [high_sparsity, atac_depth_confound]
+  timeout_s: 600
+  baseline: true
+  evaluates: [depth_r_comp1, depth_r_comp2, depth_r_comp3, dropped_comp1, n_comps, n_peaks_used]
+  description: "Signac-style ATAC embedding: binarize, TF-IDF, truncated SVD (fit on training cells); reports each leading component's correlation with log depth and drops component 1 when it is a depth axis. Use for any ATAC/peak counts."
+- id: concat_fusion
+  module: bioagent.tools.singlecell
+  stage: integrate
+  heritage: new
+  goals: {integration: primary, structure_discovery: supporting}
+  tasks: [modality_fusion]
+  inputs:
+    a: {types: [embedding]}
+    b: {types: [embedding]}
+    c: {types: [embedding], optional: true}
+  outputs: {embedding: embedding}
+  params:
+    n_comps: {default: 50, type: int, doc: "PCA components of the concatenated blocks"}
+  requires: [paired]
+  addresses: [paired_multimodal]
+  timeout_s: 300
+  baseline: true
+  evaluates: [n_blocks, n_comps, explained_variance_ratio_sum]
+  description: "Baseline fusion: standardize each modality embedding (training stats), give each block equal total variance, concatenate and PCA. Simple and global: the same modality weighting for every cell."
+- id: wnn
+  module: bioagent.tools.singlecell
+  stage: integrate
+  heritage: new
+  goals: {integration: primary, structure_discovery: supporting}
+  tasks: [modality_fusion]
+  inputs:
+    a: {types: [embedding]}
+    b: {types: [embedding]}
+  outputs: {graph: graph, table: table}
+  params:
+    k: {default: 20, type: int, doc: "neighbours per modality and in the joint graph"}
+    n_multineighbors: {default: 200, type: int, doc: "candidate neighbours per modality (muon)"}
+    l2norm: {default: true, type: bool, doc: "L2-normalize cells before per-modality kNN (muon/Seurat recommendation)"}
+  requires: [paired]
+  addresses: [paired_multimodal]
+  transductive: true
+  timeout_s: 900
+  evaluates: [mean_weight_a, frac_weight_a_gt_half, mean_degree]
+  description: "Weighted nearest neighbours (Hao et al. 2021, muon mu.pp.neighbors) of two modality embeddings, e.g. RNA PCA + ATAC LSI: a joint kNN graph with per-cell modality weights (table). Output is a graph, not an embedding; cluster it with leiden."
+- id: markers
+  module: bioagent.tools.singlecell
+  stage: test
+  heritage: new
+  goals: {differential_characterization: primary}
+  tasks: [group_markers]
+  inputs:
+    counts: {types: [counts]}
+    labels: {types: [labels]}
+  outputs: {table: table}
+  params:
+    n_top: {default: 25, type: int, doc: "markers reported per group"}
+    min_pct: {default: 0.01, type: float, doc: "test features detected in at least this fraction of cells"}
+    max_features: {default: 30000, type: int, doc: "cap on tested features (most detected first; 0 = no cap)"}
+  requires: []
+  addresses: []
+  transductive: true
+  timeout_s: 900
+  evaluates: [n_groups, median_n_sig_markers, n_features_tested]
+  description: "One-vs-rest Wilcoxon markers (scanpy rank_genes_groups) per group on log-normalized RNA, or differential accessibility on binarized ATAC peaks; table of top markers with logFC, adjusted p and detection rates plus a dotplot. Without donors, p-values are descriptive."
+- id: marker_annotation
+  module: bioagent.tools.singlecell
+  stage: annotate
+  heritage: new
+  goals: {prediction_annotation: primary, differential_characterization: supporting}
+  tasks: [marker_annotation]
+  inputs:
+    counts: {types: [counts]}
+    labels: {types: [labels], optional: true}
+  outputs: {labels: labels, table: table}
+  params:
+    panel: {default: pbmc, type: str, doc: "bundled marker panel name (resources/<panel>_markers.yaml) or a YAML path"}
+    min_margin: {default: 0.1, type: float, doc: "minimum score margin over the runner-up sibling to descend the type tree (else keep the coarser type / abstain)"}
+    min_score: {default: 0.0, type: float, doc: "minimum panel score to accept a type"}
+  requires: [kind:rna_counts]
+  addresses: []
+  uses_labels: false
+  transductive: true
+  timeout_s: 600
+  evaluates: [n_types_assigned, abstention_rate, frac_cells_finest_level]
+  description: "Label-free annotation by prior knowledge: scores marker-gene panels (scanpy score_genes) and assigns each cluster (or cell, without labels) by descending a lineage -> subtype tree, abstaining ('unassigned' or the coarser type) when the margin is small. Only as good as the panel for the tissue/species."
+- id: peak_gene_links
+  module: bioagent.tools.singlecell
+  stage: test
+  heritage: new
+  goals: {cross_modal_relation: primary}
+  tasks: [feature_association]
+  inputs:
+    rna: {types: [counts]}
+    atac: {types: [counts]}
+    labels: {types: [labels], optional: true}
+    embedding: {types: [embedding], optional: true}
+  outputs: {table: table}
+  params:
+    genes: {default: null, type: list, doc: "genes to link (list or comma string); default: top markers of `labels`, else top HVGs"}
+    n_genes: {default: 200, type: int, doc: "number of genes when `genes` is not given"}
+    window: {default: 100000, type: int, doc: "max distance (bp) from either end of the gene interval (strand unknown)"}
+    metacell_size: {default: 50, type: int, doc: "cells per k-means metacell (on `embedding`, else an RNA PCA)"}
+    n_null: {default: 1000, type: int, doc: "accessibility-matched peaks on other chromosomes per gene for the empirical null"}
+    fdr: {default: 0.05, type: float, doc: "BH FDR threshold for n_significant"}
+  requires: [intervals, kinds:rna_counts+atac_counts]
+  addresses: [high_sparsity, paired_multimodal]
+  transductive: true
+  timeout_s: 900
+  evaluates: [n_genes_tested, n_pairs_tested, n_significant, frac_positive_among_sig, median_r_sig, median_r_tested, null_median_r, n_metacells]
+  description: "Cis peak-gene links: correlates gene expression with nearby peak accessibility across metacells, with empirical p-values against the same gene's correlation with accessibility-matched peaks on other chromosomes and BH FDR. Correlational; TSS taken as either end of the 10x gene interval."
+- id: graph_compare
+  module: bioagent.tools.singlecell
+  stage: evaluate
+  heritage: new
+  goals: {integration: primary, structure_discovery: supporting}
+  tasks: [modality_fusion, clustering, representation_benchmark]
+  inputs:
+    candidates: {types: [graph, embedding], variadic: true}
+    rna: {types: [embedding], optional: true}
+    atac: {types: [embedding], optional: true}
+    counts: {types: [counts], optional: true}
+  outputs: {}
+  params:
+    k: {default: 15, type: int, doc: "neighbours for embedding candidates, reference kNN sets and top-k comparisons"}
+    resolution: {default: 1.0, type: float, doc: "Leiden resolution for the stability and coherence metrics"}
+    n_subsamples: {default: 3, type: int, doc: "random subsamples for stability_ari"}
+    subsample_frac: {default: 0.8, type: float, doc: "fraction of cells per subsample"}
+    panel: {default: pbmc, type: str, doc: "marker panel for marker_coherence (needs `counts`)"}
+  requires: []
+  addresses: [paired_multimodal]
+  uses_labels: false
+  transductive: true
+  timeout_s: 1200
+  evaluates: [stability_ari, modality_agreement_rna, modality_agreement_atac, balanced_agreement, heldout_r2_rna, heldout_r2_atac, heldout_modality_r2, marker_coherence]
+  description: "Label-free comparison of joint graphs/embeddings: Leiden subsample stability, neighbour agreement with each modality's own kNN (balanced = min), held-out prediction of each modality embedding from graph neighbours, and marker-panel coherence of clusters. Selects fusion methods without reference labels."
+- id: label_audit
+  module: bioagent.tools.singlecell
+  stage: describe
+  heritage: new
+  goals: {prediction_annotation: supporting, structure_discovery: supporting}
+  tasks: [marker_annotation, clustering]
+  inputs:
+    labels: {types: [labels]}
+  outputs: {}
+  params:
+    panel: {default: pbmc, type: str, doc: "panel whose type tree and aliases harmonize annotation names"}
+  requires: [labels]
+  addresses: []
+  uses_labels: true
+  transductive: true
+  timeout_s: 300
+  evaluates: [ari, nmi, n_matched, n_unmatched, abstention_rate, accuracy, accuracy_exact, accuracy_lineage, n_reference_unmapped]
+  description: "Audit of clusters or annotations against the reference labels: ARI/NMI, and for annotations accuracy after harmonizing names onto the panel tree, plus abstention rate and a contingency heatmap. Reporting only, never for selection."

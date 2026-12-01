@@ -1,0 +1,102 @@
+# Human PBMC marker panel used by `marker_annotation`, `graph_compare` (marker coherence) and
+# `label_audit` (name harmonization).
+#
+# Types form a tree through `parent`: roots are lineages, children refine them. Annotation descends
+# the tree and stops (keeps the coarser label) when the score margin between siblings is small.
+# `aliases` are token sets used to harmonize other label vocabularies with this one: a label matches
+# an alias when every alias token appears among the label's tokens (lower case, split on
+# non-alphanumerics); the longest matching alias wins, ties go to the deeper type.
+#
+# Markers are well-established canonical genes (Azimuth PBMC reference / Hao et al. 2021,
+# Seurat PBMC tutorials, CellTypist immune encyclopaedia). Gene symbols are HGNC (10x GRCh38).
+name: pbmc
+species: human
+source: "canonical PBMC markers (Azimuth PBMC level 1/2, Seurat PBMC3k guided clustering, CellTypist)"
+types:
+  # ------------------------------------------------------------------ T lineage
+  - name: T
+    markers: [CD3E, CD3D, CD3G, TRAC, TRBC2, CD247]
+    aliases: [t, t cell, t cells, tcell]
+  - name: CD4 T
+    parent: T
+    markers: [CD4, CD40LG, IL7R, MAL, CD28]
+    aliases: [cd4, cd4 t, cd4+ t]
+  - name: CD4 naive T
+    parent: CD4 T
+    markers: [CCR7, LEF1, TCF7, SELL, NOSIP, PRKCA]
+    aliases: [cd4 naive, naive cd4]
+  - name: CD4 memory T
+    parent: CD4 T
+    markers: [S100A4, ANXA1, AQP3, ITGB1, IL32, KLRB1, GPR183]
+    aliases: [cd4 memory, memory cd4, cd4 tcm, cd4 tem, cd4 ctl, cd4 effector, cd4 central memory,
+              cd4 effector memory]
+  - name: Treg
+    parent: CD4 T
+    markers: [FOXP3, IL2RA, CTLA4, RTKN2, TIGIT]
+    aliases: [treg, tregs, regulatory t]
+  - name: CD8 T
+    parent: T
+    markers: [CD8A, CD8B]
+    aliases: [cd8, cd8 t, cd8+ t]
+  - name: CD8 naive T
+    parent: CD8 T
+    markers: [CCR7, LEF1, SELL, TCF7, NELL2]
+    aliases: [cd8 naive, naive cd8]
+  - name: CD8 memory T
+    parent: CD8 T
+    markers: [GZMK, GZMH, CCL5, NKG7, GZMA, CST7]
+    aliases: [cd8 memory, memory cd8, cd8 tem, cd8 tcm, cd8 effector, cd8 ctl, cd8 effector memory]
+  - name: MAIT
+    parent: T
+    markers: [SLC4A10, TRAV1-2, KLRB1, NCR3, ZBTB16]
+    aliases: [mait, mucosal associated invariant]
+  - name: gdT
+    parent: T
+    markers: [TRDC, TRGC1, TRGC2, TRDV2, TRGV9]
+    aliases: [gdt, gd t, gamma delta, tgd]
+  # ------------------------------------------------------------------ NK
+  - name: NK
+    # NK-restricted genes first; shared cytotoxic genes (NKG7, PRF1, GZMB) are left out so that
+    # cytotoxic CD8 / MAIT cells, which also express them, are not pulled to NK
+    markers: [KLRF1, NCAM1, SH2D1B, NCR1, TYROBP, FCER1G, GNLY]
+    aliases: [nk, nk cell, nk cells, natural killer]
+  # ------------------------------------------------------------------ B lineage
+  - name: B
+    markers: [MS4A1, CD79A, CD79B, BANK1, CD19, PAX5]
+    aliases: [b, b cell, b cells, bcell]
+  - name: B naive
+    parent: B
+    markers: [TCL1A, IGHD, FCER2, IL4R, PLPP5]
+    aliases: [naive b, b naive]
+  - name: B memory
+    parent: B
+    markers: [CD27, AIM2, TNFRSF13B, SSPN, COCH, TEX9]
+    aliases: [memory b, b memory]
+  - name: Plasma
+    markers: [MZB1, JCHAIN, TNFRSF17, PRDM1, XBP1, IGHG1]
+    aliases: [plasma, plasmablast, plasma cell, plasma cells, plasmablasts]
+  # ------------------------------------------------------------------ myeloid
+  - name: Monocyte
+    markers: [LYZ, FCN1, S100A8, S100A9, CTSS, MNDA]
+    aliases: [mono, monocyte, monocytes]
+  - name: CD14 mono
+    parent: Monocyte
+    markers: [CD14, VCAN, S100A12, CSF3R]
+    aliases: [cd14 mono, cd14 monocyte, cd14 monocytes, classical monocyte]
+  - name: CD16 mono
+    parent: Monocyte
+    markers: [FCGR3A, MS4A7, CDKN1C, RHOC, HES4]
+    aliases: [cd16 mono, cd16 monocyte, cd16 monocytes, non classical monocyte, nonclassical monocyte]
+  - name: cDC
+    markers: [FCER1A, CD1C, CLEC10A, CLEC9A, HLA-DQA1]
+    aliases: [cdc, cdc1, cdc2, conventional dendritic, myeloid dendritic, mdc]
+  - name: pDC
+    markers: [LILRA4, CLEC4C, IL3RA, SERPINF1, PTCRA, PLD4]
+    aliases: [pdc, plasmacytoid dendritic]
+  # ------------------------------------------------------------------ other
+  - name: Platelet
+    markers: [PPBP, PF4, GP9, ITGA2B, TUBB1, GNG11]
+    aliases: [platelet, platelets, megakaryocyte, megakaryocytes, mk]
+  - name: HSPC
+    markers: [CD34, SPINK2, PRSS57, CRHBP, SMIM24]
+    aliases: [hspc, hsc, progenitor, stem]
