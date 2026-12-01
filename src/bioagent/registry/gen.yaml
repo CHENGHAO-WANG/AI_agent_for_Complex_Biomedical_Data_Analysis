@@ -1,0 +1,246 @@
+# Generative-model tools ported from genagent (heritage gen). Vector models run on low-dimensional
+# embeddings (<= 1024 dims, flows <= 256); scVI / scANVI run on raw RNA counts (top-n HVGs chosen on
+# training cells). Atypicality scorers report a synthetic stress test (stress_auroc), compared across
+# scorers by the runner's step_metrics comparator.
+
+# ------------------------------------------------------------------ encoders
+- id: scvi_encode
+  module: bioagent.tools.gen
+  stage: represent
+  heritage: gen
+  goals: {structure_discovery: supporting, integration: supporting}
+  tasks: [representation_benchmark, clustering]
+  inputs:
+    counts: {types: [counts]}
+  outputs: {embedding: embedding, scores: scores}
+  params:
+    n_hvg: {default: 2000, type: int, doc: "highly variable genes (selected on training cells) the model sees"}
+    n_latent: {default: 10, type: int, doc: "latent dimensions"}
+    max_epochs: {default: 200, type: int, doc: "maximum training epochs (early stopping on 10% of training cells; capped by the step deadline)"}
+    per_count: {default: false, type: bool, doc: "divide the reconstruction NLL score by the cell's total counts"}
+  requires: ["kind:rna_counts"]
+  addresses: [high_sparsity]
+  gpu: true
+  timeout_s: 900
+  evaluates: [epochs_run, elbo_validation_final, recon_nll_library_spearman, n_hvg]
+  description: "scVI (scvi-tools) on raw RNA counts: negative-binomial VAE with library-size handling, fitted on training cells. Outputs the latent embedding (posterior mean) for all cells plus a per-cell reconstruction negative log-likelihood (scores). The standard learned representation for scRNA counts; RNA only (not ATAC). Caveat: the NLL score is confounded with library size (check recon_nll_library_spearman; per_count=true reverses rather than removes the dependence)."
+- id: ppca_encode
+  module: bioagent.tools.gen
+  stage: represent
+  heritage: gen
+  goals: {structure_discovery: supporting, integration: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding]}
+  outputs: {embedding: embedding}
+  params:
+    n_components: {default: 10, type: int, doc: "latent dimensions"}
+  timeout_s: 120
+  baseline: true
+  evaluates: [explained_variance_ratio, noise_variance, n_components]
+  description: "Probabilistic PCA (closed form) on an embedding, fitted on training rows; returns the posterior-mean latent. Linear baseline for learned latent spaces; essentially PCA with shrinkage, so on a PCA input it adds little beyond truncation."
+- id: cvae_encode
+  module: bioagent.tools.gen
+  stage: represent
+  heritage: gen
+  goals: {structure_discovery: supporting, integration: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding]}
+  outputs: {embedding: embedding}
+  params:
+    latent_dim: {default: 10, type: int, doc: "latent dimensions"}
+    epochs: {default: 200, type: int, doc: "maximum epochs (best checkpoint on 10% of training rows)"}
+    width: {default: 128, type: int, doc: "hidden layer width"}
+    beta: {default: 1.0, type: float, doc: "KL weight (beta-VAE)"}
+  gpu: true
+  timeout_s: 600
+  evaluates: [epochs_run, best_holdout_neg_elbo, active_latent_dims]
+  description: "Unconditional VAE (Gaussian likelihood, KL warm-up) on a standardized embedding, fitted on training rows; returns the posterior-mean latent. A non-linear compression of an existing embedding (e.g. PCA-50 or CLIP vectors) to fewer dimensions. Caveat: latent dimensions can collapse (see active_latent_dims); on small n it rarely beats PCA."
+- id: gplvm_encode
+  module: bioagent.tools.gen
+  stage: represent
+  heritage: gen
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding]}
+  outputs: {embedding: embedding}
+  params:
+    latent_dim: {default: 5, type: int, doc: "latent dimensions"}
+    n_inducing: {default: 64, type: int, doc: "inducing points per output GP"}
+    epochs: {default: 100, type: int, doc: "maximum epochs"}
+    max_points: {default: 5000, type: int, doc: "training rows used (random subsample; <= 20000); the amortized encoder maps all samples"}
+  addresses: [small_n]
+  gpu: true
+  timeout_s: 900
+  evaluates: [epochs_run, points_used, final_neg_elbo_per_point]
+  description: "Amortized Bayesian GPLVM (GPyTorch sparse variational GPs + MLP encoder) on an embedding of <= 512 dims, trained on a subsample of training rows; returns a smooth low-dimensional latent. Suited to small or moderate n and to gradients/trajectories; slower than PCA/VAE and limited by the subsample."
+
+# ------------------------------------------------------------------ atypicality scorers
+- id: ppca_score
+  module: bioagent.tools.gen
+  stage: score
+  heritage: gen
+  goals: {atypicality: primary}
+  tasks: [unusual_content]
+  inputs:
+    embedding: {types: [embedding]}
+    qc: {types: [scores], optional: true}
+  outputs: {scores: scores}
+  params:
+    n_components: {default: 10, type: int, doc: "PPCA latent dimensions"}
+    stress_frac: {default: 0.05, type: float, doc: "stress-test samples injected, as a fraction of the held-out set"}
+  addresses: [qc_outliers]
+  timeout_s: 120
+  baseline: true
+  evaluates: [stress_auroc, train_vs_heldout_auroc, qc_spearman, explained_variance_ratio]
+  description: "Atypicality = negative log-likelihood under probabilistic PCA fitted on training rows (exact Gaussian likelihood); scores all samples. Fast baseline for unusual-sample ranking. Reports a synthetic stress test (stress_auroc: feature-wise permuted held-out rows injected as off-manifold samples) and qc_spearman when a QC score is wired to `qc`. Caveat: Gaussian, so on decorrelated inputs such as PCA coordinates the stress test is near 0.5 by construction."
+- id: flow_score
+  module: bioagent.tools.gen
+  stage: score
+  heritage: gen
+  goals: {atypicality: primary}
+  tasks: [unusual_content]
+  inputs:
+    embedding: {types: [embedding]}
+    qc: {types: [scores], optional: true}
+  outputs: {scores: scores}
+  params:
+    epochs: {default: 200, type: int, doc: "maximum epochs (best checkpoint on 10% of training rows)"}
+    transforms: {default: 4, type: int, doc: "spline coupling transforms"}
+    hidden: {default: 128, type: int, doc: "hidden width of the transform networks"}
+    stress_frac: {default: 0.05, type: float, doc: "stress-test samples injected, as a fraction of the held-out set"}
+  addresses: [qc_outliers]
+  gpu: true
+  timeout_s: 600
+  evaluates: [stress_auroc, train_vs_heldout_auroc, qc_spearman, best_holdout_nll]
+  description: "Atypicality = negative log-likelihood under a neural spline flow (zuko NSF) fitted on training rows of an embedding (<= 256 dims). Exact non-Gaussian density; captures non-linear dependence, so it usually wins the stress test over PPCA. Caveat: overfits small n (watch train_vs_heldout_auroc > 0.6) and needs a few minutes on large sets."
+- id: vae_score
+  module: bioagent.tools.gen
+  stage: score
+  heritage: gen
+  goals: {atypicality: primary}
+  tasks: [unusual_content]
+  inputs:
+    embedding: {types: [embedding]}
+    qc: {types: [scores], optional: true}
+  outputs: {scores: scores}
+  params:
+    latent_dim: {default: 10, type: int, doc: "latent dimensions"}
+    epochs: {default: 200, type: int, doc: "maximum epochs (best checkpoint on 10% of training rows)"}
+    width: {default: 128, type: int, doc: "hidden width"}
+    stress_frac: {default: 0.05, type: float, doc: "stress-test samples injected, as a fraction of the held-out set"}
+  addresses: [qc_outliers]
+  gpu: true
+  timeout_s: 600
+  evaluates: [stress_auroc, train_vs_heldout_auroc, qc_spearman, best_holdout_neg_elbo]
+  description: "Atypicality = negative ELBO (8-sample Monte Carlo) of a VAE fitted on training rows of an embedding. A likelihood bound, not an exact likelihood; cheaper to scale than the flow. Caveat: the bound's slack varies between samples, so rankings are noisier than an exact likelihood."
+- id: knn_score
+  module: bioagent.tools.gen
+  stage: score
+  heritage: new
+  goals: {atypicality: primary}
+  tasks: [unusual_content]
+  inputs:
+    embedding: {types: [embedding]}
+    qc: {types: [scores], optional: true}
+  outputs: {scores: scores}
+  params:
+    k: {default: 10, type: int, doc: "nearest training neighbours averaged"}
+    standardize: {default: false, type: bool, doc: "standardize dimensions (training statistics) before distances"}
+    stress_frac: {default: 0.05, type: float, doc: "stress-test samples injected, as a fraction of the held-out set"}
+  addresses: [qc_outliers]
+  timeout_s: 300
+  baseline: true
+  evaluates: [stress_auroc, train_vs_heldout_auroc, qc_spearman]
+  description: "Label-free baseline: atypicality = mean distance to the k nearest training samples (training samples exclude themselves); scikit-learn only. Model-free reference every learned scorer should beat on stress_auroc. Caveat: depends on the embedding's scale and local density, so members of small populations score high."
+- id: scvi_score
+  module: bioagent.tools.gen
+  stage: score
+  heritage: gen
+  goals: {atypicality: primary}
+  tasks: [unusual_content]
+  inputs:
+    counts: {types: [counts]}
+    qc: {types: [scores], optional: true}
+  outputs: {scores: scores}
+  params:
+    n_hvg: {default: 2000, type: int, doc: "highly variable genes (selected on training cells)"}
+    n_latent: {default: 10, type: int, doc: "latent dimensions"}
+    max_epochs: {default: 200, type: int, doc: "maximum epochs (early stopping; capped by the step deadline)"}
+    per_count: {default: false, type: bool, doc: "divide the NLL by the cell's total counts"}
+    stress_frac: {default: 0.05, type: float, doc: "stress-test samples injected, as a fraction of the held-out set"}
+  requires: ["kind:rna_counts"]
+  addresses: [qc_outliers, high_sparsity]
+  gpu: true
+  timeout_s: 900
+  evaluates: [stress_auroc, train_vs_heldout_auroc, qc_spearman, recon_nll_library_spearman, elbo_validation_final]
+  description: "Atypicality of cells = scVI reconstruction negative log-likelihood of their raw RNA counts (negative binomial at the posterior-mean latent), model fitted on training cells. The count-level scorer for scRNA; stress test injects gene-wise permuted held-out cells. Caveat: the score is confounded with library size in both forms (PBMC: raw NLL Spearman +0.85 with total counts, per_count -0.76); read it with recon_nll_library_spearman and qc_spearman against a QC score."
+
+# ------------------------------------------------------------------ label transfer
+- id: scanvi_transfer
+  module: bioagent.tools.gen
+  stage: predict
+  heritage: gen
+  goals: {prediction_annotation: primary}
+  tasks: [label_transfer]
+  inputs:
+    counts: {types: [counts]}
+  outputs: {labels: labels, embedding: embedding}
+  params:
+    n_hvg: {default: 2000, type: int, doc: "highly variable genes (selected on training cells)"}
+    n_latent: {default: 10, type: int, doc: "latent dimensions"}
+    max_epochs: {default: 200, type: int, doc: "scVI pre-training epochs (60% of the time budget)"}
+    scanvi_epochs: {default: 50, type: int, doc: "scANVI fine-tuning epochs"}
+  requires: ["kind:rna_counts", labels]
+  addresses: [class_imbalance, high_sparsity]
+  uses_labels: true
+  transductive: true
+  gpu: true
+  timeout_s: 1200
+  evaluates: [val_macro_f1, val_accuracy, test_macro_f1, test_accuracy, train_accuracy]
+  description: "scANVI label transfer on raw RNA counts: scVI pre-training, then semi-supervised scANVI with training-split labels only (validation/test cells included unlabeled, so it is transductive without label leakage). Predicts a label for every cell and returns scANVI's latent. Use for label transfer / annotation of scRNA; caveat: rare classes with few training cells are often absorbed into neighbours (compare macro-F1 with accuracy)."
+
+# ------------------------------------------------------------------ generation
+- id: augment_ablation
+  module: bioagent.tools.gen
+  stage: generate
+  heritage: gen
+  goals: {controlled_synthesis: primary}
+  tasks: [augmentation_utility]
+  inputs:
+    embedding: {types: [embedding]}
+  outputs: {table: table}
+  params:
+    generator: {default: cvae, type: str, doc: "cvae | ctgan | tvae | gan | ddpm | flow | ppca (tvae is fitted per target class; the others are class-conditional)"}
+    minority_frac: {default: 0.05, type: float, doc: "target classes: training frequency below this fraction"}
+    target_classes: {default: "", type: str, doc: "comma-separated class names overriding minority_frac"}
+    max_synthetic_per_real: {default: 5.0, type: float, doc: "cap on synthetic:real samples per target class (fill target = max(median class size, minority_frac * n_train))"}
+    n_per_class: {default: 0, type: int, doc: "synthetic samples per target class; 0 = automatic fill (see max_synthetic_per_real)"}
+    n_seeds: {default: 3, type: int, doc: "generator seeds (refit per seed)"}
+    epochs: {default: 0, type: int, doc: "generator epochs; 0 = generator default"}
+  requires: [labels]
+  addresses: [class_imbalance, rare_classes]
+  uses_labels: true
+  gpu: true
+  timeout_s: 1500
+  evaluates: [delta_macro_f1_mean, delta_macro_f1_sd, delta_minority_f1_mean, delta_minority_f1_sd, val_macro_f1_real, val_macro_f1_class_weighted, synthetic_mmd_mean, real_mmd_reference_mean, synthetic_c2st_auroc_mean]
+  description: "Augmentation utility experiment on an embedding: fits a generator (cvae, ctgan, tvae, gan = WGAN-GP, ddpm, flow, ppca) on training rows, synthesizes samples for minority classes, and compares a logistic-regression classifier trained on real vs real+synthetic training data on the validation split (macro-F1 and minority-class F1 deltas, mean and sd over seeds), with a class-weighted arm as non-generative reference and per-class fidelity (MMD vs a real-vs-real reference, classifier two-sample AUROC). Caveat: gains in an embedding space need not transfer to raw data; very rare classes give unstable F1."
+- id: synthesize
+  module: bioagent.tools.gen
+  stage: generate
+  heritage: gen
+  goals: {controlled_synthesis: primary}
+  tasks: [synthesis_fidelity]
+  inputs:
+    embedding: {types: [embedding]}
+  outputs: {table: table}
+  params:
+    generator: {default: cvae, type: str, doc: "cvae | ctgan | tvae | gan | ddpm | flow | ppca"}
+    n: {default: 0, type: int, doc: "samples to generate; 0 = number of training rows"}
+    epochs: {default: 0, type: int, doc: "generator epochs; 0 = generator default"}
+  gpu: true
+  timeout_s: 900
+  evaluates: [mmd, mmd_real_reference, c2st_auroc, precision, recall, density, coverage, dcr_ratio]
+  description: "Unconditional synthesis in an embedding space with one generator (cvae, ctgan, tvae, gan = WGAN-GP, ddpm, flow, ppca), fitted on training rows; label-free. Reports fidelity against held-out real samples (MMD with a real-vs-real reference, classifier two-sample AUROC, k-NN precision/recall/density/coverage, distance-to-closest-record ratio for memorization), a PCA overlay, and saves the samples to artifacts/<step>_synthetic.npy. Caveat: synthetic embeddings are not decoded back to raw data; ctgan/tvae target mixed-type tables and fit continuous embeddings poorly (1,500-sample 40-d check: c2st_auroc ctgan 0.99, tvae 0.84, vs 0.46-0.71 for ddpm/cvae/flow/ppca/gan)."
