@@ -1,0 +1,28 @@
+[
+  {
+    "step": "revision",
+    "decision": "Revision round spent on an execution error (disc_cmp higher_is_better format); no results-driven revision",
+    "rationale": "Weak criterion alignment_beats_frozen reflects contrastive heads never lowering validation InfoNCE (best_epoch 0), so frozen BiomedCLIP is a genuine negative result with a baseline, not a fixable tool error; retuning would chase a number on the same evidence",
+    "evidence": {
+      "ctr.best_epoch": 0,
+      "ctr.val_loss_init": 1.5234,
+      "cmp.retr.frozen.mean_r10": 0.9344,
+      "cmp.retr.cca.mean_r10": 0.8894
+    },
+    "time": "2026-11-30 22:57:56"
+  },
+  {
+    "step": "interpretation",
+    "decision": "Accept frozen BiomedCLIP for retrieval, modality classification and discordance ranking (baseline kept in all three comparisons); claim image clusters follow modality and anatomy",
+    "rationale": "CCA lowered validation mean R@10, contrastive heads were identical to frozen; image-only feature sets tied within margin; clusters reach NMI vs modality labels well above target and are enriched for modality/anatomy terms",
+    "evidence": {
+      "rtest.mean_r10": 0.917,
+      "cls_final.test_macro_f1": 0.9197,
+      "audit.nmi": 0.6702,
+      "agree.nmi": 0.3608,
+      "disc_frozen.stress_auroc": 0.9954,
+      "dups.test_near_dup_frac": 0.018
+    },
+    "time": "2026-11-30 22:58:01"
+  }
+]

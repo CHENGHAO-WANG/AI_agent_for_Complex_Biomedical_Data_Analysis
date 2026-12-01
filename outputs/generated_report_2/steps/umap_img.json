@@ -1,0 +1,32 @@
+{
+  "id": "umap_img",
+  "kind": "step",
+  "tool": "umap",
+  "params": {},
+  "inputs": {
+    "embedding": "enc.image"
+  },
+  "started": "21:59:17",
+  "status": "ok",
+  "seconds": 59.4,
+  "outputs": {
+    "viz2d": {
+      "type": "viz2d",
+      "shape": [
+        7800,
+        2
+      ],
+      "modality": "image",
+      "method": "umap"
+    }
+  },
+  "metrics": {
+    "seconds": 56.493,
+    "n_neighbors": 15
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "UMAP: inter-cluster distances and cluster sizes are not metric; read neighbourhoods, not gaps or areas."
+  ]
+}

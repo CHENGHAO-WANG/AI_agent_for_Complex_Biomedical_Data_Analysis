@@ -1,0 +1,227 @@
+{
+  "dataset": "roco",
+  "n_samples": 7800,
+  "paired": true,
+  "split_sizes": {
+    "train": 6000,
+    "val": 800,
+    "test": 1000
+  },
+  "modalities": {
+    "image": {
+      "kind": "image",
+      "n_images": 7800,
+      "example_sizes_wh": [
+        [
+          233,
+          256
+        ],
+        [
+          256,
+          187
+        ],
+        [
+          256,
+          188
+        ]
+      ]
+    },
+    "text": {
+      "kind": "text",
+      "n_texts": 7800,
+      "words_median": 17.0,
+      "words_q95": 48.0,
+      "examples": [
+        "Head CT demonstrating left parotiditis.",
+        "Acquired renal cysts in end-stage renal failure: 16-year-old girl with Alport syndrome and peritoneal dialysis from the age of 2\u00a0years",
+        "Computed tomography of the chest showing the right breast nodule with irregular margins"
+      ]
+    }
+  },
+  "meta": {
+    "source": "huggingface.co/datasets/eltorio/ROCOv2-radiology (shards {'train': ['train-00000-of-00027', 'train-00001-of-00027', 'train-00002-of-00027'], 'val': ['validation-00000-of-00006'], 'test': ['test-00000-of-00006']})",
+    "labels_source": "imaging modality from the curated ROCOv2 modality CUIs",
+    "pretraining_overlap": "BiomedCLIP was pretrained on PMC-15M figure-caption pairs; ROCOv2 is built from PMC figures, so some pairs may have been seen in pretraining",
+    "subset": {
+      "train": 6000,
+      "val": 800,
+      "test": 1000
+    }
+  },
+  "labeled": true,
+  "label_column": "imaging_modality",
+  "n_classes": 6,
+  "class_counts_train": {
+    "CT": 2070,
+    "X-ray": 1692,
+    "MRI": 974,
+    "Ultrasound": 833,
+    "Angiography": 400,
+    "PET": 31
+  },
+  "imbalance_ratio_max_over_min": 66.77,
+  "other_obs_columns": [
+    "cuis"
+  ],
+  "has_foreground_background": false,
+  "has_coordinates": false,
+  "facts": {
+    "kinds": [
+      "image",
+      "text"
+    ],
+    "paired": true,
+    "labels": true,
+    "batch": false,
+    "groups": false,
+    "intervals": false,
+    "gpu": true,
+    "n_samples": 7800
+  },
+  "n_modalities": 2,
+  "n_batches": 1,
+  "label_in_text_fraction": 0.6277,
+  "n_rare_classes": 0,
+  "challenges": [
+    {
+      "id": "unstructured_modality__image",
+      "kind": "unstructured_modality",
+      "severity": "medium",
+      "evidence": [
+        {
+          "key": "profile.modalities.image.kind",
+          "value": "image",
+          "threshold": "image|text"
+        }
+      ],
+      "implication": "image is raw image data: analyse it through a pretrained encoder's embeddings; generative and density models run on those embeddings, never on pixels.",
+      "remedies": [
+        "clip_encode"
+      ],
+      "modality": "image",
+      "value": "image"
+    },
+    {
+      "id": "unstructured_modality__text",
+      "kind": "unstructured_modality",
+      "severity": "medium",
+      "evidence": [
+        {
+          "key": "profile.modalities.text.kind",
+          "value": "text",
+          "threshold": "image|text"
+        }
+      ],
+      "implication": "text is raw text data: analyse it through a pretrained encoder's embeddings; generative and density models run on those embeddings, never on pixels.",
+      "remedies": [
+        "clip_encode"
+      ],
+      "modality": "text",
+      "value": "text"
+    },
+    {
+      "id": "paired_multimodal",
+      "kind": "paired_multimodal",
+      "severity": "info",
+      "evidence": [
+        {
+          "key": "profile.n_modalities",
+          "value": 2,
+          "threshold": 2
+        }
+      ],
+      "implication": "Modalities are measured on the same samples: integration can be compared against each single modality, and pairing gives free ground truth for cross-modal retrieval and discordance.",
+      "remedies": [
+        "concat_fusion",
+        "wnn",
+        "cca_align",
+        "contrastive_align",
+        "graph_compare",
+        "retrieval_compare"
+      ],
+      "value": 2
+    },
+    {
+      "id": "single_batch",
+      "kind": "single_batch",
+      "severity": "info",
+      "evidence": [
+        {
+          "key": "profile.n_batches",
+          "value": 1,
+          "threshold": 1
+        }
+      ],
+      "implication": "No batch/donor structure is recorded: batch harmonization is not applicable and batch effects are not assessable (not shown to be absent); per-sample tests treat samples from one source as replicates, so p-values are descriptive only.",
+      "remedies": [],
+      "value": 1
+    },
+    {
+      "id": "class_imbalance",
+      "kind": "class_imbalance",
+      "severity": "medium",
+      "evidence": [
+        {
+          "key": "profile.imbalance_ratio_max_over_min",
+          "value": 66.77,
+          "threshold": 10
+        }
+      ],
+      "implication": "Classes are strongly imbalanced: report macro-F1 / balanced accuracy and per-class F1; consider class weights; augmentation only as a pre-registered ablation.",
+      "remedies": [
+        "classify",
+        "augment_ablation"
+      ],
+      "value": 66.77
+    },
+    {
+      "id": "label_text_leakage",
+      "kind": "label_text_leakage",
+      "severity": "high",
+      "evidence": [
+        {
+          "key": "profile.label_in_text_fraction",
+          "value": 0.6277,
+          "threshold": 0.3
+        }
+      ],
+      "implication": "The label name appears in many texts: predicting the label from text measures keyword detection. Predict from the other modality only, and never select clusters on text before testing text terms.",
+      "remedies": [
+        "classify (image view only)"
+      ],
+      "value": 0.6277
+    },
+    {
+      "id": "reference_labels_available",
+      "kind": "reference_labels_available",
+      "severity": "info",
+      "evidence": [
+        {
+          "key": "profile.n_classes",
+          "value": 6,
+          "threshold": ">0"
+        }
+      ],
+      "implication": "Reference labels (imaging_modality) exist. They are audit-only: never used to choose methods in unsupervised goals; prediction tasks fit on the training split only.",
+      "remedies": [
+        "label_audit"
+      ],
+      "value": 6
+    },
+    {
+      "id": "pretraining_overlap",
+      "kind": "pretraining_overlap",
+      "severity": "medium",
+      "evidence": [
+        {
+          "key": "profile.meta.pretraining_overlap",
+          "value": "BiomedCLIP was pretrained on PMC-15M figure-caption pairs; ROCOv2 is built from PMC figures, so some pairs may have been seen in pretraining",
+          "threshold": ""
+        }
+      ],
+      "implication": "The pretrained encoder may have seen these samples: frozen-encoder results can be optimistic; report it as a limitation.",
+      "remedies": [],
+      "value": "BiomedCLIP was pretrained on PMC-15M figure-caption pairs; ROCOv2 is built from PMC figures, so some pairs may have been seen in pretraining"
+    }
+  ]
+}

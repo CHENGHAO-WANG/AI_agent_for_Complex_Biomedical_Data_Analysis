@@ -1,0 +1,199 @@
+{
+  "retr": {
+    "id": "retr",
+    "status": "ok",
+    "serves": "cross_modal_relation/instance_retrieval",
+    "evaluator": "retrieval_compare",
+    "candidates": {
+      "frozen": "enc.paired_embedding",
+      "cca": "cca",
+      "contrastive": "ctr"
+    },
+    "baseline": "frozen",
+    "per_candidate": {
+      "frozen": {
+        "i2t_r1": 0.5513,
+        "t2i_r1": 0.6025,
+        "i2t_r5": 0.87,
+        "t2i_r5": 0.8762,
+        "i2t_r10": 0.93,
+        "t2i_r10": 0.9387,
+        "mean_r10": 0.9344,
+        "median_rank": 1.0
+      },
+      "cca": {
+        "i2t_r1": 0.465,
+        "t2i_r1": 0.4913,
+        "i2t_r5": 0.7975,
+        "t2i_r5": 0.8075,
+        "i2t_r10": 0.8838,
+        "t2i_r10": 0.895,
+        "mean_r10": 0.8894,
+        "median_rank": 2.0
+      },
+      "contrastive": {
+        "i2t_r1": 0.5513,
+        "t2i_r1": 0.6025,
+        "i2t_r5": 0.87,
+        "t2i_r5": 0.8762,
+        "i2t_r10": 0.93,
+        "t2i_r10": 0.9387,
+        "mean_r10": 0.9344,
+        "median_rank": 1.0
+      }
+    },
+    "higher_is_better": {
+      "i2t_r1": true,
+      "i2t_r5": true,
+      "i2t_r10": true,
+      "t2i_r1": true,
+      "t2i_r5": true,
+      "t2i_r10": true,
+      "mean_r10": true,
+      "median_rank": false
+    },
+    "extra": {
+      "n_pairs": 800,
+      "random_r1": 0.0013,
+      "random_r5": 0.0063,
+      "random_r10": 0.0125
+    },
+    "failed_candidates": [],
+    "figures": [
+      "figures/cmp__retr__recall_curves.png"
+    ],
+    "notes": [
+      "BiomedCLIP was pretrained on PMC-15M figure-caption pairs from PubMed Central, the same source ROCO/ROCOv2 is drawn from; some evaluation pairs may have been seen in pretraining, so absolute retrieval numbers are optimistic relative to unseen data."
+    ],
+    "selected": "frozen",
+    "reason": "no challenger beat the baseline frozen on at least 2 of 3 metrics by more than the margin 0.02; the baseline is kept",
+    "vs_baseline": {
+      "cca": {
+        "wins": 0,
+        "losses": 3,
+        "mean_improvement": -0.0808
+      },
+      "contrastive": {
+        "wins": 0,
+        "losses": 0,
+        "mean_improvement": 0.0
+      }
+    },
+    "metrics_used": [
+      "mean_r10",
+      "i2t_r1",
+      "t2i_r1"
+    ],
+    "margin": 0.02,
+    "min_wins": 2
+  },
+  "disc_cmp": {
+    "id": "disc_cmp",
+    "status": "ok",
+    "serves": "atypicality/pair_discordance",
+    "evaluator": "step_metrics",
+    "candidates": {
+      "frozen": "disc_frozen",
+      "cca": "disc_cca",
+      "contrastive": "disc_ctr"
+    },
+    "baseline": "frozen",
+    "per_candidate": {
+      "frozen": {
+        "stress_auroc": 0.9954
+      },
+      "cca": {
+        "stress_auroc": 0.994
+      },
+      "contrastive": {
+        "stress_auroc": 0.9954
+      }
+    },
+    "higher_is_better": {
+      "stress_auroc": true
+    },
+    "extra": {},
+    "failed_candidates": [],
+    "figures": [],
+    "notes": [],
+    "selected": "frozen",
+    "reason": "no challenger beat the baseline frozen on at least 1 of 1 metrics by more than the margin 0.02; the baseline is kept",
+    "vs_baseline": {
+      "cca": {
+        "wins": 0,
+        "losses": 0,
+        "mean_improvement": -0.0014
+      },
+      "contrastive": {
+        "wins": 0,
+        "losses": 0,
+        "mean_improvement": 0.0
+      }
+    },
+    "metrics_used": [
+      "stress_auroc"
+    ],
+    "margin": 0.02,
+    "min_wins": 1
+  },
+  "cls_cmp": {
+    "id": "cls_cmp",
+    "status": "ok",
+    "serves": "prediction_annotation/classification",
+    "evaluator": "classify_compare",
+    "candidates": {
+      "frozen_image": "enc.image",
+      "cca_image": "v_cca",
+      "contrastive_image": "v_ctr"
+    },
+    "baseline": "frozen_image",
+    "per_candidate": {
+      "frozen_image": {
+        "val_macro_f1": 0.941,
+        "val_balanced_accuracy": 0.9732,
+        "val_accuracy": 0.95
+      },
+      "cca_image": {
+        "val_macro_f1": 0.9417,
+        "val_balanced_accuracy": 0.9716,
+        "val_accuracy": 0.9525
+      },
+      "contrastive_image": {
+        "val_macro_f1": 0.9413,
+        "val_balanced_accuracy": 0.9732,
+        "val_accuracy": 0.95
+      }
+    },
+    "higher_is_better": {
+      "val_macro_f1": true,
+      "val_balanced_accuracy": true,
+      "val_accuracy": true
+    },
+    "extra": {},
+    "failed_candidates": [],
+    "figures": [],
+    "notes": [
+      "Feature-set comparison: the same logreg classifier and seed for every candidate, fitted on train, scored on validation."
+    ],
+    "selected": "frozen_image",
+    "reason": "no challenger beat the baseline frozen_image on at least 1 of 2 metrics by more than the margin 0.02; the baseline is kept",
+    "vs_baseline": {
+      "cca_image": {
+        "wins": 0,
+        "losses": 0,
+        "mean_improvement": -0.0004
+      },
+      "contrastive_image": {
+        "wins": 0,
+        "losses": 0,
+        "mean_improvement": 0.0002
+      }
+    },
+    "metrics_used": [
+      "val_macro_f1",
+      "val_balanced_accuracy"
+    ],
+    "margin": 0.02,
+    "min_wins": 1
+  }
+}

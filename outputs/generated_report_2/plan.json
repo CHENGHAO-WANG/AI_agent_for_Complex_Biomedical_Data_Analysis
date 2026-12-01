@@ -1,0 +1,567 @@
+{
+  "objective": "Evaluate image-caption correspondence, test whether lightweight alignment improves retrieval over frozen BiomedCLIP, characterize the main imaging/semantic groups, predict imaging modality from images alone, and rank potentially mismatched pairs.",
+  "interpretation": "Primary deliverable: how well ROCOv2 radiology images and captions correspond under frozen BiomedCLIP, and whether a lightweight alignment trained on the 6000 training pairs (closed-form CCA, residual contrastive heads) improves cross-modal retrieval over the frozen baseline (selection on validation, one final test evaluation). Secondary: (1) find the main groups among images from image-only embeddings and caption topics, (2) characterize those image groups by caption terms, (3) predict imaging modality from image embeddings only (captions name the modality in ~63% of cases, so text is excluded), (4) rank potentially mismatched image-caption pairs. Assumptions: BiomedCLIP is the encoder; reference modality labels are used only for the classification goal and for an audit of the clusters.",
+  "goals": [
+    {
+      "id": "cross_modal_relation",
+      "task": "instance_retrieval",
+      "role": "primary",
+      "question": "How well do images and captions correspond, and does lightweight alignment on training pairs improve retrieval over frozen BiomedCLIP?",
+      "hypothesis": "Frozen BiomedCLIP retrieves far above chance; a contrastive or CCA head fitted on ROCO training pairs adds a modest gain in validation mean R@10 (domain adaptation), although pretraining overlap may leave little room."
+    },
+    {
+      "id": "structure_discovery",
+      "task": "clustering",
+      "role": "secondary",
+      "question": "What are the main imaging groups in image-only embedding space, and do they align with caption topics?",
+      "hypothesis": "Image clusters largely follow imaging modality and body region, with moderate agreement with caption topics."
+    },
+    {
+      "id": "differential_characterization",
+      "task": "topic_prevalence",
+      "role": "secondary",
+      "question": "Which caption terms distinguish each image cluster?",
+      "hypothesis": "Each image cluster is enriched for modality and anatomy terms (e.g. CT/chest, MRI/brain, ultrasound)."
+    },
+    {
+      "id": "prediction_annotation",
+      "task": "classification",
+      "role": "secondary",
+      "question": "Can imaging modality be predicted from images alone, and does caption-aligned image space help?",
+      "hypothesis": "A linear classifier on frozen image embeddings achieves high macro-F1, well above the majority baseline; rare PET is the weakest class."
+    },
+    {
+      "id": "atypicality",
+      "task": "pair_discordance",
+      "role": "secondary",
+      "question": "Which image-caption pairs are most likely mismatched, and can the score detect synthetic caption swaps?",
+      "hypothesis": "Cosine discordance detects swapped captions with high AUROC; top-ranked real pairs are generic, multi-panel or non-descriptive captions."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "unstructured_modality__image",
+      "response": "addressed",
+      "how": "step enc (frozen BiomedCLIP image tower); all downstream analysis on embeddings"
+    },
+    {
+      "id": "unstructured_modality__text",
+      "response": "addressed",
+      "how": "step enc (frozen BiomedCLIP text tower); topic_model/term_enrichment use raw text only for descriptive terms"
+    },
+    {
+      "id": "class_imbalance",
+      "response": "addressed",
+      "how": "cls_cmp selects on validation macro-F1 and balanced accuracy; cls_final reports test macro-F1, balanced accuracy and per-class F1 (PET has 31 training images)"
+    },
+    {
+      "id": "label_text_leakage",
+      "response": "addressed",
+      "how": "modality is predicted from image-only embeddings (enc.image, image views of aligned spaces); image clusters (cl_img) built on enc.image before term_enrichment"
+    },
+    {
+      "id": "pretraining_overlap",
+      "response": "addressed",
+      "how": "near_duplicates audit (dups); conclusions rest on comparisons on the same encoder (cmp retr); absolute retrieval numbers reported as optimistic"
+    },
+    {
+      "id": "paired_multimodal",
+      "response": "addressed",
+      "how": "comparison retr pits frozen pairs vs CCA vs contrastive heads; pair_discordance uses pairing as ground truth"
+    },
+    {
+      "id": "single_batch",
+      "response": "dismissed",
+      "how": "no batch harmonization; enrichment z-scores are descriptive"
+    },
+    {
+      "id": "reference_labels_available",
+      "response": "addressed",
+      "how": "labels used only in classification (cls_cmp, cls_final) and in audit (step audit) of image clusters"
+    }
+  ],
+  "assumptions": [
+    "BiomedCLIP is the encoder; ROCO pairs may overlap its pretraining, so absolute retrieval is optimistic",
+    "Single source: enrichment statistics are descriptive",
+    "Classifier candidates use image embeddings only at inference; aligned image views were trained with caption pairing but never with modality labels"
+  ],
+  "not_attempted": [
+    {
+      "goal": "integration",
+      "reason": "not asked; joint image-text representation not needed beyond retrieval alignment"
+    },
+    {
+      "goal": "controlled_synthesis",
+      "reason": "not asked"
+    }
+  ],
+  "steps": [
+    {
+      "id": "enc",
+      "tool": "clip_encode",
+      "inputs": {
+        "images": "data:image",
+        "texts": "data:text"
+      },
+      "params": {
+        "encoder": "biomedclip"
+      },
+      "serves": [
+        "cross_modal_relation/instance_retrieval",
+        "structure_discovery/clustering",
+        "prediction_annotation/classification",
+        "atypicality/pair_discordance"
+      ],
+      "rationale": "Images and captions are raw unstructured data; encode with the frozen biomedical CLIP towers (baseline representation).",
+      "evidence": [
+        "profile.modalities.image.kind",
+        "profile.modalities.text.kind"
+      ]
+    },
+    {
+      "id": "dups",
+      "tool": "near_duplicates",
+      "inputs": {
+        "embedding": "enc.image",
+        "texts": "data:text"
+      },
+      "params": {
+        "threshold": 0.95
+      },
+      "serves": [
+        "cross_modal_relation/instance_retrieval"
+      ],
+      "rationale": "Audit train/held-out leakage before trusting held-out retrieval and classification.",
+      "evidence": [
+        "profile.meta.pretraining_overlap"
+      ]
+    },
+    {
+      "id": "cca",
+      "tool": "cca_align",
+      "inputs": {
+        "paired_embedding": "enc.paired_embedding"
+      },
+      "params": {
+        "d": 64,
+        "reg": 0.1,
+        "power": 1.0
+      },
+      "serves": [
+        "cross_modal_relation/instance_retrieval"
+      ],
+      "rationale": "Cheap linear alignment challenger fitted on 6000 training pairs.",
+      "evidence": [
+        "profile.split_sizes.train"
+      ]
+    },
+    {
+      "id": "ctr",
+      "tool": "contrastive_align",
+      "inputs": {
+        "paired_embedding": "enc.paired_embedding"
+      },
+      "params": {
+        "epochs": 60,
+        "temperature": 0.02,
+        "lr": 0.0001,
+        "batch_size": 256,
+        "hidden": 512,
+        "weight_decay": 0.01,
+        "patience": 8
+      },
+      "serves": [
+        "cross_modal_relation/instance_retrieval"
+      ],
+      "rationale": "Lightweight residual InfoNCE heads starting at identity: the 'lightweight alignment' the objective asks to test against frozen BiomedCLIP.",
+      "evidence": [
+        "profile.split_sizes.train",
+        "profile.paired"
+      ]
+    },
+    {
+      "id": "rtest",
+      "tool": "retrieval_test",
+      "inputs": {
+        "paired_embedding": "select:retr"
+      },
+      "serves": [
+        "cross_modal_relation/instance_retrieval"
+      ],
+      "rationale": "One-time held-out test retrieval of the selected representation with shuffled-caption null and random reference."
+    },
+    {
+      "id": "disc_frozen",
+      "tool": "pair_discordance",
+      "inputs": {
+        "paired_embedding": "enc.paired_embedding"
+      },
+      "params": {
+        "method": "cosine",
+        "stress_frac": 0.05
+      },
+      "serves": [
+        "atypicality/pair_discordance"
+      ],
+      "rationale": "Baseline mismatch score: 1 - cosine between frozen image and caption embeddings."
+    },
+    {
+      "id": "disc_cca",
+      "tool": "pair_discordance",
+      "inputs": {
+        "paired_embedding": "cca"
+      },
+      "params": {
+        "method": "cosine",
+        "stress_frac": 0.05
+      },
+      "serves": [
+        "atypicality/pair_discordance"
+      ],
+      "rationale": "Mismatch score in the CCA-aligned space."
+    },
+    {
+      "id": "disc_ctr",
+      "tool": "pair_discordance",
+      "inputs": {
+        "paired_embedding": "ctr"
+      },
+      "params": {
+        "method": "cosine",
+        "stress_frac": 0.05
+      },
+      "serves": [
+        "atypicality/pair_discordance"
+      ],
+      "rationale": "Mismatch score in the contrastively aligned space."
+    },
+    {
+      "id": "g_img",
+      "tool": "knn_graph",
+      "inputs": {
+        "embedding": "enc.image"
+      },
+      "params": {
+        "k": 15
+      },
+      "serves": [
+        "structure_discovery/clustering"
+      ],
+      "rationale": "Image-only graph so groups are not driven by caption words (label-text leakage).",
+      "evidence": [
+        "challenge.label_text_leakage.value"
+      ]
+    },
+    {
+      "id": "cl_img",
+      "tool": "leiden",
+      "inputs": {
+        "graph": "g_img"
+      },
+      "params": {
+        "resolution": 0.5
+      },
+      "serves": [
+        "structure_discovery/clustering",
+        "differential_characterization/topic_prevalence"
+      ],
+      "rationale": "Coarse resolution to recover main imaging groups rather than fine sub-clusters."
+    },
+    {
+      "id": "topics",
+      "tool": "topic_model",
+      "inputs": {
+        "texts": "data:text"
+      },
+      "params": {
+        "n_topics": 8,
+        "min_df": 3
+      },
+      "serves": [
+        "structure_discovery/clustering"
+      ],
+      "rationale": "Caption semantic themes as an independent text-side grouping."
+    },
+    {
+      "id": "agree",
+      "tool": "cluster_topic_agreement",
+      "inputs": {
+        "a": "cl_img",
+        "b": "topics.labels"
+      },
+      "serves": [
+        "structure_discovery/clustering"
+      ],
+      "rationale": "Do image groups and caption topics coincide (label-free)?"
+    },
+    {
+      "id": "enrich",
+      "tool": "term_enrichment",
+      "inputs": {
+        "texts": "data:text",
+        "labels": "cl_img"
+      },
+      "params": {
+        "top_n": 10,
+        "prior_weight": 0.1,
+        "min_df": 3
+      },
+      "serves": [
+        "differential_characterization/topic_prevalence"
+      ],
+      "rationale": "Characterize image-only clusters by distinguishing caption terms (non-circular since clusters ignore text)."
+    },
+    {
+      "id": "audit",
+      "tool": "label_audit",
+      "inputs": {
+        "labels": "cl_img"
+      },
+      "serves": [
+        "structure_discovery/clustering"
+      ],
+      "rationale": "Report-only agreement of image clusters with curated modality labels."
+    },
+    {
+      "id": "umap_img",
+      "tool": "umap",
+      "inputs": {
+        "embedding": "enc.image"
+      },
+      "serves": [
+        "structure_discovery/clustering"
+      ],
+      "rationale": "Figure of image embedding structure."
+    },
+    {
+      "id": "plot_img",
+      "tool": "viz_plot",
+      "inputs": {
+        "viz2d": "umap_img",
+        "color": "cl_img"
+      },
+      "params": {
+        "title": "BiomedCLIP image embeddings, Leiden clusters"
+      },
+      "serves": [
+        "structure_discovery/clustering"
+      ],
+      "rationale": "Display clusters on the 2-D layout (display only)."
+    },
+    {
+      "id": "v_cca",
+      "tool": "view",
+      "inputs": {
+        "paired_embedding": "cca"
+      },
+      "params": {
+        "which": "a"
+      },
+      "serves": [
+        "prediction_annotation/classification"
+      ],
+      "rationale": "Image side of the CCA space: image-only at inference."
+    },
+    {
+      "id": "v_ctr",
+      "tool": "view",
+      "inputs": {
+        "paired_embedding": "ctr"
+      },
+      "params": {
+        "which": "a"
+      },
+      "serves": [
+        "prediction_annotation/classification"
+      ],
+      "rationale": "Image side of the contrastive space: image-only at inference."
+    },
+    {
+      "id": "cls_final",
+      "tool": "classify",
+      "inputs": {
+        "embedding": "select:cls_cmp"
+      },
+      "params": {
+        "model": "logreg",
+        "exclude_classes_below": 5,
+        "cv_folds": 5
+      },
+      "serves": [
+        "prediction_annotation/classification"
+      ],
+      "rationale": "Final classifier on the selected image-only feature set; test macro-F1, balanced accuracy, per-class F1 vs majority baseline.",
+      "evidence": [
+        "profile.imbalance_ratio_max_over_min",
+        "profile.label_in_text_fraction"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "retr",
+      "serves": "cross_modal_relation/instance_retrieval",
+      "candidates": {
+        "frozen": "enc.paired_embedding",
+        "cca": "cca",
+        "contrastive": "ctr"
+      },
+      "baseline": "frozen",
+      "evaluator": "retrieval_compare",
+      "metrics": [
+        "mean_r10",
+        "i2t_r1",
+        "t2i_r1"
+      ],
+      "rule": {
+        "margin": 0.02,
+        "min_wins": "majority"
+      },
+      "rationale": "Directly tests whether lightweight alignment beats frozen BiomedCLIP on validation retrieval; frozen kept on ties."
+    },
+    {
+      "id": "cls_cmp",
+      "serves": "prediction_annotation/classification",
+      "candidates": {
+        "frozen_image": "enc.image",
+        "cca_image": "v_cca",
+        "contrastive_image": "v_ctr"
+      },
+      "baseline": "frozen_image",
+      "evaluator": "classify_compare",
+      "metrics": [
+        "val_macro_f1",
+        "val_balanced_accuracy"
+      ],
+      "rule": {
+        "margin": 0.02,
+        "min_wins": "majority"
+      },
+      "rationale": "Same logistic regression on image-only feature sets; macro metrics because of class imbalance."
+    },
+    {
+      "id": "disc_cmp",
+      "serves": "atypicality/pair_discordance",
+      "candidates": {
+        "frozen": "disc_frozen",
+        "cca": "disc_cca",
+        "contrastive": "disc_ctr"
+      },
+      "baseline": "frozen",
+      "evaluator": "step_metrics",
+      "higher_is_better": {
+        "stress_auroc": true
+      },
+      "metrics": [
+        "stress_auroc"
+      ],
+      "rule": {
+        "margin": 0.02,
+        "min_wins": "majority"
+      },
+      "rationale": "Choose the space whose discordance score best detects synthetic caption swaps."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "retrieval_above_chance",
+      "goal": "cross_modal_relation",
+      "key": "rtest.mean_r10",
+      "op": ">",
+      "target": {
+        "key": "rtest.random_r10",
+        "plus": 0.1
+      },
+      "weak_band": 0.05,
+      "description": "Selected representation retrieves test pairs far above random"
+    },
+    {
+      "id": "retrieval_above_null",
+      "goal": "cross_modal_relation",
+      "key": "rtest.mean_r10",
+      "op": ">",
+      "target": {
+        "key": "rtest.null_mean_r10",
+        "plus": 0.1
+      },
+      "weak_band": 0.05,
+      "description": "Test retrieval exceeds the shuffled-caption null"
+    },
+    {
+      "id": "alignment_beats_frozen",
+      "goal": "cross_modal_relation",
+      "key": "cmp.retr.contrastive.mean_r10",
+      "op": ">",
+      "target": {
+        "key": "cmp.retr.frozen.mean_r10",
+        "plus": 0.02
+      },
+      "weak_band": 0.02,
+      "description": "Contrastive heads improve validation mean R@10 over frozen BiomedCLIP by at least 0.02"
+    },
+    {
+      "id": "clusters_track_modality",
+      "goal": "structure_discovery",
+      "key": "audit.nmi",
+      "op": ">=",
+      "target": 0.3,
+      "weak_band": 0.1,
+      "description": "Image-only clusters carry imaging-modality information (audit only)"
+    },
+    {
+      "id": "clusters_terms",
+      "goal": "differential_characterization",
+      "key": "enrich.median_terms_abs_z_gt3",
+      "op": ">=",
+      "target": 3,
+      "weak_band": 1,
+      "description": "Typical image cluster has at least 3 strongly enriched caption terms"
+    },
+    {
+      "id": "modality_prediction",
+      "goal": "prediction_annotation",
+      "key": "cls_final.test_macro_f1",
+      "op": ">",
+      "target": {
+        "key": "cls_final.majority_test_macro_f1",
+        "plus": 0.4
+      },
+      "weak_band": 0.1,
+      "description": "Image-only modality classifier far exceeds majority-class macro-F1"
+    },
+    {
+      "id": "modality_balanced",
+      "goal": "prediction_annotation",
+      "key": "cls_final.test_balanced_accuracy",
+      "op": ">=",
+      "target": 0.7,
+      "weak_band": 0.1,
+      "description": "Balanced accuracy across six modalities including rare PET"
+    },
+    {
+      "id": "discordance_detects_swaps",
+      "goal": "atypicality",
+      "key": "disc_frozen.stress_auroc",
+      "op": ">=",
+      "target": 0.8,
+      "weak_band": 0.1,
+      "description": "Even the baseline discordance score detects swapped captions"
+    }
+  ],
+  "budget_minutes": 25,
+  "locked_at": "2026-11-30 21:56:24",
+  "revisions": [
+    {
+      "time": "2026-11-30 21:58:33",
+      "rationale": "Execution error, not a results-driven change: comparison disc_cmp was declared with higher_is_better=true (boolean) but the runner requires a per-metric map; execute crashed in select_winner before any discordance selection. Same candidates, metric, baseline and rule; only the field format is corrected.",
+      "triggered_by": [],
+      "changed": [
+        "disc_cmp"
+      ],
+      "added_steps": [],
+      "invalidated": [
+        "disc_cmp"
+      ]
+    }
+  ]
+}

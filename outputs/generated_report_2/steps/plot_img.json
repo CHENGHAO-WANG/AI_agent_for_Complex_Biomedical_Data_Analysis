@@ -1,0 +1,27 @@
+{
+  "id": "plot_img",
+  "kind": "step",
+  "tool": "viz_plot",
+  "params": {
+    "title": "BiomedCLIP image embeddings, Leiden clusters"
+  },
+  "inputs": {
+    "viz2d": "umap_img",
+    "color": "cl_img"
+  },
+  "started": "22:00:20",
+  "status": "ok",
+  "seconds": 1.3,
+  "outputs": {},
+  "metrics": {
+    "n_points": 7800,
+    "n_label_levels": 16
+  },
+  "figures": [
+    "figures/plot_img__scatter.png"
+  ],
+  "tables": {},
+  "notes": [
+    "2-D layouts are for display: distances and cluster sizes in the picture are not measurements."
+  ]
+}

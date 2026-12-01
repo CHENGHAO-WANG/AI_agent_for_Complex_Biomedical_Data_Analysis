@@ -1,0 +1,90 @@
+{
+  "criteria": [
+    {
+      "id": "retrieval_above_chance",
+      "goal": "cross_modal_relation",
+      "key": "rtest.mean_r10",
+      "op": ">",
+      "description": "Selected representation retrieves test pairs far above random",
+      "status": "pass",
+      "value": 0.917,
+      "target": 0.11
+    },
+    {
+      "id": "retrieval_above_null",
+      "goal": "cross_modal_relation",
+      "key": "rtest.mean_r10",
+      "op": ">",
+      "description": "Test retrieval exceeds the shuffled-caption null",
+      "status": "pass",
+      "value": 0.917,
+      "target": 0.1075
+    },
+    {
+      "id": "alignment_beats_frozen",
+      "goal": "cross_modal_relation",
+      "key": "cmp.retr.contrastive.mean_r10",
+      "op": ">",
+      "description": "Contrastive heads improve validation mean R@10 over frozen BiomedCLIP by at least 0.02",
+      "status": "weak",
+      "value": 0.9344,
+      "target": 0.9544
+    },
+    {
+      "id": "clusters_track_modality",
+      "goal": "structure_discovery",
+      "key": "audit.nmi",
+      "op": ">=",
+      "description": "Image-only clusters carry imaging-modality information (audit only)",
+      "status": "pass",
+      "value": 0.6702,
+      "target": 0.3
+    },
+    {
+      "id": "clusters_terms",
+      "goal": "differential_characterization",
+      "key": "enrich.median_terms_abs_z_gt3",
+      "op": ">=",
+      "description": "Typical image cluster has at least 3 strongly enriched caption terms",
+      "status": "pass",
+      "value": 174.5,
+      "target": 3.0
+    },
+    {
+      "id": "modality_prediction",
+      "goal": "prediction_annotation",
+      "key": "cls_final.test_macro_f1",
+      "op": ">",
+      "description": "Image-only modality classifier far exceeds majority-class macro-F1",
+      "status": "pass",
+      "value": 0.9197,
+      "target": 0.4923
+    },
+    {
+      "id": "modality_balanced",
+      "goal": "prediction_annotation",
+      "key": "cls_final.test_balanced_accuracy",
+      "op": ">=",
+      "description": "Balanced accuracy across six modalities including rare PET",
+      "status": "pass",
+      "value": 0.9665,
+      "target": 0.7
+    },
+    {
+      "id": "discordance_detects_swaps",
+      "goal": "atypicality",
+      "key": "disc_frozen.stress_auroc",
+      "op": ">=",
+      "description": "Even the baseline discordance score detects swapped captions",
+      "status": "pass",
+      "value": 0.9954,
+      "target": 0.8
+    }
+  ],
+  "summary": {
+    "pass": 7,
+    "weak": 1,
+    "fail": 0,
+    "not_evaluable": 0
+  }
+}

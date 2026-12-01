@@ -1,0 +1,149 @@
+{
+  "id": "disc_cca",
+  "kind": "step",
+  "tool": "pair_discordance",
+  "params": {
+    "method": "cosine",
+    "stress_frac": 0.05
+  },
+  "inputs": {
+    "paired_embedding": "cca"
+  },
+  "started": "21:58:08",
+  "status": "ok",
+  "seconds": 2.4,
+  "outputs": {
+    "scores": {
+      "type": "scores",
+      "shape": [
+        7800
+      ],
+      "method": "pair discordance (cosine)"
+    },
+    "table": {
+      "type": "table",
+      "shape": [
+        20,
+        3
+      ]
+    }
+  },
+  "metrics": {
+    "train_score_mean": 0.3212,
+    "val_score_mean": 0.3747,
+    "test_score_mean": 0.3675,
+    "stress_auroc": 0.994,
+    "stress_n_swapped": 50
+  },
+  "figures": [
+    "figures/disc_cca__discordance.png"
+  ],
+  "tables": {
+    "top_discordant": [
+      {
+        "id": "ROCOv2_2023_test_000160",
+        "score": 1.0175,
+        "caption": "Infection with human immunodeficiency virus (HIV) is the strongest known risk factor for active tuberculosis (TB), and the risk of developing active TB in ..."
+      },
+      {
+        "id": "ROCOv2_2023_test_000417",
+        "score": 0.9986,
+        "caption": "computed tomography, axial view of the tumour"
+      },
+      {
+        "id": "ROCOv2_2023_test_000080",
+        "score": 0.9477,
+        "caption": "Lung image with pneumonia."
+      },
+      {
+        "id": "ROCOv2_2023_test_000567",
+        "score": 0.9378,
+        "caption": "Representative histopathologic slides from transrectal prostate biopsy showing squamous cell carcinoma intimately mixed with glandular structures encircling a ..."
+      },
+      {
+        "id": "ROCOv2_2023_test_000272",
+        "score": 0.9144,
+        "caption": "Contrast remained at the positions of dissections (arrows)."
+      },
+      {
+        "id": "ROCOv2_2023_test_000397",
+        "score": 0.9108,
+        "caption": "Chest radiograph showing ill-defined opacity suspicious for acute chest syndrome. Chest computed tomography angiography returned negative."
+      },
+      {
+        "id": "ROCOv2_2023_test_001005",
+        "score": 0.9068,
+        "caption": "Contrast-enhanced CT scan on the 15th day of hospitalization. Compared to the initial examination, the hematoma has shrunk."
+      },
+      {
+        "id": "ROCOv2_2023_test_000563",
+        "score": 0.9018,
+        "caption": "The \u2018Snowman\u2019 sign"
+      },
+      {
+        "id": "ROCOv2_2023_test_000552",
+        "score": 0.8857,
+        "caption": "X-ray findings."
+      },
+      {
+        "id": "ROCOv2_2023_test_000178",
+        "score": 0.8546,
+        "caption": "Minimal or no contrast on the film seen after maximal contrast injection."
+      },
+      {
+        "id": "ROCOv2_2023_test_000725",
+        "score": 0.8499,
+        "caption": "Postoperative X-ray of transtibial amputation."
+      },
+      {
+        "id": "ROCOv2_2023_test_000877",
+        "score": 0.8417,
+        "caption": "CT scan"
+      },
+      {
+        "id": "ROCOv2_2023_test_000804",
+        "score": 0.8377,
+        "caption": "CT scan revealed the persistence of the air bubble."
+      },
+      {
+        "id": "ROCOv2_2023_test_000931",
+        "score": 0.8243,
+        "caption": "Increased size lymph nodes of reactive appearance in mesenteral location."
+      },
+      {
+        "id": "ROCOv2_2023_test_000151",
+        "score": 0.8165,
+        "caption": "T4 level axial computed tomography image."
+      },
+      {
+        "id": "ROCOv2_2023_test_000805",
+        "score": 0.7723,
+        "caption": "Control CT scan 1 month later revealed the regression of the bubble air."
+      },
+      {
+        "id": "ROCOv2_2023_test_000183",
+        "score": 0.7719,
+        "caption": "Abdominopelvic scan showing a pelvic-abdominal injury, tissue necrosis in places, slightly hand colored by the injection of contrast."
+      },
+      {
+        "id": "ROCOv2_2023_test_000981",
+        "score": 0.7711,
+        "caption": "CT scan of the abdomen and pelvis. CT scan of the abdomen and pelvis in coronal view demonstrates an enlarged spleen measuring 13.8 cm (red arrow) with a band ..."
+      },
+      {
+        "id": "ROCOv2_2023_test_000605",
+        "score": 0.7681,
+        "caption": "Resolution of the descending aortic thrombus after 2 weeks of anticoagulation."
+      },
+      {
+        "id": "ROCOv2_2023_test_000603",
+        "score": 0.7626,
+        "caption": "Non-occlusive thrombus in the descending thoracic aorta (28 \u00d7 11 \u00d7 11 mm)."
+      }
+    ]
+  },
+  "notes": [
+    "BiomedCLIP was pretrained on PMC-15M figure-caption pairs from PubMed Central, the same source ROCO/ROCOv2 is drawn from; some evaluation pairs may have been seen in pretraining, so absolute retrieval numbers are optimistic relative to unseen data.",
+    "stress_auroc is a synthetic stress test: 5% of test captions were swapped among themselves; it shows the score can detect gross mismatches, not that naturally discordant pairs are errors."
+  ]
+}

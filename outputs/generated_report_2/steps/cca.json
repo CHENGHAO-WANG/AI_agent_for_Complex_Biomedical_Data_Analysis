@@ -1,0 +1,46 @@
+{
+  "id": "cca",
+  "kind": "step",
+  "tool": "cca_align",
+  "params": {
+    "d": 64,
+    "reg": 0.1,
+    "power": 1.0
+  },
+  "inputs": {
+    "paired_embedding": "enc.paired_embedding"
+  },
+  "started": "21:57:43",
+  "status": "ok",
+  "seconds": 1.1,
+  "outputs": {
+    "paired_embedding": {
+      "type": "paired_embedding",
+      "shape": [
+        [
+          7800,
+          64
+        ],
+        [
+          7800,
+          64
+        ]
+      ],
+      "modalities": [
+        "image",
+        "text"
+      ],
+      "method": "CCA (d=64, reg=0.1) on frozen biomedclip"
+    }
+  },
+  "metrics": {
+    "d": 64,
+    "canon_corr_1": 0.9421,
+    "canon_corr_mean": 0.553
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "BiomedCLIP was pretrained on PMC-15M figure-caption pairs from PubMed Central, the same source ROCO/ROCOv2 is drawn from; some evaluation pairs may have been seen in pretraining, so absolute retrieval numbers are optimistic relative to unseen data."
+  ]
+}

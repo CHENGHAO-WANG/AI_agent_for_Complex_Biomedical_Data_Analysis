@@ -1,0 +1,34 @@
+{
+  "id": "agree",
+  "kind": "step",
+  "tool": "cluster_topic_agreement",
+  "params": {},
+  "inputs": {
+    "a": "cl_img",
+    "b": "topics.labels"
+  },
+  "started": "21:59:02",
+  "status": "ok",
+  "seconds": 2.5,
+  "outputs": {
+    "table": {
+      "type": "table",
+      "shape": [
+        16,
+        9
+      ]
+    }
+  },
+  "metrics": {
+    "nmi": 0.3608,
+    "ari": 0.2151,
+    "n_a": 16,
+    "n_b": 8,
+    "n_compared": 7785
+  },
+  "figures": [
+    "figures/agree__contingency.png"
+  ],
+  "tables": {},
+  "notes": []
+}

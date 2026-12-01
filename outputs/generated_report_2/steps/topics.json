@@ -1,0 +1,89 @@
+{
+  "id": "topics",
+  "kind": "step",
+  "tool": "topic_model",
+  "params": {
+    "n_topics": 8,
+    "min_df": 3
+  },
+  "inputs": {
+    "texts": "data:text"
+  },
+  "started": "21:58:57",
+  "status": "ok",
+  "seconds": 2.5,
+  "outputs": {
+    "labels": {
+      "type": "labels",
+      "shape": [
+        7800
+      ],
+      "method": "NMF topics (k=8)",
+      "kind": "cluster"
+    },
+    "table": {
+      "type": "table",
+      "shape": [
+        8,
+        3
+      ]
+    }
+  },
+  "metrics": {
+    "n_topics": 8,
+    "vocabulary": 6132,
+    "reconstruction_error": 75.3844,
+    "reconstruction_error_rel": 0.9741,
+    "smallest_topic_frac": 0.0723,
+    "largest_topic_frac": 0.3192,
+    "unassigned_frac": 0.0019
+  },
+  "figures": [],
+  "tables": {
+    "topics": [
+      {
+        "topic": "T1:computed_tomography",
+        "n_texts": 607,
+        "top_terms": "computed, tomography, computed tomography, tomography scan, abdominal computed, scan, chest computed, axial computed, abdominal, tomography abdomen"
+      },
+      {
+        "topic": "T2:x-ray_chest x-ray",
+        "n_texts": 563,
+        "top_terms": "x-ray, chest x-ray, chest, x-ray bilateral, admission, initial chest, bilateral, postoperative, initial, x-ray chest"
+      },
+      {
+        "topic": "T3:resonance_magnetic",
+        "n_texts": 827,
+        "top_terms": "resonance, magnetic, magnetic resonance, imaging, resonance imaging, mri, weighted, sagittal, brain, axial"
+      },
+      {
+        "topic": "T4:chest_lung",
+        "n_texts": 889,
+        "top_terms": "chest, lung, pleural, lobe, lower, effusion, right, pleural effusion, chest radiograph, bilateral"
+      },
+      {
+        "topic": "T5:radiograph_panoramic",
+        "n_texts": 877,
+        "top_terms": "radiograph, panoramic, panoramic radiograph, chest radiograph, postoperative, preoperative, plain, lateral, preoperative panoramic, months"
+      },
+      {
+        "topic": "T6:scan_abdomen",
+        "n_texts": 2485,
+        "top_terms": "scan, abdomen, mass, contrast, pelvis, axial, scan abdomen, abdominal, lesion, abdomen pelvis"
+      },
+      {
+        "topic": "T7:artery_coronary",
+        "n_texts": 849,
+        "top_terms": "artery, coronary, left, angiography, coronary artery, anterior, right, angiogram, left anterior, descending"
+      },
+      {
+        "topic": "T8:left_atrium",
+        "n_texts": 688,
+        "top_terms": "left, atrium, ventricle, right, left atrium, left ventricle, right atrium, right ventricle, echocardiography, echocardiogram"
+      }
+    ]
+  },
+  "notes": [
+    "Topics: TF-IDF (unigrams + bigrams, English and figure-language stop words) and NMF fitted on training texts; every text gets its dominant topic."
+  ]
+}

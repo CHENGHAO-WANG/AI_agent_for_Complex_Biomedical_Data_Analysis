@@ -1,0 +1,149 @@
+{
+  "id": "disc_ctr",
+  "kind": "step",
+  "tool": "pair_discordance",
+  "params": {
+    "method": "cosine",
+    "stress_frac": 0.05
+  },
+  "inputs": {
+    "paired_embedding": "ctr"
+  },
+  "started": "21:58:13",
+  "status": "ok",
+  "seconds": 2.4,
+  "outputs": {
+    "scores": {
+      "type": "scores",
+      "shape": [
+        7800
+      ],
+      "method": "pair discordance (cosine)"
+    },
+    "table": {
+      "type": "table",
+      "shape": [
+        20,
+        3
+      ]
+    }
+  },
+  "metrics": {
+    "train_score_mean": 0.5455,
+    "val_score_mean": 0.554,
+    "test_score_mean": 0.5522,
+    "stress_auroc": 0.9954,
+    "stress_n_swapped": 50
+  },
+  "figures": [
+    "figures/disc_ctr__discordance.png"
+  ],
+  "tables": {
+    "top_discordant": [
+      {
+        "id": "ROCOv2_2023_test_000160",
+        "score": 0.9375,
+        "caption": "Infection with human immunodeficiency virus (HIV) is the strongest known risk factor for active tuberculosis (TB), and the risk of developing active TB in ..."
+      },
+      {
+        "id": "ROCOv2_2023_test_000567",
+        "score": 0.8471,
+        "caption": "Representative histopathologic slides from transrectal prostate biopsy showing squamous cell carcinoma intimately mixed with glandular structures encircling a ..."
+      },
+      {
+        "id": "ROCOv2_2023_test_001005",
+        "score": 0.7593,
+        "caption": "Contrast-enhanced CT scan on the 15th day of hospitalization. Compared to the initial examination, the hematoma has shrunk."
+      },
+      {
+        "id": "ROCOv2_2023_test_000725",
+        "score": 0.7505,
+        "caption": "Postoperative X-ray of transtibial amputation."
+      },
+      {
+        "id": "ROCOv2_2023_test_000563",
+        "score": 0.7439,
+        "caption": "The \u2018Snowman\u2019 sign"
+      },
+      {
+        "id": "ROCOv2_2023_test_000437",
+        "score": 0.7266,
+        "caption": "(A) An 85-year-old woman with osteoporosis presented with lumbar pain for 2 days. DR revealed compression fractures of the L1 and L3. (B) T1-weighted image ..."
+      },
+      {
+        "id": "ROCOv2_2023_test_000417",
+        "score": 0.7167,
+        "caption": "computed tomography, axial view of the tumour"
+      },
+      {
+        "id": "ROCOv2_2023_test_000272",
+        "score": 0.7153,
+        "caption": "Contrast remained at the positions of dissections (arrows)."
+      },
+      {
+        "id": "ROCOv2_2023_test_001006",
+        "score": 0.7058,
+        "caption": "Ultrasound examination of breast cancer ("
+      },
+      {
+        "id": "ROCOv2_2023_test_000931",
+        "score": 0.6992,
+        "caption": "Increased size lymph nodes of reactive appearance in mesenteral location."
+      },
+      {
+        "id": "ROCOv2_2023_test_000080",
+        "score": 0.6991,
+        "caption": "Lung image with pneumonia."
+      },
+      {
+        "id": "ROCOv2_2023_test_000088",
+        "score": 0.6973,
+        "caption": "Subcostal Transversus Abdominis Plane Block."
+      },
+      {
+        "id": "ROCOv2_2023_test_000397",
+        "score": 0.6962,
+        "caption": "Chest radiograph showing ill-defined opacity suspicious for acute chest syndrome. Chest computed tomography angiography returned negative."
+      },
+      {
+        "id": "ROCOv2_2023_test_000151",
+        "score": 0.6951,
+        "caption": "T4 level axial computed tomography image."
+      },
+      {
+        "id": "ROCOv2_2023_test_000805",
+        "score": 0.6932,
+        "caption": "Control CT scan 1 month later revealed the regression of the bubble air."
+      },
+      {
+        "id": "ROCOv2_2023_test_000456",
+        "score": 0.6843,
+        "caption": "Measurement of radial artery flow-mediated vasodilatation. A,B,C - three different readings are taken and an average value is taken"
+      },
+      {
+        "id": "ROCOv2_2023_test_000158",
+        "score": 0.681,
+        "caption": "CT scan of the chest.CT scan of the chest showing scattered reticular, ground-glass, atelectatic and fibrotic changes again seen in both lungs. These are ..."
+      },
+      {
+        "id": "ROCOv2_2023_test_000981",
+        "score": 0.6795,
+        "caption": "CT scan of the abdomen and pelvis. CT scan of the abdomen and pelvis in coronal view demonstrates an enlarged spleen measuring 13.8 cm (red arrow) with a band ..."
+      },
+      {
+        "id": "ROCOv2_2023_test_000804",
+        "score": 0.6769,
+        "caption": "CT scan revealed the persistence of the air bubble."
+      },
+      {
+        "id": "ROCOv2_2023_test_000982",
+        "score": 0.6737,
+        "caption": "Planning example using the software (Galimplant 3D\u00ae, Galimplant, Sarria, Spain), which allows for choosing the right position. Orthopanoramic cut."
+      }
+    ]
+  },
+  "notes": [
+    "BiomedCLIP was pretrained on PMC-15M figure-caption pairs from PubMed Central, the same source ROCO/ROCOv2 is drawn from; some evaluation pairs may have been seen in pretraining, so absolute retrieval numbers are optimistic relative to unseen data.",
+    "stress_auroc is a synthetic stress test: 5% of test captions were swapped among themselves; it shows the score can detect gross mismatches, not that naturally discordant pairs are errors."
+  ]
+}

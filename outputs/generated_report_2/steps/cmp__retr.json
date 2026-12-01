@@ -1,0 +1,72 @@
+{
+  "id": "retr",
+  "kind": "comparison",
+  "tool": "retrieval_compare",
+  "params": {},
+  "inputs": {
+    "candidates": {
+      "frozen": "enc.paired_embedding",
+      "cca": "cca",
+      "contrastive": "ctr"
+    }
+  },
+  "started": "21:57:55",
+  "status": "ok",
+  "seconds": 1.6,
+  "outputs": {},
+  "metrics": {
+    "per_candidate": {
+      "frozen": {
+        "i2t_r1": 0.5513,
+        "t2i_r1": 0.6025,
+        "i2t_r5": 0.87,
+        "t2i_r5": 0.8762,
+        "i2t_r10": 0.93,
+        "t2i_r10": 0.9387,
+        "mean_r10": 0.9344,
+        "median_rank": 1.0
+      },
+      "cca": {
+        "i2t_r1": 0.465,
+        "t2i_r1": 0.4913,
+        "i2t_r5": 0.7975,
+        "t2i_r5": 0.8075,
+        "i2t_r10": 0.8838,
+        "t2i_r10": 0.895,
+        "mean_r10": 0.8894,
+        "median_rank": 2.0
+      },
+      "contrastive": {
+        "i2t_r1": 0.5513,
+        "t2i_r1": 0.6025,
+        "i2t_r5": 0.87,
+        "t2i_r5": 0.8762,
+        "i2t_r10": 0.93,
+        "t2i_r10": 0.9387,
+        "mean_r10": 0.9344,
+        "median_rank": 1.0
+      }
+    },
+    "higher_is_better": {
+      "i2t_r1": true,
+      "i2t_r5": true,
+      "i2t_r10": true,
+      "t2i_r1": true,
+      "t2i_r5": true,
+      "t2i_r10": true,
+      "mean_r10": true,
+      "median_rank": false
+    },
+    "n_pairs": 800,
+    "random_r1": 0.0013,
+    "random_r5": 0.0063,
+    "random_r10": 0.0125
+  },
+  "figures": [
+    "figures/cmp__retr__recall_curves.png"
+  ],
+  "tables": {},
+  "notes": [
+    "BiomedCLIP was pretrained on PMC-15M figure-caption pairs from PubMed Central, the same source ROCO/ROCOv2 is drawn from; some evaluation pairs may have been seen in pretraining, so absolute retrieval numbers are optimistic relative to unseen data."
+  ]
+}

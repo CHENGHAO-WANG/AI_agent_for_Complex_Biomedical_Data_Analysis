@@ -1,0 +1,109 @@
+{
+  "id": "cls_final",
+  "kind": "step",
+  "tool": "classify",
+  "params": {
+    "model": "logreg",
+    "exclude_classes_below": 5,
+    "cv_folds": 5
+  },
+  "inputs": {
+    "embedding": "select:cls_cmp"
+  },
+  "started": "22:00:36",
+  "status": "ok",
+  "seconds": 8.5,
+  "outputs": {
+    "labels": {
+      "type": "labels",
+      "shape": [
+        7800
+      ],
+      "method": "logreg classifier",
+      "kind": "predicted"
+    },
+    "table": {
+      "type": "table",
+      "shape": [
+        6,
+        6
+      ]
+    }
+  },
+  "metrics": {
+    "n_classes": 6,
+    "n_train": 6000,
+    "val_macro_f1": 0.941,
+    "val_balanced_accuracy": 0.9732,
+    "val_accuracy": 0.95,
+    "test_macro_f1": 0.9197,
+    "test_balanced_accuracy": 0.9665,
+    "test_accuracy": 0.948,
+    "majority_val_macro_f1": 0.0889,
+    "majority_val_accuracy": 0.3638,
+    "majority_test_macro_f1": 0.0923,
+    "majority_test_accuracy": 0.383,
+    "cv_macro_f1_mean": 0.9304,
+    "cv_macro_f1_sd": 0.0158,
+    "n_excluded_classes": 0,
+    "n_excluded_eval_samples": 0
+  },
+  "figures": [
+    "figures/cls_final__confusion.png"
+  ],
+  "tables": {
+    "per_class_f1": [
+      {
+        "class": "Angiography",
+        "n_train": 400,
+        "n_val": 40,
+        "val_f1": 0.7921,
+        "n_test": 45,
+        "test_f1": 0.8073
+      },
+      {
+        "class": "CT",
+        "n_train": 2070,
+        "n_val": 291,
+        "val_f1": 0.9645,
+        "n_test": 383,
+        "test_f1": 0.9637
+      },
+      {
+        "class": "MRI",
+        "n_train": 974,
+        "n_val": 124,
+        "val_f1": 0.9462,
+        "n_test": 148,
+        "test_f1": 0.9177
+      },
+      {
+        "class": "PET",
+        "n_train": 31,
+        "n_val": 3,
+        "val_f1": 1.0,
+        "n_test": 4,
+        "test_f1": 0.8889
+      },
+      {
+        "class": "Ultrasound",
+        "n_train": 833,
+        "n_val": 114,
+        "val_f1": 1.0,
+        "n_test": 159,
+        "test_f1": 0.9937
+      },
+      {
+        "class": "X-ray",
+        "n_train": 1692,
+        "n_val": 228,
+        "val_f1": 0.9433,
+        "n_test": 261,
+        "test_f1": 0.9467
+      }
+    ]
+  },
+  "notes": [
+    "Classifier: logreg on the standardized embedding, fitted on the training split (6000 samples); labels from obs['imaging_modality']; validation and test are held out."
+  ]
+}

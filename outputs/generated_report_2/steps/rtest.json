@@ -1,0 +1,91 @@
+{
+  "id": "rtest",
+  "kind": "step",
+  "tool": "retrieval_test",
+  "params": {},
+  "inputs": {
+    "paired_embedding": "select:retr"
+  },
+  "started": "21:57:59",
+  "status": "ok",
+  "seconds": 1.6,
+  "outputs": {
+    "table": {
+      "type": "table",
+      "shape": [
+        5,
+        5
+      ]
+    }
+  },
+  "metrics": {
+    "i2t_r1": 0.55,
+    "t2i_r1": 0.577,
+    "i2t_r5": 0.849,
+    "t2i_r5": 0.849,
+    "i2t_r10": 0.918,
+    "t2i_r10": 0.916,
+    "mean_r10": 0.917,
+    "median_rank": 1.0,
+    "null_i2t_r1": 0.001,
+    "null_t2i_r1": 0.001,
+    "null_i2t_r5": 0.003,
+    "null_t2i_r5": 0.003,
+    "null_i2t_r10": 0.01,
+    "null_t2i_r10": 0.005,
+    "null_mean_r10": 0.0075,
+    "null_median_rank": 514.0,
+    "n_pairs": 1000,
+    "random_r1": 0.001,
+    "random_r5": 0.005,
+    "random_r10": 0.01,
+    "matched_cosine_mean": 0.4478,
+    "alignment_gap": 0.3031
+  },
+  "figures": [
+    "figures/rtest__examples.png"
+  ],
+  "tables": {
+    "worst_pairs": [
+      {
+        "id": "ROCOv2_2023_test_000160",
+        "i2t_rank": 723,
+        "t2i_rank": 454,
+        "matched_cosine": 0.0625,
+        "caption": "Infection with human immunodeficiency virus (HIV) is the strongest known risk factor for active tuberculosis (TB), and the risk of developing active TB in ..."
+      },
+      {
+        "id": "ROCOv2_2023_test_000567",
+        "i2t_rank": 595,
+        "t2i_rank": 154,
+        "matched_cosine": 0.1529,
+        "caption": "Representative histopathologic slides from transrectal prostate biopsy showing squamous cell carcinoma intimately mixed with glandular structures encircling a ..."
+      },
+      {
+        "id": "ROCOv2_2023_test_000563",
+        "i2t_rank": 82,
+        "t2i_rank": 408,
+        "matched_cosine": 0.2561,
+        "caption": "The \u2018Snowman\u2019 sign"
+      },
+      {
+        "id": "ROCOv2_2023_test_001005",
+        "i2t_rank": 163,
+        "t2i_rank": 266,
+        "matched_cosine": 0.2407,
+        "caption": "Contrast-enhanced CT scan on the 15th day of hospitalization. Compared to the initial examination, the hematoma has shrunk."
+      },
+      {
+        "id": "ROCOv2_2023_test_000417",
+        "i2t_rank": 65,
+        "t2i_rank": 309,
+        "matched_cosine": 0.2833,
+        "caption": "computed tomography, axial view of the tumour"
+      }
+    ]
+  },
+  "notes": [
+    "BiomedCLIP was pretrained on PMC-15M figure-caption pairs from PubMed Central, the same source ROCO/ROCOv2 is drawn from; some evaluation pairs may have been seen in pretraining, so absolute retrieval numbers are optimistic relative to unseen data.",
+    "Test-split retrieval over a gallery of 1000 pairs; run once on the selected candidate (selection used the validation split)."
+  ]
+}

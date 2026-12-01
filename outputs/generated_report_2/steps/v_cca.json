@@ -1,0 +1,31 @@
+{
+  "id": "v_cca",
+  "kind": "step",
+  "tool": "view",
+  "params": {
+    "which": "a"
+  },
+  "inputs": {
+    "paired_embedding": "cca"
+  },
+  "started": "22:00:23",
+  "status": "ok",
+  "seconds": 0.7,
+  "outputs": {
+    "embedding": {
+      "type": "embedding",
+      "shape": [
+        7800,
+        64
+      ],
+      "modality": "image",
+      "method": "CCA (d=64, reg=0.1) on frozen biomedclip [a]"
+    }
+  },
+  "metrics": {
+    "dim": 64
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

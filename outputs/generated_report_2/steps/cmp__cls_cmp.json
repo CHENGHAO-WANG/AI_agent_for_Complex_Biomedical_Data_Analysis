@@ -1,0 +1,46 @@
+{
+  "id": "cls_cmp",
+  "kind": "comparison",
+  "tool": "classify_compare",
+  "params": {},
+  "inputs": {
+    "candidates": {
+      "frozen_image": "enc.image",
+      "cca_image": "v_cca",
+      "contrastive_image": "v_ctr"
+    }
+  },
+  "started": "22:00:30",
+  "status": "ok",
+  "seconds": 4.1,
+  "outputs": {},
+  "metrics": {
+    "per_candidate": {
+      "frozen_image": {
+        "val_macro_f1": 0.941,
+        "val_balanced_accuracy": 0.9732,
+        "val_accuracy": 0.95
+      },
+      "cca_image": {
+        "val_macro_f1": 0.9417,
+        "val_balanced_accuracy": 0.9716,
+        "val_accuracy": 0.9525
+      },
+      "contrastive_image": {
+        "val_macro_f1": 0.9413,
+        "val_balanced_accuracy": 0.9732,
+        "val_accuracy": 0.95
+      }
+    },
+    "higher_is_better": {
+      "val_macro_f1": true,
+      "val_balanced_accuracy": true,
+      "val_accuracy": true
+    }
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "Feature-set comparison: the same logreg classifier and seed for every candidate, fitted on train, scored on validation."
+  ]
+}

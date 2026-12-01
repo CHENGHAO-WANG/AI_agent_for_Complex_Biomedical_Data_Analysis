@@ -1,0 +1,32 @@
+{
+  "id": "cl_img",
+  "kind": "step",
+  "tool": "leiden",
+  "params": {
+    "resolution": 0.5
+  },
+  "inputs": {
+    "graph": "g_img"
+  },
+  "started": "21:58:51",
+  "status": "ok",
+  "seconds": 3.3,
+  "outputs": {
+    "labels": {
+      "type": "labels",
+      "shape": [
+        7800
+      ],
+      "method": "leiden",
+      "kind": "cluster"
+    }
+  },
+  "metrics": {
+    "n_clusters": 16,
+    "smallest_cluster": 35,
+    "largest_cluster_frac": 0.1678
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

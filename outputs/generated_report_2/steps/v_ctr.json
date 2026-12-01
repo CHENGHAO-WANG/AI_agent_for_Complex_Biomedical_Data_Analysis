@@ -1,0 +1,31 @@
+{
+  "id": "v_ctr",
+  "kind": "step",
+  "tool": "view",
+  "params": {
+    "which": "a"
+  },
+  "inputs": {
+    "paired_embedding": "ctr"
+  },
+  "started": "22:00:27",
+  "status": "ok",
+  "seconds": 0.7,
+  "outputs": {
+    "embedding": {
+      "type": "embedding",
+      "shape": [
+        7800,
+        512
+      ],
+      "modality": "image",
+      "method": "contrastive heads (InfoNCE, d=512, init identity (frozen embedding)) on frozen biomedclip [a]"
+    }
+  },
+  "metrics": {
+    "dim": 512
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ctr",
+  "kind": "step",
+  "tool": "contrastive_align",
+  "params": {
+    "epochs": 60,
+    "temperature": 0.02,
+    "lr": 0.0001,
+    "batch_size": 256,
+    "hidden": 512,
+    "weight_decay": 0.01,
+    "patience": 8
+  },
+  "inputs": {
+    "paired_embedding": "enc.paired_embedding"
+  },
+  "started": "21:57:47",
+  "status": "ok",
+  "seconds": 5.0,
+  "outputs": {
+    "paired_embedding": {
+      "type": "paired_embedding",
+      "shape": [
+        [
+          7800,
+          512
+        ],
+        [
+          7800,
+          512
+        ]
+      ],
+      "modalities": [
+        "image",
+        "text"
+      ],
+      "method": "contrastive heads (InfoNCE, d=512, init identity (frozen embedding)) on frozen biomedclip"
+    }
+  },
+  "metrics": {
+    "d": 512,
+    "epochs_run": 8,
+    "best_epoch": 0,
+    "val_loss_init": 1.5234,
+    "val_loss_best": 1.5234,
+    "train_loss_last": 0.4135,
+    "stopped_by_deadline": 0
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "BiomedCLIP was pretrained on PMC-15M figure-caption pairs from PubMed Central, the same source ROCO/ROCOv2 is drawn from; some evaluation pairs may have been seen in pretraining, so absolute retrieval numbers are optimistic relative to unseen data.",
+    "contrastive_align early-stops on the validation InfoNCE loss; validation retrieval metrics of this candidate are therefore mildly optimistic (the test split stays untouched).",
+    "contrastive_align: training never lowered the validation loss; the initial (untrained) map was returned."
+  ]
+}

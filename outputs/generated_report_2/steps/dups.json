@@ -1,0 +1,184 @@
+{
+  "id": "dups",
+  "kind": "step",
+  "tool": "near_duplicates",
+  "params": {
+    "threshold": 0.95
+  },
+  "inputs": {
+    "embedding": "enc.image",
+    "texts": "data:text"
+  },
+  "started": "21:57:40",
+  "status": "ok",
+  "seconds": 1.1,
+  "outputs": {
+    "table": {
+      "type": "table",
+      "shape": [
+        45,
+        5
+      ]
+    }
+  },
+  "metrics": {
+    "threshold": 0.95,
+    "val_near_dup_frac": 0.0312,
+    "val_near_dup_n": 25,
+    "val_nn_cosine_median": 0.8595,
+    "test_near_dup_frac": 0.018,
+    "test_near_dup_n": 18,
+    "test_nn_cosine_median": 0.8603,
+    "val_exact_dup_captions": 1,
+    "test_exact_dup_captions": 1,
+    "train_internal_dup_captions": 12
+  },
+  "figures": [],
+  "tables": {
+    "duplicates_head": [
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000439",
+        "train_id": "ROCOv2_2023_train_005723",
+        "kind": "embedding",
+        "cosine": 0.9874
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000323",
+        "train_id": "ROCOv2_2023_train_000144",
+        "kind": "embedding",
+        "cosine": 0.9807
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000009",
+        "train_id": "ROCOv2_2023_train_003130",
+        "kind": "embedding",
+        "cosine": 0.9804
+      },
+      {
+        "split": "test",
+        "id": "ROCOv2_2023_test_000009",
+        "train_id": "ROCOv2_2023_train_003130",
+        "kind": "embedding",
+        "cosine": 0.9774
+      },
+      {
+        "split": "test",
+        "id": "ROCOv2_2023_test_000309",
+        "train_id": "ROCOv2_2023_train_003044",
+        "kind": "embedding",
+        "cosine": 0.976
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000484",
+        "train_id": "ROCOv2_2023_train_004510",
+        "kind": "embedding",
+        "cosine": 0.9735
+      },
+      {
+        "split": "test",
+        "id": "ROCOv2_2023_test_000308",
+        "train_id": "ROCOv2_2023_train_003044",
+        "kind": "embedding",
+        "cosine": 0.9735
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000367",
+        "train_id": "ROCOv2_2023_train_005030",
+        "kind": "embedding",
+        "cosine": 0.9731
+      },
+      {
+        "split": "test",
+        "id": "ROCOv2_2023_test_000063",
+        "train_id": "ROCOv2_2023_train_000930",
+        "kind": "embedding",
+        "cosine": 0.972
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000223",
+        "train_id": "ROCOv2_2023_train_003686",
+        "kind": "embedding",
+        "cosine": 0.9678
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000202",
+        "train_id": "ROCOv2_2023_train_005881",
+        "kind": "embedding",
+        "cosine": 0.9655
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000326",
+        "train_id": "ROCOv2_2023_train_005239",
+        "kind": "embedding",
+        "cosine": 0.9645
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000069",
+        "train_id": "ROCOv2_2023_train_005854",
+        "kind": "embedding",
+        "cosine": 0.9635
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000715",
+        "train_id": "ROCOv2_2023_train_003686",
+        "kind": "embedding",
+        "cosine": 0.9633
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000603",
+        "train_id": "ROCOv2_2023_train_000198",
+        "kind": "embedding",
+        "cosine": 0.9628
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000512",
+        "train_id": "ROCOv2_2023_train_002982",
+        "kind": "embedding",
+        "cosine": 0.9624
+      },
+      {
+        "split": "test",
+        "id": "ROCOv2_2023_test_000472",
+        "train_id": "ROCOv2_2023_train_002369",
+        "kind": "embedding",
+        "cosine": 0.9613
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000391",
+        "train_id": "ROCOv2_2023_train_004770",
+        "kind": "embedding",
+        "cosine": 0.9608
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000250",
+        "train_id": "ROCOv2_2023_train_005881",
+        "kind": "embedding",
+        "cosine": 0.9607
+      },
+      {
+        "split": "val",
+        "id": "ROCOv2_2023_valid_000222",
+        "train_id": "ROCOv2_2023_train_002448",
+        "kind": "embedding",
+        "cosine": 0.9605
+      }
+    ]
+  },
+  "notes": [
+    "Near-duplicate audit: val/test items whose nearest training item has cosine > 0.95 in the frozen biomedclip embedding. Leaked or duplicated items inflate held-out retrieval and classification scores; scores are only comparable with published benchmarks on the same split."
+  ]
+}

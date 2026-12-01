@@ -1,0 +1,12 @@
+{
+  "rationale": "Execution error, not a results-driven change: comparison disc_cmp was declared with higher_is_better=true (boolean) but the runner requires a per-metric map; execute crashed in select_winner before any discordance selection. Same candidates, metric, baseline and rule; only the field format is corrected.",
+  "triggered_by": [],
+  "replace_comparisons": [
+    {"id": "disc_cmp", "serves": "atypicality/pair_discordance",
+     "candidates": {"frozen": "disc_frozen", "cca": "disc_cca", "contrastive": "disc_ctr"},
+     "baseline": "frozen", "evaluator": "step_metrics", "higher_is_better": {"stress_auroc": true},
+     "metrics": ["stress_auroc"],
+     "rule": {"margin": 0.02, "min_wins": "majority"},
+     "rationale": "Choose the space whose discordance score best detects synthetic caption swaps."}
+  ]
+}

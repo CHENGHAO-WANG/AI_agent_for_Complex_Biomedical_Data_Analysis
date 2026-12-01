@@ -1,0 +1,65 @@
+{
+  "id": "enc",
+  "kind": "step",
+  "tool": "clip_encode",
+  "params": {
+    "encoder": "biomedclip"
+  },
+  "inputs": {
+    "images": "data:image",
+    "texts": "data:text"
+  },
+  "started": "21:56:33",
+  "status": "ok",
+  "seconds": 63.9,
+  "outputs": {
+    "paired_embedding": {
+      "type": "paired_embedding",
+      "shape": [
+        [
+          7800,
+          512
+        ],
+        [
+          7800,
+          512
+        ]
+      ],
+      "modalities": [
+        "image",
+        "text"
+      ],
+      "method": "frozen biomedclip"
+    },
+    "image": {
+      "type": "embedding",
+      "shape": [
+        7800,
+        512
+      ],
+      "modality": "image",
+      "method": "frozen biomedclip"
+    },
+    "text": {
+      "type": "embedding",
+      "shape": [
+        7800,
+        512
+      ],
+      "modality": "text",
+      "method": "frozen biomedclip"
+    }
+  },
+  "metrics": {
+    "image_dim": 512,
+    "text_dim": 512,
+    "matched_cosine_train": 0.4545,
+    "n": 7800,
+    "from_cache": 0
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "BiomedCLIP was pretrained on PMC-15M figure-caption pairs from PubMed Central, the same source ROCO/ROCOv2 is drawn from; some evaluation pairs may have been seen in pretraining, so absolute retrieval numbers are optimistic relative to unseen data."
+  ]
+}
