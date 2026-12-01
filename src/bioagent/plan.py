@@ -45,6 +45,12 @@ CUSTOM_PURPOSES = ("adapter", "transform", "summary", "figure")
 AUDIT_STAGES = ("describe",)
 LABEL_OK_TASKS = LABEL_TASKS | {"augmentation_utility", "marker_annotation"}
 ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
+# Windows device names: a file called e.g. steps/con.json opens the console and blocks forever
+RESERVED_IDS = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(10)), *(f"lpt{i}" for i in range(10))}
+
+
+def _bad_id(i) -> bool:
+    return not i or not ID_RE.match(i) or i.lower() in RESERVED_IDS
 
 
 class PlanError(ValueError):
@@ -149,8 +155,8 @@ def validate(plan: dict, ds, profile: dict, strict_smoke: bool = True) -> list[s
     for s in steps:
         settle_comparisons()
         sid = s.get("id")
-        if not sid or not ID_RE.match(sid):
-            err(f"step id {sid!r} must match {ID_RE.pattern}")
+        if _bad_id(sid):
+            err(f"step id {sid!r} must match {ID_RE.pattern} and not be a Windows device name (con, prn, aux, nul, com1, lpt1, ...)")
             continue
         if sid in seen or sid in cmps:
             err(f"duplicate id {sid}")
@@ -232,8 +238,8 @@ def validate(plan: dict, ds, profile: dict, strict_smoke: bool = True) -> list[s
 
     # ---- comparisons
     for cid, c in cmps.items():
-        if not cid or not ID_RE.match(cid):
-            err(f"comparison id {cid!r} must match {ID_RE.pattern}")
+        if _bad_id(cid):
+            err(f"comparison id {cid!r} must match {ID_RE.pattern} and not be a Windows device name (con, prn, aux, nul, com1, lpt1, ...)")
         if cid in pending_cmps:
             err(f"comparison {cid}: candidates reference steps that do not exist")
             continue

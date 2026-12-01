@@ -49,7 +49,7 @@
 ```
 
 Field rules:
-- `id`s: letters, digits, underscores; unique across steps and comparisons; steps run in the listed order.
+- `id`s: letters, digits, underscores, not a Windows device name (`con`, `prn`, `aux`, `nul`, `com1`, `lpt1`...); unique across steps and comparisons; steps run in the listed order.
 - References: `data:<modality>`, `<step>` (its first output) or `<step>.<output>`, `select:<comparison>`.
 - `inputs` slots and `params` must match the tool's registry entry; variadic slots take `{name: ref}`.
 - `serves` entries are `<goal>/<task>` pairs from `goals`; every goal must be served.
