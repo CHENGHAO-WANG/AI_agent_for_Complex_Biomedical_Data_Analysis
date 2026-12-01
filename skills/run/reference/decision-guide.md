@@ -62,6 +62,7 @@ Artifact types decide what can follow what (`counts`, `matrix`, `embedding`, `pa
 - Label-using evaluators (`classify_compare`) may only select for `classification` / `label_transfer`; the validator refuses them elsewhere.
 - `rule.margin`: 0.02 for metrics on a 0-1 scale (ARI, AUROC, recall, F1) unless you justify otherwise; `min_wins` defaults to a majority of the listed metrics. The baseline is kept on ties: say so in the report as a finding, not a failure.
 - Downstream steps take `select:<comparison>` so they use the winner.
+- **A trained challenger that never left its start was not tested.** If a trained challenger's validation loss never improved (e.g. `contrastive_align` with `best_epoch` = 0: it returns its initial map, so its scores equal the frozen baseline), the comparison only tested its initialization with one setting. A different parameter could fix that, so it qualifies for the revision round: replace the step once with a more conservative setting, e.g. `lr` 1e-5, `weight_decay` 0.1, `hidden` 64 (train loss falling while validation stays flat is overfitting, so shrink and regularize rather than train longer). If you decline, the report must say the trained challenger was untested, not that it lost.
 
 ## 5. Criteria (pre-registered)
 

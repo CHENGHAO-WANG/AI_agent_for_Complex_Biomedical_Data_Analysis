@@ -24,5 +24,6 @@ Checklist:
 - **Statistics:** single sample/donor means p-values are descriptive; peak-gene links are correlational.
 - **Stress tests:** injected-anomaly AUROCs show the scorer can detect synthetic corruption, not that flagged real samples are errors.
 - **Retrieval:** selected on validation, reported on test once; exact-pair retrieval penalizes semantically valid alternatives.
+- **Scope of claims:** a negative result covers only the methods and settings actually run. Write "CCA (d 64) and one contrastive setting did not beat frozen", not "alignment is not warranted". A trained challenger that never improved its validation loss (`best_epoch` 0) was untested: say so, and that it fell back to its initial map.
 - **Heritage:** for each earlier-agent method used, say whether it beat its baseline; a baseline win is a result.
 - **Recommendation:** which representation/method to use for which purpose and what would most improve confidence.
