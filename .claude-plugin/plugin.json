@@ -1,0 +1,6 @@
+{
+  "name": "bioagent",
+  "version": "0.1.0",
+  "description": "AI agent for complex multimodal biomedical data analysis: profiles the data, detects analytical challenges, maps the objective onto analysis goals, writes a locked plan from a registry of package-based tools (dimension reduction, generative models, multimodal representation learning, single-cell and image-text analysis), executes it with baselines, selects, evaluates and writes a report.",
+  "author": { "name": "Chenghao" }
+}

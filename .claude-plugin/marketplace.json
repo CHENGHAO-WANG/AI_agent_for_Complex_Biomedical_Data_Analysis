@@ -1,0 +1,8 @@
+{
+  "name": "bioagent-marketplace",
+  "description": "Local marketplace for the bioagent biomedical data analysis agent plugin",
+  "owner": { "name": "Chenghao" },
+  "plugins": [
+    { "name": "bioagent", "source": ".", "description": "AI agent for complex multimodal biomedical data analysis" }
+  ]
+}

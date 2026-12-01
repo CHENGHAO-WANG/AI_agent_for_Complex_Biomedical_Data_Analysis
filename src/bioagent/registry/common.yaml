@@ -1,0 +1,32 @@
+- id: knn_graph
+  module: bioagent.tools.common
+  stage: cluster
+  heritage: new
+  goals: {structure_discovery: supporting, integration: supporting}
+  tasks: [clustering, modality_fusion]
+  inputs:
+    embedding: {types: [embedding]}
+  outputs: {graph: graph}
+  params:
+    k: {default: 15, type: int, doc: "number of neighbours"}
+  transductive: true
+  timeout_s: 300
+  baseline: true
+  evaluates: [mean_degree]
+  description: "Symmetric fuzzy kNN graph (scanpy neighbors) of an analytical embedding; the common artifact clustering and graph comparisons use. Never build it on a viz2d."
+- id: leiden
+  module: bioagent.tools.common
+  stage: cluster
+  heritage: new
+  goals: {structure_discovery: primary, differential_characterization: supporting}
+  tasks: [clustering]
+  inputs:
+    graph: {types: [graph]}
+  outputs: {labels: labels}
+  params:
+    resolution: {default: 1.0, type: float, doc: "Leiden resolution; higher gives more clusters"}
+  transductive: true
+  timeout_s: 300
+  baseline: true
+  evaluates: [n_clusters, smallest_cluster, largest_cluster_frac]
+  description: "Leiden community detection on a kNN or WNN graph."

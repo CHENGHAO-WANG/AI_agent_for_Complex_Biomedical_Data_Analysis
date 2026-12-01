@@ -24,3 +24,9 @@ data/
 Thumbs.db
 .idea/
 .vscode/
+
+# Tool caches
+.pytest_cache/
+.claude/council-cache/
+runs/
+data_cache/
