@@ -225,6 +225,8 @@ def load_roco(seed: int, home: str | None = None, n_train: int = 6000, n_val: in
         obs=obs, split=np.array([r["split"] for r in rows]), label="imaging_modality",
         meta={"source": f"huggingface.co/datasets/{ROCO_REPO} (shards {ROCO_SHARDS})",
               "labels_source": "imaging modality from the curated ROCOv2 modality CUIs",
+              "pretraining_overlap": "BiomedCLIP was pretrained on PMC-15M figure-caption pairs; ROCOv2 is built "
+                                     "from PMC figures, so some pairs may have been seen in pretraining",
               "subset": {"train": n_train, "val": n_val, "test": n_test}})
 
 
