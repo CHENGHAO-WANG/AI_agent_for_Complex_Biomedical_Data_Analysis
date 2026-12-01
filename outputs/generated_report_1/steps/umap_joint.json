@@ -1,0 +1,39 @@
+{
+  "id": "umap_joint",
+  "kind": "step",
+  "tool": "umap",
+  "params": {
+    "n_neighbors": 15,
+    "min_dist": 0.1
+  },
+  "inputs": {
+    "embedding": "concat"
+  },
+  "started": "20:30:49",
+  "status": "ok",
+  "seconds": 23.1,
+  "outputs": {
+    "viz2d": {
+      "type": "viz2d",
+      "shape": [
+        9627,
+        2
+      ],
+      "modality": null,
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "umap"
+    }
+  },
+  "metrics": {
+    "seconds": 19.4579,
+    "n_neighbors": 15
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "UMAP: inter-cluster distances and cluster sizes are not metric; read neighbourhoods, not gaps or areas."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "data": "pbmc_multiome",
+  "dataset": "pbmc_multiome",
+  "objective_text": "Identify and characterize major PBMC populations, assess whether combining RNA and ATAC improves population recovery over either modality alone, link accessible regions to marker genes, and flag cells with unusual profiles or RNA-ATAC disagreement.",
+  "label": null,
+  "budget_minutes": 25.0,
+  "seed": 0,
+  "no_questions": true,
+  "home": "D:\\PythonProject\\bio-agent-runs",
+  "created": "2026-11-30 20:20:24",
+  "run_dir": "D:\\PythonProject\\bio-agent-runs\\runs\\pbmc_multiome_20261130-202019"
+}

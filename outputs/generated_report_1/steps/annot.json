@@ -1,0 +1,199 @@
+{
+  "id": "annot",
+  "kind": "step",
+  "tool": "marker_annotation",
+  "params": {
+    "panel": "pbmc",
+    "min_margin": 0.1
+  },
+  "inputs": {
+    "counts": "data:rna",
+    "labels": "clusters"
+  },
+  "started": "20:28:39",
+  "status": "ok",
+  "seconds": 7.0,
+  "outputs": {
+    "labels": {
+      "type": "labels",
+      "shape": [
+        9627
+      ],
+      "method": "marker_panel",
+      "kind": "annotation"
+    },
+    "table": {
+      "type": "table",
+      "shape": [
+        17,
+        7
+      ]
+    }
+  },
+  "metrics": {
+    "n_types_assigned": 14,
+    "abstention_rate": 0.0187,
+    "frac_cells_finest_level": 0.9813
+  },
+  "figures": [],
+  "tables": {
+    "assignment": [
+      {
+        "cluster": "0",
+        "n_cells": 1376,
+        "cell_type": "CD4 memory T",
+        "path": "T > CD4 T > CD4 memory T",
+        "score": 0.8706,
+        "margin": 0.6173,
+        "runner_up": "CD4 naive T"
+      },
+      {
+        "cluster": "1",
+        "n_cells": 147,
+        "cell_type": "Treg",
+        "path": "T > CD4 T > Treg",
+        "score": 0.7043,
+        "margin": 0.1143,
+        "runner_up": "CD4 memory T"
+      },
+      {
+        "cluster": "10",
+        "n_cells": 12,
+        "cell_type": "Plasma",
+        "path": "Plasma",
+        "score": 2.3101,
+        "margin": 2.0355,
+        "runner_up": "B"
+      },
+      {
+        "cluster": "11",
+        "n_cells": 415,
+        "cell_type": "B memory",
+        "path": "B > B memory",
+        "score": 0.3374,
+        "margin": 0.1101,
+        "runner_up": "B naive"
+      },
+      {
+        "cluster": "12",
+        "n_cells": 128,
+        "cell_type": "MAIT",
+        "path": "T > MAIT",
+        "score": 1.0855,
+        "margin": 0.8594,
+        "runner_up": "CD4 T"
+      },
+      {
+        "cluster": "13",
+        "n_cells": 731,
+        "cell_type": "CD8 memory T",
+        "path": "T > CD8 T > CD8 memory T",
+        "score": 1.4365,
+        "margin": 1.8714,
+        "runner_up": "CD8 naive T"
+      },
+      {
+        "cluster": "14",
+        "n_cells": 42,
+        "cell_type": "gdT",
+        "path": "T > gdT",
+        "score": 0.4114,
+        "margin": 0.2396,
+        "runner_up": "CD8 T"
+      },
+      {
+        "cluster": "15",
+        "n_cells": 309,
+        "cell_type": "B naive",
+        "path": "B > B naive",
+        "score": 1.3295,
+        "margin": 1.3924,
+        "runner_up": "B memory"
+      },
+      {
+        "cluster": "16",
+        "n_cells": 115,
+        "cell_type": "pDC",
+        "path": "pDC",
+        "score": 1.1903,
+        "margin": 0.7102,
+        "runner_up": "Plasma"
+      },
+      {
+        "cluster": "2",
+        "n_cells": 1362,
+        "cell_type": "CD4 naive T",
+        "path": "T > CD4 T > CD4 naive T",
+        "score": 0.9243,
+        "margin": 0.6947,
+        "runner_up": "CD4 memory T"
+      },
+      {
+        "cluster": "3",
+        "n_cells": 1085,
+        "cell_type": "CD8 naive T",
+        "path": "T > CD8 T > CD8 naive T",
+        "score": 0.9632,
+        "margin": 1.1302,
+        "runner_up": "CD8 memory T"
+      },
+      {
+        "cluster": "4",
+        "n_cells": 433,
+        "cell_type": "CD16 mono",
+        "path": "Monocyte > CD16 mono",
+        "score": 1.3544,
+        "margin": 1.6549,
+        "runner_up": "CD14 mono"
+      },
+      {
+        "cluster": "5",
+        "n_cells": 420,
+        "cell_type": "NK",
+        "path": "NK",
+        "score": 1.2797,
+        "margin": 1.1664,
+        "runner_up": "Plasma"
+      },
+      {
+        "cluster": "6",
+        "n_cells": 866,
+        "cell_type": "CD14 mono",
+        "path": "Monocyte > CD14 mono",
+        "score": 0.7028,
+        "margin": 0.6729,
+        "runner_up": "CD16 mono"
+      },
+      {
+        "cluster": "7",
+        "n_cells": 1694,
+        "cell_type": "CD14 mono",
+        "path": "Monocyte > CD14 mono",
+        "score": 1.042,
+        "margin": 1.0721,
+        "runner_up": "CD16 mono"
+      },
+      {
+        "cluster": "8",
+        "n_cells": 180,
+        "cell_type": "unassigned",
+        "path": "",
+        "score": 0.762,
+        "margin": 0.0105,
+        "runner_up": "Monocyte"
+      },
+      {
+        "cluster": "9",
+        "n_cells": 312,
+        "cell_type": "CD8 naive T",
+        "path": "T > CD8 T > CD8 naive T",
+        "score": 0.9642,
+        "margin": 1.1335,
+        "runner_up": "CD8 memory T"
+      }
+    ]
+  },
+  "notes": [
+    "label-free annotation from the 'pbmc' marker panel (cluster-level mean scanpy score_genes; tree descent stops at the coarser type when the sibling margin < 0.1)"
+  ]
+}

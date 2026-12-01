@@ -1,0 +1,31 @@
+{
+  "id": "g_concat",
+  "kind": "step",
+  "tool": "knn_graph",
+  "params": {
+    "k": 15
+  },
+  "inputs": {
+    "embedding": "concat"
+  },
+  "started": "20:24:18",
+  "status": "ok",
+  "seconds": 8.8,
+  "outputs": {
+    "graph": {
+      "type": "graph",
+      "shape": [
+        9627,
+        9627
+      ],
+      "method": "knn"
+    }
+  },
+  "metrics": {
+    "k": 15,
+    "mean_degree": 25.164433
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

@@ -1,0 +1,48 @@
+{
+  "id": "atyp_flow",
+  "kind": "step",
+  "tool": "flow_score",
+  "params": {
+    "epochs": 200,
+    "transforms": 4,
+    "hidden": 128,
+    "stress_frac": 0.05
+  },
+  "inputs": {
+    "embedding": "concat",
+    "qc": "qc_rna"
+  },
+  "started": "20:29:13",
+  "status": "ok",
+  "seconds": 44.8,
+  "outputs": {
+    "scores": {
+      "type": "scores",
+      "shape": [
+        9627
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "flow"
+    }
+  },
+  "metrics": {
+    "stress_auroc": 0.9506,
+    "stress_n_injected": 48,
+    "train_vs_heldout_auroc": 0.3135,
+    "score_median_train": 42.1937,
+    "score_median_heldout": 33.5723,
+    "qc_spearman": 0.3075,
+    "epochs_run": 53,
+    "best_holdout_nll": 49.1116
+  },
+  "figures": [
+    "figures/atyp_flow__score_hist.png"
+  ],
+  "tables": {},
+  "notes": [
+    "stress test: 48 synthetic off-manifold samples (feature-wise permuted test rows) were scored against the real test samples; stress_auroc measures sensitivity to broken feature dependence only, not to real biological rarity"
+  ]
+}

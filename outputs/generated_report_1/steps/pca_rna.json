@@ -1,0 +1,32 @@
+{
+  "id": "pca_rna",
+  "kind": "step",
+  "tool": "pca",
+  "params": {
+    "n_comps": 50
+  },
+  "inputs": {
+    "matrix": "norm_rna"
+  },
+  "started": "20:23:10",
+  "status": "ok",
+  "seconds": 2.4,
+  "outputs": {
+    "embedding": {
+      "type": "embedding",
+      "shape": [
+        9627,
+        50
+      ],
+      "modality": "rna",
+      "method": "pca"
+    }
+  },
+  "metrics": {
+    "n_comps": 50,
+    "explained_variance_ratio_sum": 0.2742
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

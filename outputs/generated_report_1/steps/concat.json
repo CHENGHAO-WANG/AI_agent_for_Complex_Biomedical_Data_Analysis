@@ -1,0 +1,37 @@
+{
+  "id": "concat",
+  "kind": "step",
+  "tool": "concat_fusion",
+  "params": {
+    "n_comps": 50
+  },
+  "inputs": {
+    "a": "pca_rna",
+    "b": "lsi_atac"
+  },
+  "started": "20:24:13",
+  "status": "ok",
+  "seconds": 2.0,
+  "outputs": {
+    "embedding": {
+      "type": "embedding",
+      "shape": [
+        9627,
+        50
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "concat_pca"
+    }
+  },
+  "metrics": {
+    "n_blocks": 2,
+    "n_comps": 50,
+    "explained_variance_ratio_sum": 0.6836
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

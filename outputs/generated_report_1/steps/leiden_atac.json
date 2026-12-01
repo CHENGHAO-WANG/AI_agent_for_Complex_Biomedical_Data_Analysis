@@ -1,0 +1,32 @@
+{
+  "id": "leiden_atac",
+  "kind": "step",
+  "tool": "leiden",
+  "params": {
+    "resolution": 1.0
+  },
+  "inputs": {
+    "graph": "g_atac"
+  },
+  "started": "20:26:57",
+  "status": "ok",
+  "seconds": 3.6,
+  "outputs": {
+    "labels": {
+      "type": "labels",
+      "shape": [
+        9627
+      ],
+      "method": "leiden",
+      "kind": "cluster"
+    }
+  },
+  "metrics": {
+    "n_clusters": 14,
+    "smallest_cluster": 115,
+    "largest_cluster_frac": 0.1842
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

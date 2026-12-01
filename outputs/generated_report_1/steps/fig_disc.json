@@ -1,0 +1,26 @@
+{
+  "id": "fig_disc",
+  "kind": "step",
+  "tool": "viz_plot",
+  "params": {
+    "title": "Joint UMAP: RNA-ATAC discordance"
+  },
+  "inputs": {
+    "viz2d": "umap_joint",
+    "scores": "select:disc"
+  },
+  "started": "20:31:27",
+  "status": "ok",
+  "seconds": 1.5,
+  "outputs": {},
+  "metrics": {
+    "n_points": 9627
+  },
+  "figures": [
+    "figures/fig_disc__scatter.png"
+  ],
+  "tables": {},
+  "notes": [
+    "2-D layouts are for display: distances and cluster sizes in the picture are not measurements."
+  ]
+}

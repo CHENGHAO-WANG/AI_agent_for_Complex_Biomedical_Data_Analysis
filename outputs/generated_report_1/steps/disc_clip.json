@@ -1,0 +1,148 @@
+{
+  "id": "disc_clip",
+  "kind": "step",
+  "tool": "pair_discordance",
+  "params": {
+    "method": "cosine",
+    "stress_frac": 0.05
+  },
+  "inputs": {
+    "paired_embedding": "clipf.paired_embedding"
+  },
+  "started": "20:30:44",
+  "status": "ok",
+  "seconds": 2.6,
+  "outputs": {
+    "scores": {
+      "type": "scores",
+      "shape": [
+        9627
+      ],
+      "method": "pair discordance (cosine)"
+    },
+    "table": {
+      "type": "table",
+      "shape": [
+        20,
+        3
+      ]
+    }
+  },
+  "metrics": {
+    "train_score_mean": 0.2986,
+    "val_score_mean": 0.3285,
+    "test_score_mean": 0.3218,
+    "stress_auroc": 0.9924,
+    "stress_n_swapped": 48
+  },
+  "figures": [
+    "figures/disc_clip__discordance.png"
+  ],
+  "tables": {
+    "top_discordant": [
+      {
+        "id": "ATCCACCTCAGGTTTA-1",
+        "score": 0.8306,
+        "caption": ""
+      },
+      {
+        "id": "GAGGACTAGCTGTCAG-1",
+        "score": 0.8045,
+        "caption": ""
+      },
+      {
+        "id": "CCCTGGACAGGCGAGT-1",
+        "score": 0.6971,
+        "caption": ""
+      },
+      {
+        "id": "TCTAGCGAGGGCTAAA-1",
+        "score": 0.6934,
+        "caption": ""
+      },
+      {
+        "id": "AGACAATAGGTGCTGC-1",
+        "score": 0.6891,
+        "caption": ""
+      },
+      {
+        "id": "TAATCACCACTCGCTC-1",
+        "score": 0.6802,
+        "caption": ""
+      },
+      {
+        "id": "CGCAAATTCGCTTGCT-1",
+        "score": 0.6775,
+        "caption": ""
+      },
+      {
+        "id": "GTCTTGCTCACATTGA-1",
+        "score": 0.6644,
+        "caption": ""
+      },
+      {
+        "id": "TGGCCAATCTAACTGA-1",
+        "score": 0.6619,
+        "caption": ""
+      },
+      {
+        "id": "TTAGCAATCCGGTATG-1",
+        "score": 0.6619,
+        "caption": ""
+      },
+      {
+        "id": "GCATTAGGTAATGGCC-1",
+        "score": 0.6409,
+        "caption": ""
+      },
+      {
+        "id": "TTTCCACCACATGCTA-1",
+        "score": 0.6345,
+        "caption": ""
+      },
+      {
+        "id": "ACGCAAGCACTGACTA-1",
+        "score": 0.6226,
+        "caption": ""
+      },
+      {
+        "id": "TATGGGCGTGTGCAAC-1",
+        "score": 0.6185,
+        "caption": ""
+      },
+      {
+        "id": "CAGCCTTTCAAACCTA-1",
+        "score": 0.6137,
+        "caption": ""
+      },
+      {
+        "id": "CAGATTCAGATGGACA-1",
+        "score": 0.6127,
+        "caption": ""
+      },
+      {
+        "id": "TGCTTCCAGTTATCTC-1",
+        "score": 0.6094,
+        "caption": ""
+      },
+      {
+        "id": "GTAGGAGGTGGAAGGC-1",
+        "score": 0.6034,
+        "caption": ""
+      },
+      {
+        "id": "CTATGGCCAAGGTATA-1",
+        "score": 0.6028,
+        "caption": ""
+      },
+      {
+        "id": "TGCAATATCGGTTACG-1",
+        "score": 0.594,
+        "caption": ""
+      }
+    ]
+  },
+  "notes": [
+    "stress_auroc is a synthetic stress test: 5% of test captions were swapped among themselves; it shows the score can detect gross mismatches, not that naturally discordant pairs are errors."
+  ]
+}

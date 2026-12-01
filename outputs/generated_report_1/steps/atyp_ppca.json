@@ -1,0 +1,47 @@
+{
+  "id": "atyp_ppca",
+  "kind": "step",
+  "tool": "ppca_score",
+  "params": {
+    "n_components": 10,
+    "stress_frac": 0.05
+  },
+  "inputs": {
+    "embedding": "concat",
+    "qc": "qc_rna"
+  },
+  "started": "20:29:08",
+  "status": "ok",
+  "seconds": 2.5,
+  "outputs": {
+    "scores": {
+      "type": "scores",
+      "shape": [
+        9627
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "ppca"
+    }
+  },
+  "metrics": {
+    "stress_auroc": 0.4996,
+    "stress_n_injected": 48,
+    "train_vs_heldout_auroc": 0.2124,
+    "score_median_train": 66.1003,
+    "score_median_heldout": 56.1704,
+    "qc_spearman": 0.2182,
+    "n_components": 10,
+    "explained_variance_ratio": 0.2
+  },
+  "figures": [
+    "figures/atyp_ppca__score_hist.png"
+  ],
+  "tables": {},
+  "notes": [
+    "PPCA is Gaussian: it sees only means and covariances, so on decorrelated inputs (e.g. PCA coordinates) permuted stress samples look typical by construction and stress_auroc stays near 0.5",
+    "stress test: 48 synthetic off-manifold samples (feature-wise permuted test rows) were scored against the real test samples; stress_auroc measures sensitivity to broken feature dependence only, not to real biological rarity"
+  ]
+}

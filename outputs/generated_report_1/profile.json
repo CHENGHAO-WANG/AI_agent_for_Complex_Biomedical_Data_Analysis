@@ -1,0 +1,273 @@
+{
+  "dataset": "pbmc_multiome",
+  "n_samples": 9627,
+  "paired": true,
+  "split_sizes": {
+    "train": 7702,
+    "val": 963,
+    "test": 962
+  },
+  "modalities": {
+    "rna": {
+      "kind": "rna_counts",
+      "n_features": 36601,
+      "fraction_zero": 0.9476,
+      "counts_per_sample_median": 3712.0,
+      "counts_per_sample_q05_q95": [
+        2129.60009765625,
+        7650.7001953125
+      ],
+      "has_intervals": true
+    },
+    "atac": {
+      "kind": "atac_counts",
+      "n_features": 101190,
+      "fraction_zero": 0.9129,
+      "counts_per_sample_median": 23013.0,
+      "counts_per_sample_q05_q95": [
+        9775.0,
+        34309.8984375
+      ],
+      "lsi_comp1_depth_abs_r": 0.9114,
+      "has_intervals": true
+    }
+  },
+  "meta": {
+    "source": "https://cf.10xgenomics.com/samples/cell-arc/2.0.0/pbmc_granulocyte_sorted_10k/pbmc_granulocyte_sorted_10k_filtered_feature_bc_matrix.h5",
+    "labels_source": "GLUE preprocessed RNA h5ad, obs['cell_type'] (joined by barcode)",
+    "atac_peak_filter": "peaks open in >= 1% of cells (101190 of 143887)",
+    "cells_dropped_without_label": 2271
+  },
+  "labeled": true,
+  "label_column": "cell_type",
+  "n_classes": 19,
+  "class_counts_train": {
+    "CD14 Mono": 2041,
+    "CD4 Naive": 1106,
+    "CD8 Naive": 1082,
+    "CD4 TCM": 890,
+    "CD16 Mono": 354,
+    "NK": 322,
+    "CD8 TEM_1": 258,
+    "CD8 TEM_2": 252,
+    "Intermediate B": 240,
+    "Memory B": 238,
+    "CD4 TEM": 229,
+    "cDC": 144,
+    "Treg": 126,
+    "gdT": 114,
+    "MAIT": 104,
+    "Naive B": 100,
+    "pDC": 78,
+    "HSPC": 14,
+    "Plasma": 10
+  },
+  "imbalance_ratio_max_over_min": 204.1,
+  "other_obs_columns": [],
+  "has_foreground_background": false,
+  "has_coordinates": false,
+  "facts": {
+    "kinds": [
+      "atac_counts",
+      "rna_counts"
+    ],
+    "paired": true,
+    "labels": true,
+    "batch": false,
+    "groups": false,
+    "intervals": true,
+    "gpu": true,
+    "n_samples": 9627
+  },
+  "n_modalities": 2,
+  "n_batches": 1,
+  "n_rare_classes": 2,
+  "challenges": [
+    {
+      "id": "high_sparsity__rna",
+      "kind": "high_sparsity",
+      "severity": "high",
+      "evidence": [
+        {
+          "key": "profile.modalities.rna.fraction_zero",
+          "value": 0.9476,
+          "threshold": 0.9
+        }
+      ],
+      "implication": "rna is 94.8% zeros: Euclidean methods on raw values are dominated by depth and dropout; use count-aware or TF-IDF/LSI representations.",
+      "remedies": [
+        "normalize_hvg",
+        "scvi_encode"
+      ],
+      "modality": "rna",
+      "value": 0.9476
+    },
+    {
+      "id": "high_dimensional__rna",
+      "kind": "high_dimensional",
+      "severity": "medium",
+      "evidence": [
+        {
+          "key": "profile.modalities.rna.n_features",
+          "value": 36601,
+          "threshold": "max(2000, n_samples)"
+        }
+      ],
+      "implication": "rna has 36601 features for 9627 samples: select features and reduce dimension before clustering, density models or classifiers.",
+      "remedies": [
+        "normalize_hvg",
+        "pca",
+        "tfidf_lsi"
+      ],
+      "modality": "rna",
+      "value": 36601
+    },
+    {
+      "id": "high_sparsity__atac",
+      "kind": "high_sparsity",
+      "severity": "high",
+      "evidence": [
+        {
+          "key": "profile.modalities.atac.fraction_zero",
+          "value": 0.9129,
+          "threshold": 0.9
+        }
+      ],
+      "implication": "atac is 91.3% zeros: Euclidean methods on raw values are dominated by depth and dropout; use count-aware or TF-IDF/LSI representations.",
+      "remedies": [
+        "tfidf_lsi",
+        "scvi_encode"
+      ],
+      "modality": "atac",
+      "value": 0.9129
+    },
+    {
+      "id": "high_dimensional__atac",
+      "kind": "high_dimensional",
+      "severity": "medium",
+      "evidence": [
+        {
+          "key": "profile.modalities.atac.n_features",
+          "value": 101190,
+          "threshold": "max(2000, n_samples)"
+        }
+      ],
+      "implication": "atac has 101190 features for 9627 samples: select features and reduce dimension before clustering, density models or classifiers.",
+      "remedies": [
+        "normalize_hvg",
+        "pca",
+        "tfidf_lsi"
+      ],
+      "modality": "atac",
+      "value": 101190
+    },
+    {
+      "id": "atac_depth_confound__atac",
+      "kind": "atac_depth_confound",
+      "severity": "high",
+      "evidence": [
+        {
+          "key": "profile.modalities.atac.lsi_comp1_depth_abs_r",
+          "value": 0.9114,
+          "threshold": 0.7
+        }
+      ],
+      "implication": "The first LSI component tracks sequencing depth; drop it before integration and clustering.",
+      "remedies": [
+        "tfidf_lsi(drop_first=auto)"
+      ],
+      "modality": "atac",
+      "value": 0.9114
+    },
+    {
+      "id": "paired_multimodal",
+      "kind": "paired_multimodal",
+      "severity": "info",
+      "evidence": [
+        {
+          "key": "profile.n_modalities",
+          "value": 2,
+          "threshold": 2
+        }
+      ],
+      "implication": "Modalities are measured on the same samples: integration can be compared against each single modality, and pairing gives free ground truth for cross-modal retrieval and discordance.",
+      "remedies": [
+        "concat_fusion",
+        "wnn",
+        "cca_align",
+        "contrastive_align",
+        "graph_compare",
+        "retrieval_compare"
+      ],
+      "value": 2
+    },
+    {
+      "id": "single_batch",
+      "kind": "single_batch",
+      "severity": "info",
+      "evidence": [
+        {
+          "key": "profile.n_batches",
+          "value": 1,
+          "threshold": 1
+        }
+      ],
+      "implication": "No batch/donor structure is recorded: batch harmonization is not applicable and batch effects are not assessable (not shown to be absent); per-sample tests treat samples from one source as replicates, so p-values are descriptive only.",
+      "remedies": [],
+      "value": 1
+    },
+    {
+      "id": "class_imbalance",
+      "kind": "class_imbalance",
+      "severity": "medium",
+      "evidence": [
+        {
+          "key": "profile.imbalance_ratio_max_over_min",
+          "value": 204.1,
+          "threshold": 10
+        }
+      ],
+      "implication": "Classes are strongly imbalanced: report macro-F1 / balanced accuracy and per-class F1; consider class weights; augmentation only as a pre-registered ablation.",
+      "remedies": [
+        "classify",
+        "augment_ablation"
+      ],
+      "value": 204.1
+    },
+    {
+      "id": "rare_classes",
+      "kind": "rare_classes",
+      "severity": "medium",
+      "evidence": [
+        {
+          "key": "profile.n_rare_classes",
+          "value": 2,
+          "threshold": "train count < 30"
+        }
+      ],
+      "implication": "2 classes have fewer than 30 training samples (HSPC, Plasma): their metrics are noisy; clustering may merge them.",
+      "remedies": [
+        "classify",
+        "augment_ablation"
+      ],
+      "value": 2
+    },
+    {
+      "id": "reference_labels_available",
+      "kind": "reference_labels_available",
+      "severity": "info",
+      "evidence": [
+        {
+          "key": "profile.n_classes",
+          "value": 19,
+          "threshold": ">0"
+        }
+      ],
+      "implication": "Reference labels (cell_type) exist. They are audit-only: never used to choose methods in unsupervised goals; prediction tasks fit on the training split only.",
+      "remedies": [
+        "label_audit"
+      ],
+      "value": 19
+    }
+  ]
+}

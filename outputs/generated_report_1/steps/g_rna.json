@@ -1,0 +1,31 @@
+{
+  "id": "g_rna",
+  "kind": "step",
+  "tool": "knn_graph",
+  "params": {
+    "k": 15
+  },
+  "inputs": {
+    "embedding": "pca_rna"
+  },
+  "started": "20:23:50",
+  "status": "ok",
+  "seconds": 9.0,
+  "outputs": {
+    "graph": {
+      "type": "graph",
+      "shape": [
+        9627,
+        9627
+      ],
+      "method": "knn"
+    }
+  },
+  "metrics": {
+    "k": 15,
+    "mean_degree": 23.313805
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

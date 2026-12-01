@@ -1,0 +1,61 @@
+{
+  "id": "mvae",
+  "kind": "step",
+  "tool": "mvae_fusion",
+  "params": {
+    "d": 20,
+    "epochs": 150
+  },
+  "inputs": {
+    "a": "pca_rna",
+    "b": "lsi_atac"
+  },
+  "started": "20:25:20",
+  "status": "ok",
+  "seconds": 62.7,
+  "outputs": {
+    "paired_embedding": {
+      "type": "paired_embedding",
+      "shape": [
+        [
+          9627,
+          20
+        ],
+        [
+          9627,
+          20
+        ]
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "mvae_fusion"
+    },
+    "embedding": {
+      "type": "embedding",
+      "shape": [
+        9627,
+        20
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "mvae_fusion"
+    }
+  },
+  "metrics": {
+    "final_train_loss": 127.2766,
+    "final_val_loss": 59.8948,
+    "epochs_run": 150,
+    "seconds": 60.3,
+    "stopped_by_budget": false,
+    "early_stopped": false
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "mvae_fusion: the fused embedding is the product-of-experts posterior mean of both views; the paired views are each expert's posterior mean alone (Gaussian likelihoods on standardized inputs)."
+  ]
+}

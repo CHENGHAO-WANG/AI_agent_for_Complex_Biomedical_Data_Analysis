@@ -1,0 +1,32 @@
+{
+  "id": "norm_rna",
+  "kind": "step",
+  "tool": "normalize_hvg",
+  "params": {
+    "n_hvg": 2000,
+    "scale": true
+  },
+  "inputs": {
+    "counts": "data:rna"
+  },
+  "started": "20:22:59",
+  "status": "ok",
+  "seconds": 8.1,
+  "outputs": {
+    "matrix": {
+      "type": "matrix",
+      "shape": [
+        9627,
+        2000
+      ],
+      "modality": "rna"
+    }
+  },
+  "metrics": {
+    "n_hvg": 2000,
+    "n_genes_input": 36601
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

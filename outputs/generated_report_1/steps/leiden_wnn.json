@@ -1,0 +1,32 @@
+{
+  "id": "leiden_wnn",
+  "kind": "step",
+  "tool": "leiden",
+  "params": {
+    "resolution": 1.0
+  },
+  "inputs": {
+    "graph": "wnn"
+  },
+  "started": "20:27:09",
+  "status": "ok",
+  "seconds": 3.6,
+  "outputs": {
+    "labels": {
+      "type": "labels",
+      "shape": [
+        9627
+      ],
+      "method": "leiden",
+      "kind": "cluster"
+    }
+  },
+  "metrics": {
+    "n_clusters": 17,
+    "smallest_cluster": 12,
+    "largest_cluster_frac": 0.176
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

@@ -1,0 +1,550 @@
+{
+  "id": "markers_rna",
+  "kind": "step",
+  "tool": "markers",
+  "params": {
+    "n_top": 25
+  },
+  "inputs": {
+    "counts": "data:rna",
+    "labels": "clusters"
+  },
+  "started": "20:27:49",
+  "status": "ok",
+  "seconds": 13.7,
+  "outputs": {
+    "table": {
+      "type": "table",
+      "shape": [
+        425,
+        7
+      ],
+      "modality": "rna"
+    }
+  },
+  "metrics": {
+    "n_groups": 17,
+    "median_n_sig_markers": 999.0,
+    "n_features_tested": 13318
+  },
+  "figures": [
+    "figures/markers_rna__dotplot.png"
+  ],
+  "tables": {
+    "top5": [
+      {
+        "group": "0",
+        "feature": "INPP4B",
+        "logFC": 3.3211,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "0",
+        "feature": "ANK3",
+        "logFC": 3.1265,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "0",
+        "feature": "LTB",
+        "logFC": 2.5151,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "0",
+        "feature": "ITGB1",
+        "logFC": 2.8259,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "0",
+        "feature": "IL32",
+        "logFC": 2.4501,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "1",
+        "feature": "IKZF2",
+        "logFC": 5.1392,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "1",
+        "feature": "RTKN2",
+        "logFC": 6.3832,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "1",
+        "feature": "IL32",
+        "logFC": 2.2397,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "1",
+        "feature": "IL2RA",
+        "logFC": 5.309,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "1",
+        "feature": "CASK",
+        "logFC": 2.2936,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "10",
+        "feature": "TXNDC5",
+        "logFC": 8.7217,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "10",
+        "feature": "MZB1",
+        "logFC": 8.9819,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "10",
+        "feature": "DERL3",
+        "logFC": 8.1061,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "10",
+        "feature": "PPIB",
+        "logFC": 4.5005,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "10",
+        "feature": "ITM2C",
+        "logFC": 6.6989,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "11",
+        "feature": "BANK1",
+        "logFC": 7.189,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "11",
+        "feature": "RALGPS2",
+        "logFC": 6.0146,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "11",
+        "feature": "MS4A1",
+        "logFC": 6.9387,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "11",
+        "feature": "OSBPL10",
+        "logFC": 7.2887,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "11",
+        "feature": "AFF3",
+        "logFC": 5.251,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "12",
+        "feature": "SLC4A10",
+        "logFC": 8.577,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "12",
+        "feature": "PHACTR2",
+        "logFC": 3.2058,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "12",
+        "feature": "NKG7",
+        "logFC": 3.6652,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "12",
+        "feature": "KLRB1",
+        "logFC": 4.6496,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "12",
+        "feature": "A2M",
+        "logFC": 4.0601,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "13",
+        "feature": "CCL5",
+        "logFC": 5.97,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "13",
+        "feature": "NKG7",
+        "logFC": 4.6517,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "13",
+        "feature": "GZMA",
+        "logFC": 3.9941,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "13",
+        "feature": "IL32",
+        "logFC": 2.504,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "13",
+        "feature": "SYNE2",
+        "logFC": 2.6254,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "14",
+        "feature": "IKZF2",
+        "logFC": 5.3148,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "14",
+        "feature": "LEF1",
+        "logFC": 2.883,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "14",
+        "feature": "TRGC2",
+        "logFC": 4.4268,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "14",
+        "feature": "IFNG-AS1",
+        "logFC": 4.0071,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "14",
+        "feature": "PITPNC1",
+        "logFC": 2.0211,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "15",
+        "feature": "IGHM",
+        "logFC": 7.6123,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "15",
+        "feature": "AFF3",
+        "logFC": 5.9276,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "15",
+        "feature": "BANK1",
+        "logFC": 6.5185,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "15",
+        "feature": "FCRL1",
+        "logFC": 6.9323,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "15",
+        "feature": "PAX5",
+        "logFC": 6.517,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "16",
+        "feature": "TCF4",
+        "logFC": 6.991,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "16",
+        "feature": "RHEX",
+        "logFC": 7.5085,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "16",
+        "feature": "BCL11A",
+        "logFC": 5.1554,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "16",
+        "feature": "ITM2C",
+        "logFC": 6.4416,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "16",
+        "feature": "AUTS2",
+        "logFC": 4.4998,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "2",
+        "feature": "FHIT",
+        "logFC": 3.2786,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "2",
+        "feature": "LEF1",
+        "logFC": 3.0686,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "2",
+        "feature": "MALAT1",
+        "logFC": 0.534,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "2",
+        "feature": "BCL11B",
+        "logFC": 2.5493,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "2",
+        "feature": "CAMK4",
+        "logFC": 2.6214,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "3",
+        "feature": "LEF1",
+        "logFC": 3.145,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "3",
+        "feature": "PDE3B",
+        "logFC": 2.7262,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "3",
+        "feature": "BACH2",
+        "logFC": 2.9355,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "3",
+        "feature": "NELL2",
+        "logFC": 3.7764,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "3",
+        "feature": "THEMIS",
+        "logFC": 2.878,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "4",
+        "feature": "TCF7L2",
+        "logFC": 4.9449,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "4",
+        "feature": "PSAP",
+        "logFC": 3.533,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "4",
+        "feature": "MTSS1",
+        "logFC": 4.5564,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "4",
+        "feature": "FCGR3A",
+        "logFC": 5.8274,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "4",
+        "feature": "IFITM3",
+        "logFC": 4.67,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "5",
+        "feature": "GNLY",
+        "logFC": 6.8386,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "5",
+        "feature": "PRF1",
+        "logFC": 5.9523,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "5",
+        "feature": "NKG7",
+        "logFC": 5.5878,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "5",
+        "feature": "CD247",
+        "logFC": 3.4808,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "5",
+        "feature": "KLRD1",
+        "logFC": 5.4635,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "6",
+        "feature": "LYZ",
+        "logFC": 3.3104,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "6",
+        "feature": "TYMP",
+        "logFC": 3.3165,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "6",
+        "feature": "SLC8A1",
+        "logFC": 4.0179,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "6",
+        "feature": "FCN1",
+        "logFC": 3.4381,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "6",
+        "feature": "JAK2",
+        "logFC": 3.2394,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "7",
+        "feature": "DPYD",
+        "logFC": 3.2569,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "7",
+        "feature": "PLXDC2",
+        "logFC": 5.0709,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "7",
+        "feature": "VCAN",
+        "logFC": 5.1979,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "7",
+        "feature": "ARHGAP26",
+        "logFC": 3.5494,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "7",
+        "feature": "NAMPT",
+        "logFC": 4.533,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "8",
+        "feature": "CST3",
+        "logFC": 4.3082,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "8",
+        "feature": "CD74",
+        "logFC": 3.6098,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "8",
+        "feature": "HLA-DRB1",
+        "logFC": 3.886,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "8",
+        "feature": "HLA-DPA1",
+        "logFC": 3.9509,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "8",
+        "feature": "HLA-DPB1",
+        "logFC": 3.9688,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "9",
+        "feature": "PDE3B",
+        "logFC": 2.6755,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "9",
+        "feature": "THEMIS",
+        "logFC": 2.9218,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "9",
+        "feature": "LEF1",
+        "logFC": 2.9367,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "9",
+        "feature": "NELL2",
+        "logFC": 3.2932,
+        "pval_adj": 0.0
+      },
+      {
+        "group": "9",
+        "feature": "OXNAD1",
+        "logFC": 2.3684,
+        "pval_adj": 0.0
+      }
+    ]
+  },
+  "notes": [
+    "single sample: cells are not independent replicates; p-values are descriptive"
+  ]
+}

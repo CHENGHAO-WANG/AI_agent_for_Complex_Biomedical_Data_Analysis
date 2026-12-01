@@ -1,0 +1,32 @@
+{
+  "id": "leiden_concat",
+  "kind": "step",
+  "tool": "leiden",
+  "params": {
+    "resolution": 1.0
+  },
+  "inputs": {
+    "graph": "g_concat"
+  },
+  "started": "20:27:03",
+  "status": "ok",
+  "seconds": 3.5,
+  "outputs": {
+    "labels": {
+      "type": "labels",
+      "shape": [
+        9627
+      ],
+      "method": "leiden",
+      "kind": "cluster"
+    }
+  },
+  "metrics": {
+    "n_clusters": 18,
+    "smallest_cluster": 12,
+    "largest_cluster_frac": 0.222
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

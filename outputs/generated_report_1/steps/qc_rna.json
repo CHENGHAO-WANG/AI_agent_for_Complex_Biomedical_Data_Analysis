@@ -1,0 +1,46 @@
+{
+  "id": "qc_rna",
+  "kind": "step",
+  "tool": "qc_metrics",
+  "params": {
+    "nmads": 5.0
+  },
+  "inputs": {
+    "counts": "data:rna"
+  },
+  "started": "20:22:49",
+  "status": "ok",
+  "seconds": 2.1,
+  "outputs": {
+    "scores": {
+      "type": "scores",
+      "shape": [
+        9627
+      ],
+      "modality": "rna"
+    },
+    "table": {
+      "type": "table",
+      "shape": [
+        9627,
+        6
+      ]
+    }
+  },
+  "metrics": {
+    "median_total_counts": 3712.0,
+    "median_n_features": 1805.0,
+    "n_outliers": 0,
+    "frac_outliers": 0.0,
+    "median_mito_frac": 0.0961
+  },
+  "figures": [
+    "figures/qc_rna__qc_hist.png"
+  ],
+  "tables": {
+    "outlier_reasons": {}
+  },
+  "notes": [
+    "QC flags only (> 5 MADs); no cells were removed"
+  ]
+}

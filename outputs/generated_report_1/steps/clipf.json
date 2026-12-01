@@ -1,0 +1,63 @@
+{
+  "id": "clipf",
+  "kind": "step",
+  "tool": "clip_fusion",
+  "params": {
+    "d": 64,
+    "epochs": 100,
+    "temperature": 0.07
+  },
+  "inputs": {
+    "a": "pca_rna",
+    "b": "lsi_atac"
+  },
+  "started": "20:30:16",
+  "status": "ok",
+  "seconds": 6.4,
+  "outputs": {
+    "paired_embedding": {
+      "type": "paired_embedding",
+      "shape": [
+        [
+          9627,
+          64
+        ],
+        [
+          9627,
+          64
+        ]
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "clip_fusion"
+    },
+    "embedding": {
+      "type": "embedding",
+      "shape": [
+        9627,
+        64
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "clip_fusion"
+    }
+  },
+  "metrics": {
+    "final_train_loss": 1.4111,
+    "final_val_loss": 2.2228,
+    "epochs_run": 28,
+    "seconds": 3.6,
+    "stopped_by_budget": false,
+    "early_stopped": true,
+    "val_pair_cosine": 0.6715
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "clip_fusion: towers trained on training pairs (label-free); fused embedding = mean of the aligned views."
+  ]
+}

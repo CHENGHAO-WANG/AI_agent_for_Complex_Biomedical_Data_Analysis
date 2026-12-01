@@ -1,0 +1,46 @@
+{
+  "id": "atyp_knn",
+  "kind": "step",
+  "tool": "knn_score",
+  "params": {
+    "k": 10,
+    "stress_frac": 0.05
+  },
+  "inputs": {
+    "embedding": "concat",
+    "qc": "qc_rna"
+  },
+  "started": "20:29:03",
+  "status": "ok",
+  "seconds": 2.8,
+  "outputs": {
+    "scores": {
+      "type": "scores",
+      "shape": [
+        9627
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "knn"
+    }
+  },
+  "metrics": {
+    "stress_auroc": 0.6872,
+    "stress_n_injected": 48,
+    "train_vs_heldout_auroc": 0.3016,
+    "score_median_train": 0.8137,
+    "score_median_heldout": 0.6807,
+    "qc_spearman": 0.298,
+    "k": 10
+  },
+  "figures": [
+    "figures/atyp_knn__score_hist.png"
+  ],
+  "tables": {},
+  "notes": [
+    "kNN distance scores depend on the embedding's scale and on local density: samples of small populations score high even when they are typical members of that population",
+    "stress test: 48 synthetic off-manifold samples (feature-wise permuted test rows) were scored against the real test samples; stress_auroc measures sensitivity to broken feature dependence only, not to real biological rarity"
+  ]
+}

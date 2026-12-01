@@ -1,0 +1,48 @@
+{
+  "id": "wnn",
+  "kind": "step",
+  "tool": "wnn",
+  "params": {
+    "k": 20,
+    "n_multineighbors": 200,
+    "l2norm": true
+  },
+  "inputs": {
+    "a": "pca_rna",
+    "b": "lsi_atac"
+  },
+  "started": "20:24:29",
+  "status": "ok",
+  "seconds": 47.5,
+  "outputs": {
+    "graph": {
+      "type": "graph",
+      "shape": [
+        9627,
+        9627
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "wnn"
+    },
+    "table": {
+      "type": "table",
+      "shape": [
+        9627,
+        2
+      ]
+    }
+  },
+  "metrics": {
+    "mean_weight_a": 0.4779,
+    "frac_weight_a_gt_half": 0.1318,
+    "mean_degree": 34.1893
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "modality a = rna, b = atac"
+  ]
+}

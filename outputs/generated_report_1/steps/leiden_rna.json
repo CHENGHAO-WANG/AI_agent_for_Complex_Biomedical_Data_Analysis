@@ -1,0 +1,32 @@
+{
+  "id": "leiden_rna",
+  "kind": "step",
+  "tool": "leiden",
+  "params": {
+    "resolution": 1.0
+  },
+  "inputs": {
+    "graph": "g_rna"
+  },
+  "started": "20:26:50",
+  "status": "ok",
+  "seconds": 3.5,
+  "outputs": {
+    "labels": {
+      "type": "labels",
+      "shape": [
+        9627
+      ],
+      "method": "leiden",
+      "kind": "cluster"
+    }
+  },
+  "metrics": {
+    "n_clusters": 16,
+    "smallest_cluster": 12,
+    "largest_cluster_frac": 0.1888
+  },
+  "figures": [],
+  "tables": {},
+  "notes": []
+}

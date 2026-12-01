@@ -1,0 +1,42 @@
+{
+  "id": "lsi_atac",
+  "kind": "step",
+  "tool": "tfidf_lsi",
+  "params": {
+    "n_peaks": 50000,
+    "n_comps": 50,
+    "drop_first": "auto",
+    "drop_depth_r": 0.9,
+    "scale_components": true
+  },
+  "inputs": {
+    "counts": "data:atac"
+  },
+  "started": "20:23:15",
+  "status": "ok",
+  "seconds": 32.1,
+  "outputs": {
+    "embedding": {
+      "type": "embedding",
+      "shape": [
+        9627,
+        49
+      ],
+      "modality": "atac",
+      "method": "tfidf_lsi"
+    }
+  },
+  "metrics": {
+    "depth_r_comp1": 0.9545,
+    "depth_r_comp2": 0.2675,
+    "depth_r_comp3": 0.1374,
+    "dropped_comp1": 1,
+    "n_comps": 49,
+    "n_peaks_used": 50000
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "LSI component 1 vs log depth r = 0.95; dropped (sequencing-depth axis)"
+  ]
+}

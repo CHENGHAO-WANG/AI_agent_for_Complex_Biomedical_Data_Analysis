@@ -1,0 +1,27 @@
+{
+  "id": "fig_clusters",
+  "kind": "step",
+  "tool": "viz_plot",
+  "params": {
+    "title": "Joint UMAP: discovered populations"
+  },
+  "inputs": {
+    "viz2d": "umap_joint",
+    "color": "clusters"
+  },
+  "started": "20:31:15",
+  "status": "ok",
+  "seconds": 1.5,
+  "outputs": {},
+  "metrics": {
+    "n_points": 9627,
+    "n_label_levels": 17
+  },
+  "figures": [
+    "figures/fig_clusters__scatter.png"
+  ],
+  "tables": {},
+  "notes": [
+    "2-D layouts are for display: distances and cluster sizes in the picture are not measurements."
+  ]
+}

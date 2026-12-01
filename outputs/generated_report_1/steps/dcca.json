@@ -1,0 +1,63 @@
+{
+  "id": "dcca",
+  "kind": "step",
+  "tool": "dcca",
+  "params": {
+    "d": 20,
+    "epochs": 100
+  },
+  "inputs": {
+    "a": "pca_rna",
+    "b": "lsi_atac"
+  },
+  "started": "20:30:01",
+  "status": "ok",
+  "seconds": 12.8,
+  "outputs": {
+    "paired_embedding": {
+      "type": "paired_embedding",
+      "shape": [
+        [
+          9627,
+          20
+        ],
+        [
+          9627,
+          20
+        ]
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "dcca"
+    },
+    "embedding": {
+      "type": "embedding",
+      "shape": [
+        9627,
+        20
+      ],
+      "modalities": [
+        "rna",
+        "atac"
+      ],
+      "method": "dcca"
+    }
+  },
+  "metrics": {
+    "final_train_loss": -17.9276,
+    "final_val_loss": -17.872,
+    "epochs_run": 100,
+    "seconds": 10.3,
+    "stopped_by_budget": false,
+    "early_stopped": false,
+    "mean_canonical_corr_train": 0.9208,
+    "val_pair_cosine": 0.9003
+  },
+  "figures": [],
+  "tables": {},
+  "notes": [
+    "dcca: towers trained on training pairs (label-free); fused embedding = mean of the aligned views."
+  ]
+}

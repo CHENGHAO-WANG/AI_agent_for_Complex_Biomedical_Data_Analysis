@@ -1,0 +1,270 @@
+{
+  "id": "links",
+  "kind": "step",
+  "tool": "peak_gene_links",
+  "params": {
+    "genes": [
+      "CD14",
+      "LYZ",
+      "FCGR3A",
+      "MS4A7",
+      "MS4A1",
+      "CD79A",
+      "PAX5",
+      "CD3E",
+      "CD4",
+      "CD8A",
+      "IL7R",
+      "CCR7",
+      "LEF1",
+      "TCF7",
+      "SELL",
+      "FOXP3",
+      "GNLY",
+      "NKG7",
+      "KLRD1",
+      "PRF1",
+      "FCER1A",
+      "CLEC10A",
+      "LILRA4",
+      "IL3RA",
+      "CD34",
+      "MZB1",
+      "JCHAIN",
+      "TRDC",
+      "SLC4A10",
+      "CSF1R",
+      "SPI1",
+      "EBF1",
+      "TBX21",
+      "GATA3",
+      "CEBPA",
+      "IRF8"
+    ],
+    "window": 100000,
+    "metacell_size": 50,
+    "n_null": 1000,
+    "fdr": 0.05
+  },
+  "inputs": {
+    "rna": "data:rna",
+    "atac": "data:atac",
+    "labels": "clusters",
+    "embedding": "concat"
+  },
+  "started": "20:28:54",
+  "status": "ok",
+  "seconds": 5.6,
+  "outputs": {
+    "table": {
+      "type": "table",
+      "shape": [
+        981,
+        7
+      ]
+    }
+  },
+  "metrics": {
+    "n_genes_tested": 35,
+    "n_pairs_tested": 981,
+    "n_significant": 65,
+    "frac_positive_among_sig": 1.0,
+    "median_r_sig": 0.8868,
+    "median_r_tested": 0.3464,
+    "null_median_r": -0.0435,
+    "n_metacells": 164
+  },
+  "figures": [
+    "figures/links__r_distribution.png"
+  ],
+  "tables": {
+    "top_links": [
+      {
+        "gene": "EBF1",
+        "peak": "chr5:158774996-158775905",
+        "chrom": "chr5",
+        "distance": 64672,
+        "r": 0.9804,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "EBF1",
+        "peak": "chr5:158820674-158821510",
+        "chrom": "chr5",
+        "distance": 19030,
+        "r": 0.9445,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "EBF1",
+        "peak": "chr5:158752066-158752957",
+        "chrom": "chr5",
+        "distance": 87611,
+        "r": 0.9351,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "KLRD1",
+        "peak": "chr12:10285701-10286587",
+        "chrom": "chr12",
+        "distance": 18301,
+        "r": 0.9347,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "LEF1",
+        "peak": "chr4:108107769-108108639",
+        "chrom": "chr4",
+        "distance": 58096,
+        "r": 0.9325,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "IL7R",
+        "peak": "chr5:35830347-35831265",
+        "chrom": "chr5",
+        "distance": 26084,
+        "r": 0.9318,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "IL7R",
+        "peak": "chr5:35854088-35854847",
+        "chrom": "chr5",
+        "distance": 2423,
+        "r": 0.931,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "IL7R",
+        "peak": "chr5:35858855-35859750",
+        "chrom": "chr5",
+        "distance": 2410,
+        "r": 0.9293,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "MS4A1",
+        "peak": "chr11:60457343-60458248",
+        "chrom": "chr11",
+        "distance": 1987,
+        "r": 0.9249,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "IL7R",
+        "peak": "chr5:35822268-35823124",
+        "chrom": "chr5",
+        "distance": 34194,
+        "r": 0.9199,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "TCF7",
+        "peak": "chr5:134086684-134087600",
+        "chrom": "chr5",
+        "distance": 27538,
+        "r": 0.9186,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "KLRD1",
+        "peak": "chr12:10307524-10308323",
+        "chrom": "chr12",
+        "distance": 27,
+        "r": 0.9177,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "KLRD1",
+        "peak": "chr12:10303865-10304756",
+        "chrom": "chr12",
+        "distance": 135,
+        "r": 0.9155,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "KLRD1",
+        "peak": "chr12:10279698-10280573",
+        "chrom": "chr12",
+        "distance": 24310,
+        "r": 0.9135,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "CD8A",
+        "peak": "chr2:86785399-86785901",
+        "chrom": "chr2",
+        "distance": 5174,
+        "r": 0.9106,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "MS4A1",
+        "peak": "chr11:60455252-60456165",
+        "chrom": "chr11",
+        "distance": 100,
+        "r": 0.9097,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "PRF1",
+        "peak": "chr10:70603372-70604084",
+        "chrom": "chr10",
+        "distance": 969,
+        "r": 0.9067,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "KLRD1",
+        "peak": "chr12:10305420-10306342",
+        "chrom": "chr12",
+        "distance": 1436,
+        "r": 0.8989,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "PRF1",
+        "peak": "chr10:70610376-70611246",
+        "chrom": "chr10",
+        "distance": 8052,
+        "r": 0.8989,
+        "p": 0.001,
+        "fdr": 0.0239
+      },
+      {
+        "gene": "CD8A",
+        "peak": "chr2:86793463-86794314",
+        "chrom": "chr2",
+        "distance": 3064,
+        "r": 0.8946,
+        "p": 0.001,
+        "fdr": 0.0239
+      }
+    ]
+  },
+  "notes": [
+    "genes: given list; metacells: 164 k-means groups (~50 cells) on given embedding",
+    "gene strand unknown: 10x gene intervals used as the locus and the TSS assumed at either end; peaks within 100 kb of either end are tested (distance = to the nearer end)",
+    "p-values are empirical against the same gene's correlation with accessibility-matched peaks on other chromosomes, which absorbs cell-type covariation; links are correlational",
+    "single sample: metacells are not independent replicates"
+  ]
+}

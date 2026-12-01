@@ -1,0 +1,103 @@
+[
+  {
+    "step": "planning",
+    "decision": "Atypicality on the concat joint embedding (kNN baseline vs PPCA vs flow, selected on stress_auroc, related to RNA QC); RNA-ATAC disagreement via pair_discordance in DCCA vs contrastive (clip_fusion) spaces",
+    "rationale": "WNN yields only a graph, so scorers need an embedding; pairing gives free ground truth for swapped-pair stress tests.",
+    "evidence": {
+      "profile.paired": true
+    },
+    "time": "2026-11-30 20:22:41"
+  },
+  {
+    "step": "planning",
+    "decision": "RNA-only graph is the baseline of the fusion comparison (graph_compare over RNA-only, ATAC-only, concat, WNN, multimodal VAE); reference labels audit-only",
+    "rationale": "The objective asks whether combining modalities improves over either alone; making the stronger single modality the baseline means a joint graph is chosen only if it wins label-free metrics by a margin. Labels are RNA-derived so they cannot pick the method.",
+    "evidence": {
+      "challenge.reference_labels_available.value": 19
+    },
+    "time": "2026-11-30 20:22:48"
+  },
+  {
+    "step": "planning",
+    "decision": "ATAC represented by TF-IDF/LSI with automatic removal of the depth component; RNA by log-normalized HVGs + PCA",
+    "rationale": "ATAC is >90% zeros and LSI component 1 tracks sequencing depth above the 0.7 threshold; RNA is ~95% zeros over 36601 genes.",
+    "evidence": {
+      "profile.modalities.atac.lsi_comp1_depth_abs_r": 0.9114,
+      "profile.modalities.atac.fraction_zero": 0.9129,
+      "profile.modalities.rna.fraction_zero": 0.9476
+    },
+    "time": "2026-11-30 20:22:54"
+  },
+  {
+    "step": "planning",
+    "decision": "Peak-gene links restricted to 36 canonical PBMC marker genes and lineage TFs, with a trans accessibility-matched null",
+    "rationale": "The objective asks to link accessible regions to marker genes; no questions allowed, so markers come from prior knowledge. Gene intervals exist for both modalities.",
+    "evidence": {
+      "profile.modalities.rna.has_intervals": true,
+      "profile.modalities.atac.has_intervals": true
+    },
+    "time": "2026-11-30 20:23:00"
+  },
+  {
+    "step": "revision",
+    "decision": "none",
+    "rationale": "Only joint_vs_rna failed: WNN clusters agree with the RNA-derived reference slightly less than RNA-only clusters. Reference labels are audit-only, so swapping the label-free selection (WNN won 3 of 4 graph_compare metrics) for a label-better candidate would be label leakage; the gaps between candidates are a few hundredths of ARI from single Leiden runs. A negative result against an RNA-favouring reference is reported as such. No steps failed.",
+    "evidence": {
+      "audit_wnn.ari": 0.7216,
+      "audit_rna.ari": 0.7405,
+      "audit_concat.ari": 0.7624,
+      "audit_atac.ari": 0.6906,
+      "cmp.joint.selected": "wnn"
+    },
+    "time": "2026-11-30 20:32:33"
+  },
+  {
+    "step": "interpretation",
+    "decision": "Accept WNN as the joint graph: claim that combining modalities improves label-free neighbourhood structure (stability, balanced agreement, held-out modality prediction) over RNA-only, but not reference-label recovery",
+    "rationale": "WNN beat RNA-only on stability, balanced agreement and held-out modality R2, tied on marker coherence; against reference labels WNN is between ATAC-only and RNA-only and concat is highest, all within a narrow ARI band.",
+    "evidence": {
+      "cmp.joint.wnn.stability_ari": 0.902,
+      "cmp.joint.rna_only.stability_ari": 0.8211,
+      "cmp.joint.wnn.balanced_agreement": 0.1722,
+      "cmp.joint.rna_only.balanced_agreement": 0.0331,
+      "cmp.joint.wnn.heldout_modality_r2": 0.5501,
+      "cmp.joint.rna_only.heldout_modality_r2": 0.4433,
+      "audit_wnn.ari": 0.7216,
+      "audit_rna.ari": 0.7405,
+      "audit_atac.ari": 0.6906,
+      "audit_concat.ari": 0.7624
+    },
+    "time": "2026-11-30 20:32:36"
+  },
+  {
+    "step": "interpretation",
+    "decision": "Accept flow scorer for unusual cells and contrastive (clip_fusion) space for RNA-ATAC discordance; claim only detection of synthetic corruption, and that flagged cells are moderately tied to RNA QC",
+    "rationale": "Flow beat kNN on stress AUROC by a wide margin and PPCA was at chance (expected on decorrelated PCA-type inputs); clip beat DCCA on swapped-pair AUROC. The flow score correlates with RNA QC outlier score. Discordance is visibly higher inside large homogeneous populations, so it partly reflects within-population ambiguity of pairing rather than biology.",
+    "evidence": {
+      "cmp.atyp.flow.stress_auroc": 0.9506,
+      "cmp.atyp.knn.stress_auroc": 0.6872,
+      "cmp.atyp.ppca.stress_auroc": 0.4996,
+      "atyp_flow.qc_spearman": 0.3075,
+      "cmp.disc.clip.stress_auroc": 0.9924,
+      "cmp.disc.dcca.stress_auroc": 0.9559
+    },
+    "time": "2026-11-30 20:32:40"
+  },
+  {
+    "step": "interpretation",
+    "decision": "Claim 17 populations covering all major PBMC lineages, panel annotation matching reference lineage for nearly all cells, and significant positive cis peak-gene links for canonical markers (EBF1, IL7R, KLRD1, MS4A1, LEF1, TCF7, CD8A, PRF1)",
+    "rationale": "Audit ARI passes the pre-registered floor; lineage accuracy is near one; significant links all positive, median r far above the trans null.",
+    "evidence": {
+      "clusters.n_clusters": 17,
+      "audit_clusters.ari": 0.7216,
+      "audit_annot.accuracy_lineage": 0.9957,
+      "audit_annot.accuracy_exact": 0.8763,
+      "links.n_significant": 65,
+      "links.n_pairs_tested": 981,
+      "links.median_r_sig": 0.8868,
+      "links.null_median_r": -0.0435,
+      "links.frac_positive_among_sig": 1.0
+    },
+    "time": "2026-11-30 20:32:42"
+  }
+]

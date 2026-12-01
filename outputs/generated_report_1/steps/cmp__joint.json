@@ -1,0 +1,102 @@
+{
+  "id": "joint",
+  "kind": "comparison",
+  "tool": "graph_compare",
+  "params": {},
+  "inputs": {
+    "candidates": {
+      "rna_only": "g_rna",
+      "atac_only": "g_atac",
+      "concat": "g_concat",
+      "wnn": "wnn",
+      "mvae": "g_mvae"
+    },
+    "rna": "pca_rna",
+    "atac": "lsi_atac",
+    "counts": "data:rna"
+  },
+  "started": "20:26:37",
+  "status": "ok",
+  "seconds": 10.8,
+  "outputs": {},
+  "metrics": {
+    "per_candidate": {
+      "rna_only": {
+        "stability_ari": 0.8211,
+        "modality_agreement_rna": 0.6688,
+        "heldout_r2_rna": 0.6708,
+        "modality_agreement_atac": 0.0331,
+        "heldout_r2_atac": 0.2159,
+        "balanced_agreement": 0.0331,
+        "heldout_modality_r2": 0.4433,
+        "marker_coherence": 0.8419
+      },
+      "atac_only": {
+        "stability_ari": 0.8926,
+        "modality_agreement_rna": 0.0363,
+        "heldout_r2_rna": 0.292,
+        "modality_agreement_atac": 0.6418,
+        "heldout_r2_atac": 0.5147,
+        "balanced_agreement": 0.0363,
+        "heldout_modality_r2": 0.4033,
+        "marker_coherence": 0.8386
+      },
+      "concat": {
+        "stability_ari": 0.8622,
+        "modality_agreement_rna": 0.1448,
+        "heldout_r2_rna": 0.5439,
+        "modality_agreement_atac": 0.1412,
+        "heldout_r2_atac": 0.4084,
+        "balanced_agreement": 0.1412,
+        "heldout_modality_r2": 0.4762,
+        "marker_coherence": 0.8423
+      },
+      "wnn": {
+        "stability_ari": 0.902,
+        "modality_agreement_rna": 0.1722,
+        "heldout_r2_rna": 0.5659,
+        "modality_agreement_atac": 0.2047,
+        "heldout_r2_atac": 0.5343,
+        "balanced_agreement": 0.1722,
+        "heldout_modality_r2": 0.5501,
+        "marker_coherence": 0.843
+      },
+      "mvae": {
+        "stability_ari": 0.7089,
+        "modality_agreement_rna": 0.0784,
+        "heldout_r2_rna": 0.3897,
+        "modality_agreement_atac": 0.0375,
+        "heldout_r2_atac": 0.2407,
+        "balanced_agreement": 0.0375,
+        "heldout_modality_r2": 0.3152,
+        "marker_coherence": 0.8433
+      }
+    },
+    "higher_is_better": {
+      "stability_ari": true,
+      "modality_agreement_rna": true,
+      "heldout_r2_rna": true,
+      "modality_agreement_atac": true,
+      "heldout_r2_atac": true,
+      "balanced_agreement": true,
+      "heldout_modality_r2": true,
+      "marker_coherence": true
+    }
+  },
+  "figures": [
+    "figures/cmp__joint__graph_compare.png"
+  ],
+  "tables": {
+    "n_clusters_leiden": {
+      "rna_only": 16,
+      "atac_only": 14,
+      "concat": 18,
+      "wnn": 17,
+      "mvae": 26
+    }
+  },
+  "notes": [
+    "label-free metrics: stability = mean ARI of Leiden on subsamples vs the full graph; modality agreement = Jaccard of top-k neighbours vs each modality's own kNN; heldout R^2 = predicting each modality's embedding from graph-neighbour averages; marker coherence = fraction of cells whose best lineage panel matches their Leiden cluster's best panel",
+    "a candidate built from one modality trivially agrees with it; compare the balanced/mean metrics"
+  ]
+}
