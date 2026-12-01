@@ -1,0 +1,178 @@
+- id: clip_encode
+  module: bioagent.tools.imagetext
+  stage: represent
+  heritage: mmrl
+  goals: {cross_modal_relation: supporting, integration: supporting, structure_discovery: supporting, prediction_annotation: supporting, atypicality: supporting}
+  tasks: [instance_retrieval, modality_fusion, clustering, classification, pair_discordance, representation_benchmark]
+  inputs:
+    images: {types: [images], optional: true}
+    texts: {types: [texts], optional: true}
+  outputs: {paired_embedding: paired_embedding, embedding: embedding, image: embedding, text: embedding}
+  params:
+    encoder: {default: biomedclip, type: str, doc: "biomedclip (PMC figure-caption pretraining) | openclip_vitb16 (LAION-2B web images)"}
+  transductive: true
+  gpu: true
+  timeout_s: 1800
+  baseline: true
+  evaluates: [n, matched_cosine_train]
+  description: "Frozen pretrained CLIP towers (L2-normalized). Give `images` and/or `texts`: with both, outputs `paired_embedding` (a = image, b = text) plus the separate `image` and `text` embeddings; with one, outputs `embedding`. Encodings are cached per run, so repeated plans do not recompute. No fitting (transductive only in the sense that every sample is encoded). BiomedCLIP was pretrained on PubMed Central figure-caption pairs, which overlap ROCO's source: retrieval numbers on ROCO are optimistic."
+- id: view
+  module: bioagent.tools.imagetext
+  stage: represent
+  heritage: new
+  goals: {integration: supporting, structure_discovery: supporting, prediction_annotation: supporting}
+  tasks: [modality_fusion, clustering, classification]
+  inputs:
+    paired_embedding: {types: [paired_embedding]}
+  outputs: {embedding: embedding}
+  params:
+    which: {default: a, type: str, doc: "a (first view, e.g. image) | b (second view, e.g. text) | mean (normalized mean, equal dims) | concat"}
+  transductive: true
+  timeout_s: 60
+  evaluates: [dim]
+  description: "Takes one view of a paired embedding (a or b), or combines both (mean / concat) into an `embedding` for clustering, kNN graphs or classifiers. Use which=a on image-text pairs to cluster images without caption information."
+- id: cca_align
+  module: bioagent.tools.imagetext
+  stage: align
+  heritage: mmrl
+  goals: {cross_modal_relation: primary, integration: supporting}
+  tasks: [instance_retrieval, modality_fusion]
+  inputs:
+    paired_embedding: {types: [paired_embedding]}
+  outputs: {paired_embedding: paired_embedding}
+  params:
+    d: {default: 64, type: int, doc: "number of canonical dimensions"}
+    reg: {default: 0.1, type: float, doc: "ridge added to each within-view covariance, as a multiple of its mean variance"}
+    power: {default: 1.0, type: float, doc: "canonical dimensions are weighted by correlation^power (0 = unweighted)"}
+  timeout_s: 300
+  evaluates: [d, canon_corr_1, canon_corr_mean]
+  description: "Closed-form regularized CCA fitted on training pairs; both views are projected into the shared canonical space (weighted by canonical correlation) and L2-normalized. A linear, cheap alignment challenger to the frozen paired embedding."
+- id: contrastive_align
+  module: bioagent.tools.imagetext
+  stage: align
+  heritage: mmrl
+  goals: {cross_modal_relation: primary, integration: supporting}
+  tasks: [instance_retrieval, modality_fusion]
+  inputs:
+    paired_embedding: {types: [paired_embedding]}
+  outputs: {paired_embedding: paired_embedding}
+  params:
+    d: {default: 0, type: int, doc: "output dimension; 0 = keep the input dimension (identity-initialized heads)"}
+    epochs: {default: 60, type: int, doc: "maximum training epochs (early stopping on validation InfoNCE)"}
+    temperature: {default: 0.02, type: float, doc: "InfoNCE temperature"}
+    lr: {default: 0.0001, type: float, doc: "AdamW learning rate"}
+    batch_size: {default: 256, type: int, doc: "pairs per batch (in-batch negatives)"}
+    hidden: {default: 512, type: int, doc: "hidden width of the residual MLP"}
+    weight_decay: {default: 0.01, type: float, doc: "AdamW weight decay (pulls the heads towards their initial map)"}
+    patience: {default: 8, type: int, doc: "epochs without validation improvement before stopping"}
+  gpu: true
+  timeout_s: 900
+  evaluates: [epochs_run, best_epoch, val_loss_init, val_loss_best]
+  description: "CLIP-style two-tower projection heads on top of a frozen paired embedding, trained with symmetric InfoNCE on training pairs. Heads are residual and start at the identity (or at CCA when the view dimensions differ), and the state with the lowest validation loss is kept (epoch 0 = untrained), so it does not do worse than its input on the validation loss. Deadline-aware. Validation is used for early stopping, so its validation retrieval is mildly optimistic."
+- id: retrieval_compare
+  module: bioagent.tools.imagetext
+  stage: evaluate
+  heritage: mmrl
+  goals: {cross_modal_relation: primary}
+  tasks: [instance_retrieval]
+  inputs:
+    candidates: {types: [paired_embedding], variadic: true}
+  outputs: {}
+  params: {}
+  uses_labels: false
+  timeout_s: 300
+  evaluates: [i2t_r1, i2t_r5, i2t_r10, t2i_r1, t2i_r5, t2i_r10, mean_r10, median_rank]
+  description: "Compares paired embeddings by cross-modal retrieval on the validation split (gallery = all validation pairs): Recall@1/5/10 image->text (i2t, a->b) and text->image (t2i), mean bidirectional R@10 (mean_r10, the selection metric) and median rank, ties counted pessimistically. Reports random K/N reference values and a recall@K curve figure. Label-free."
+- id: retrieval_test
+  module: bioagent.tools.imagetext
+  stage: describe
+  heritage: mmrl
+  goals: {cross_modal_relation: primary}
+  tasks: [instance_retrieval]
+  inputs:
+    paired_embedding: {types: [paired_embedding]}
+  outputs: {table: table}
+  params: {}
+  timeout_s: 300
+  evaluates: [i2t_r1, i2t_r5, i2t_r10, t2i_r1, t2i_r5, t2i_r10, mean_r10, median_rank, null_mean_r10, random_r10, alignment_gap]
+  description: "Final held-out retrieval on the test split (gallery = all test pairs) for the one selected candidate: the same metrics as retrieval_compare, a shuffled-caption null (null_*), random K/N references, a table of the five worst-ranked test pairs (caption snippet, ranks) and a figure of best hits and worst misses with their images. Run once, after selection."
+- id: near_duplicates
+  module: bioagent.tools.imagetext
+  stage: qc
+  heritage: new
+  goals: {cross_modal_relation: supporting, prediction_annotation: supporting}
+  tasks: [instance_retrieval, classification]
+  inputs:
+    embedding: {types: [embedding]}
+    texts: {types: [texts], optional: true}
+  outputs: {table: table}
+  params:
+    threshold: {default: 0.95, type: float, doc: "cosine above which a held-out item counts as a near duplicate of its nearest training item"}
+  transductive: true
+  timeout_s: 300
+  evaluates: [val_near_dup_frac, test_near_dup_frac, val_exact_dup_captions, test_exact_dup_captions]
+  description: "Train/held-out leakage audit: fraction of validation and test items whose nearest training item (cosine, e.g. on the image view) exceeds the threshold, plus identical captions across splits when `texts` is given; table of the pairs. Run before trusting held-out retrieval or classification; numbers are only comparable with benchmarks on the same split."
+- id: pair_discordance
+  module: bioagent.tools.imagetext
+  stage: score
+  heritage: new
+  goals: {atypicality: primary, cross_modal_relation: supporting}
+  tasks: [pair_discordance]
+  inputs:
+    paired_embedding: {types: [paired_embedding]}
+  outputs: {scores: scores, table: table}
+  params:
+    method: {default: cosine, type: str, doc: "cosine (1 - matched cosine) | zscore (matched cosine standardized against mismatched partners in the same split; corrects hubness)"}
+    stress_frac: {default: 0.05, type: float, doc: "fraction of test captions swapped for the synthetic stress test"}
+  transductive: true
+  timeout_s: 300
+  evaluates: [stress_auroc, test_score_mean]
+  description: "Scores how poorly each item's two views agree (higher = more discordant image-caption pair). Metrics include a synthetic stress test (stress_auroc): a fraction of test captions is swapped and the AUROC of the score for finding them is reported. Outputs per-sample scores, a table of the 20 most discordant test pairs with caption snippets, and score distributions."
+- id: topic_model
+  module: bioagent.tools.imagetext
+  stage: describe
+  heritage: new
+  goals: {structure_discovery: primary, differential_characterization: supporting}
+  tasks: [topic_discovery]
+  inputs:
+    texts: {types: [texts]}
+  outputs: {labels: labels, table: table}
+  params:
+    n_topics: {default: 8, type: int, doc: "number of NMF topics"}
+    min_df: {default: 3, type: int, doc: "minimum number of training texts a term must occur in"}
+  timeout_s: 300
+  evaluates: [n_topics, reconstruction_error, reconstruction_error_rel, smallest_topic_frac, largest_topic_frac]
+  description: "Caption topics: TF-IDF (unigrams + bigrams; English and figure-language stop words such as image, figure, arrow, shows) and NMF fitted on training texts; outputs the dominant topic per text as cluster labels and the top 10 terms per topic."
+- id: term_enrichment
+  module: bioagent.tools.imagetext
+  stage: test
+  heritage: new
+  goals: {differential_characterization: primary, structure_discovery: supporting}
+  tasks: [topic_prevalence, group_markers]
+  inputs:
+    texts: {types: [texts]}
+    labels: {types: [labels]}
+  outputs: {table: table}
+  params:
+    top_n: {default: 10, type: int, doc: "enriched terms reported per group"}
+    prior_weight: {default: 0.1, type: float, doc: "Dirichlet prior = prior_weight x pooled corpus counts"}
+    min_df: {default: 3, type: int, doc: "minimum document frequency of a term"}
+  transductive: true
+  timeout_s: 300
+  evaluates: [n_groups, median_terms_abs_z_gt3]
+  description: "Words and bigrams that distinguish each group of texts (e.g. image clusters) from the rest: weighted log-odds ratio with an informative Dirichlet prior (Monroe et al. 2008) and z-scores; table of top terms per group and a z-score heatmap. Circularity: cluster on image-only embeddings (view which=a) before enrichment; groups derived from text or joint embeddings partly reflect the words themselves."
+- id: cluster_topic_agreement
+  module: bioagent.tools.imagetext
+  stage: describe
+  heritage: new
+  goals: {structure_discovery: supporting, differential_characterization: supporting}
+  tasks: [clustering, topic_discovery]
+  inputs:
+    a: {types: [labels]}
+    b: {types: [labels]}
+  outputs: {table: table}
+  params: {}
+  transductive: true
+  timeout_s: 120
+  evaluates: [nmi, ari]
+  description: "Agreement between two label sets on the same samples (e.g. image clusters `a` vs caption topics `b`): NMI, ARI and a row-normalized contingency heatmap. Label-free unless one of the inputs is reference labels."

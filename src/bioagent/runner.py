@@ -170,7 +170,10 @@ def run_comparison(run: Run, c: dict) -> dict:
         return res
     sel = select_winner(per, higher, metrics, c["baseline"], margin, rule.get("min_wins"))
     res = {"id": cid, "status": "ok", "serves": c.get("serves"), "evaluator": c["evaluator"], "candidates": cands,
-           "baseline": c["baseline"], "per_candidate": per, "higher_is_better": higher, "failed_candidates":
+           "baseline": c["baseline"], "per_candidate": per, "higher_is_better": higher,
+           "extra": {k: v for k, v in (ev_rec.get("metrics") or {}).items()
+                     if k not in ("per_candidate", "higher_is_better")},
+           "failed_candidates":
            sorted(failed), "figures": ev_rec.get("figures", []), "notes": ev_rec.get("notes", []), **sel}
     _store_cmp(run, cid, res)
     return res

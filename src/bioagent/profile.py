@@ -106,8 +106,9 @@ def detect_challenges(ds: Dataset, prof: dict, f: dict) -> list[dict]:
     if not f["batch"]:
         out.append(_challenge(
             "single_batch", "info", [("profile.n_batches", prof.get("n_batches", 1), 1)],
-            "No batch/donor structure: batch harmonization is not applicable and is not assessable; cell-level "
-            "tests treat cells as replicates of one sample, so p-values are descriptive only.", []))
+            "No batch/donor structure is recorded: batch harmonization is not applicable and batch effects are not "
+            "assessable (not shown to be absent); per-sample tests treat samples from one source as replicates, so "
+            "p-values are descriptive only.", []))
     if prof.get("labeled"):
         r = prof.get("imbalance_ratio_max_over_min", 1)
         if r > 10:

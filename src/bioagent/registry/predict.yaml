@@ -1,0 +1,38 @@
+- id: classify
+  module: bioagent.tools.predict
+  stage: predict
+  heritage: mmrl
+  goals: {prediction_annotation: primary}
+  tasks: [classification]
+  inputs:
+    embedding: {types: [embedding]}
+  outputs: {labels: labels, table: table}
+  params:
+    model: {default: logreg, type: str, doc: "logreg (class-balanced) | knn (15-NN cosine) | rf (random forest) | mlp"}
+    label: {default: null, type: str, doc: "obs column to predict; default the dataset label column"}
+    exclude_classes_below: {default: 5, type: int, doc: "classes with fewer training samples are excluded from fitting and evaluation"}
+    cv_folds: {default: 5, type: int, doc: "stratified CV folds on the training split"}
+  requires: [labels]
+  uses_labels: true
+  timeout_s: 900
+  baseline: true
+  evaluates: [val_macro_f1, val_balanced_accuracy, val_accuracy, test_macro_f1, test_balanced_accuracy, test_accuracy, majority_test_macro_f1, majority_test_accuracy, cv_macro_f1_mean]
+  description: "Supervised classifier on any embedding, fitted on the training split (standardized features): predicted labels for all samples, validation and test macro-F1 / balanced accuracy / accuracy, majority-class baseline, stratified CV macro-F1 on train, per-class F1 table and a test confusion matrix."
+- id: classify_compare
+  module: bioagent.tools.predict
+  stage: evaluate
+  heritage: mmrl
+  goals: {prediction_annotation: primary}
+  tasks: [classification]
+  inputs:
+    candidates: {types: [embedding], variadic: true}
+  outputs: {}
+  params:
+    model: {default: logreg, type: str, doc: "logreg | knn | rf | mlp (the same for every candidate)"}
+    label: {default: null, type: str, doc: "obs column to predict; default the dataset label column"}
+    exclude_classes_below: {default: 5, type: int, doc: "minimum training count of a class"}
+  requires: [labels]
+  uses_labels: true
+  timeout_s: 900
+  evaluates: [val_macro_f1, val_balanced_accuracy, val_accuracy]
+  description: "Selects feature sets for a classification task: the same classifier and seed on each candidate embedding, fitted on train, validation macro-F1 / balanced accuracy / accuracy per candidate."

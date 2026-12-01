@@ -71,3 +71,4 @@ torchvision = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32' or s
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: takes more than ~30 s or needs GPU/pretrained models"]
