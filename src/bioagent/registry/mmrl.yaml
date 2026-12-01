@@ -1,0 +1,442 @@
+# Representation-learning family (heritage: mmrl). Module: bioagent.tools.mmrl_methods
+- id: simclr
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark, clustering]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 32, type: int, doc: output dimension}
+    hidden: {default: 256, type: int, doc: hidden width}
+    depth: {default: 2, type: int, doc: MLP depth}
+    epochs: {default: 100, type: int, doc: maximum epochs (early stopping on validation rows)}
+    batch_size: {default: 256, type: int, doc: minibatch size}
+    lr: {default: 0.001, type: float, doc: learning rate}
+    mask: {default: 0.3, type: float, doc: feature-masking probability of the augmentation}
+    noise: {default: 0.1, type: float, doc: Gaussian noise (x feature std) of the augmentation}
+    temperature: {default: 0.2, type: float, doc: InfoNCE temperature}
+    standardize: {default: true, type: bool, doc: standardize inputs with training-row statistics}
+  gpu: true
+  timeout_s: 900
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget]
+  description: 'SimCLR on vector data: two masked/noisy views per sample, InfoNCE on a projection head; label-free representation of one modality. The feature-masking augmentation is generic, so gains over PCA are not guaranteed - benchmark it.'
+- id: moco
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark, clustering]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 32, type: int, doc: output dimension}
+    hidden: {default: 256, type: int, doc: hidden width}
+    depth: {default: 2, type: int, doc: MLP depth}
+    epochs: {default: 100, type: int, doc: maximum epochs (early stopping on validation rows)}
+    batch_size: {default: 256, type: int, doc: minibatch size}
+    lr: {default: 0.001, type: float, doc: learning rate}
+    mask: {default: 0.3, type: float, doc: feature-masking probability of the augmentation}
+    noise: {default: 0.1, type: float, doc: Gaussian noise (x feature std) of the augmentation}
+    temperature: {default: 0.2, type: float, doc: InfoNCE temperature}
+    queue: {default: 4096, type: int, doc: negative-key queue length}
+    momentum: {default: 0.99, type: float, doc: key-encoder EMA}
+    standardize: {default: true, type: bool, doc: standardize inputs with training-row statistics}
+  gpu: true
+  timeout_s: 900
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget]
+  description: 'MoCo on vector data: momentum key encoder with a queue of negatives; label-free. Same augmentation caveat as SimCLR; useful when batches are small relative to the dataset.'
+- id: byol
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark, clustering]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 32, type: int, doc: output dimension}
+    hidden: {default: 256, type: int, doc: hidden width}
+    depth: {default: 2, type: int, doc: MLP depth}
+    epochs: {default: 100, type: int, doc: maximum epochs (early stopping on validation rows)}
+    batch_size: {default: 256, type: int, doc: minibatch size}
+    lr: {default: 0.001, type: float, doc: learning rate}
+    mask: {default: 0.3, type: float, doc: feature-masking probability of the augmentation}
+    noise: {default: 0.1, type: float, doc: Gaussian noise (x feature std) of the augmentation}
+    momentum: {default: 0.99, type: float, doc: target-network EMA}
+    standardize: {default: true, type: bool, doc: standardize inputs with training-row statistics}
+  gpu: true
+  timeout_s: 900
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget]
+  description: 'BYOL on vector data: an online network predicts an EMA target''s projection of another view, no negatives; label-free. Can collapse with weak augmentations - check downstream structure.'
+- id: simsiam
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark, clustering]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 32, type: int, doc: output dimension}
+    hidden: {default: 256, type: int, doc: hidden width}
+    depth: {default: 2, type: int, doc: MLP depth}
+    epochs: {default: 100, type: int, doc: maximum epochs (early stopping on validation rows)}
+    batch_size: {default: 256, type: int, doc: minibatch size}
+    lr: {default: 0.001, type: float, doc: learning rate}
+    mask: {default: 0.3, type: float, doc: feature-masking probability of the augmentation}
+    noise: {default: 0.1, type: float, doc: Gaussian noise (x feature std) of the augmentation}
+    standardize: {default: true, type: bool, doc: standardize inputs with training-row statistics}
+  gpu: true
+  timeout_s: 900
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget]
+  description: 'SimSiam on vector data: Siamese predictor with stop-gradient, no negatives or momentum; label-free. Lightest SSL option and the most prone to collapse.'
+- id: mae
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark, clustering]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 32, type: int, doc: output dimension}
+    hidden: {default: 256, type: int, doc: hidden width}
+    depth: {default: 2, type: int, doc: MLP depth}
+    epochs: {default: 100, type: int, doc: maximum epochs (early stopping on validation rows)}
+    batch_size: {default: 256, type: int, doc: minibatch size}
+    lr: {default: 0.001, type: float, doc: learning rate}
+    mask: {default: 0.5, type: float, doc: fraction of features masked}
+    standardize: {default: true, type: bool, doc: standardize inputs with training-row statistics}
+  gpu: true
+  timeout_s: 900
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget]
+  description: 'Masked autoencoder for feature vectors: reconstruct randomly masked features; label-free. A good default SSL baseline for tabular/omics features; favours high-variance features.'
+- id: pls
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {prediction_annotation: supporting}
+  tasks: [classification, label_transfer]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 10, type: int, doc: components}
+  requires: [labels]
+  uses_labels: true
+  timeout_s: 600
+  evaluates: [n_train_labelled, d]
+  description: 'Partial least squares against one-hot training labels; a supervised linear representation for classification or label transfer. Uses labels: evaluate only on held-out rows.'
+- id: sir
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {prediction_annotation: supporting}
+  tasks: [classification, label_transfer]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 10, type: int, doc: 'directions (at most #classes - 1)'}
+  requires: [labels]
+  uses_labels: true
+  timeout_s: 600
+  evaluates: [n_train_labelled, d]
+  description: 'Sliced inverse regression with classes as slices (whitened inputs; wide inputs reduced to 50 PCs); finds class-mean directions. At most #classes - 1 directions; uses labels.'
+- id: save
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {prediction_annotation: supporting}
+  tasks: [classification, label_transfer]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 10, type: int, doc: directions}
+  requires: [labels]
+  uses_labels: true
+  timeout_s: 600
+  evaluates: [n_train_labelled, d]
+  description: 'Sliced average variance estimation: directions where class covariances differ (complements SIR when classes share means). Uses labels; unstable for classes with few training rows.'
+- id: spca
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {prediction_annotation: supporting}
+  tasks: [classification, label_transfer]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 10, type: int, doc: components}
+    n_features: {default: 200, type: int, doc: features kept by ANOVA F}
+  requires: [labels]
+  uses_labels: true
+  timeout_s: 600
+  evaluates: [n_train_labelled, d]
+  description: 'Supervised PCA: PCA on the features most associated with the training labels (ANOVA F). Works best on feature-level inputs; uses labels.'
+- id: nca
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {prediction_annotation: supporting}
+  tasks: [classification, label_transfer]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 10, type: int, doc: components}
+    max_train: {default: 3000, type: int, doc: training rows used (subsample)}
+    pca_first: {default: 50, type: int, doc: PCA dimension before NCA}
+  requires: [labels]
+  uses_labels: true
+  timeout_s: 600
+  evaluates: [n_train_labelled, d]
+  description: 'Neighbourhood components analysis: linear metric learning that optimises kNN classification of the training labels. Fitted on a training subsample for speed; uses labels.'
+- id: cpca
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {structure_discovery: supporting, differential_characterization: supporting}
+  tasks: [representation_benchmark, group_markers]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 10, type: int, doc: components}
+    alpha: {default: 1.0, type: float, doc: background contrast strength}
+  requires: [groups]
+  gpu: false
+  timeout_s: 600
+  evaluates: [n_foreground, n_background, top_eigenvalue]
+  description: 'Contrastive PCA: top eigenvectors of C_fg - alpha C_bg, the variation enriched in the foreground group. Needs a foreground/background column; results depend on alpha.'
+- id: pcpca
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {structure_discovery: supporting, differential_characterization: supporting}
+  tasks: [representation_benchmark, group_markers]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 10, type: int, doc: components}
+    gamma: {default: 0.5, type: float, doc: background weight (< n_fg/n_bg)}
+  requires: [groups]
+  gpu: false
+  timeout_s: 600
+  evaluates: [n_foreground, n_background, sigma2]
+  description: 'Probabilistic contrastive PCA (closed-form ML loadings, posterior-mean embedding): foreground-specific variation with a noise model. Needs a foreground/background column; gamma must stay below n_fg/n_bg.'
+- id: clvm
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {structure_discovery: supporting, differential_characterization: supporting}
+  tasks: [representation_benchmark, group_markers]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d_shared: {default: 10, type: int, doc: shared factors}
+    d_fg: {default: 5, type: int, doc: foreground-specific factors (output dimension)}
+    epochs: {default: 300, type: int, doc: gradient steps}
+    lr: {default: 0.05, type: float, doc: learning rate}
+  requires: [groups]
+  gpu: true
+  timeout_s: 600
+  evaluates: [n_foreground, n_background, final_train_loss, epochs_run, seconds, stopped_by_budget]
+  description: 'Contrastive latent variable model: shared plus foreground-specific Gaussian factors fitted by exact likelihood; outputs the foreground-specific factors. Needs a foreground/background column and <= 1000 input features.'
+- id: gcn
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark, clustering]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 32, type: int, doc: output dimension}
+    hidden: {default: 128, type: int, doc: hidden width}
+    k: {default: 15, type: int, doc: kNN graph size}
+    epochs: {default: 200, type: int, doc: full-graph training steps}
+    lr: {default: 0.005, type: float, doc: learning rate}
+    mask: {default: 0.3, type: float, doc: fraction of nodes whose features are masked}
+    standardize: {default: true, type: bool, doc: standardize features}
+  transductive: true
+  gpu: true
+  timeout_s: 900
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget, n_edges]
+  description: Two-layer GCN autoencoder on a kNN graph of all samples (masked feature + edge reconstruction); smooths each sample with its neighbours. Transductive and label-free; kNN shortcuts between populations leak signal across them.
+- id: gat
+  module: bioagent.tools.mmrl_methods
+  stage: represent
+  heritage: mmrl
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark, clustering]
+  inputs:
+    embedding:
+      types: [embedding, matrix]
+  outputs: {embedding: embedding}
+  params:
+    d: {default: 32, type: int, doc: output dimension}
+    hidden: {default: 128, type: int, doc: hidden width}
+    k: {default: 15, type: int, doc: kNN graph size}
+    epochs: {default: 200, type: int, doc: full-graph training steps}
+    lr: {default: 0.005, type: float, doc: learning rate}
+    mask: {default: 0.3, type: float, doc: fraction of nodes whose features are masked}
+    standardize: {default: true, type: bool, doc: standardize features}
+  transductive: true
+  gpu: true
+  timeout_s: 900
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget, n_edges]
+  description: Two-layer graph-attention autoencoder (4 heads) on a kNN graph of all samples; learns neighbour weights instead of uniform smoothing. Transductive and label-free; slower and less stable than gcn.
+- id: dcca
+  module: bioagent.tools.mmrl_methods
+  stage: integrate
+  heritage: mmrl
+  goals: {integration: primary}
+  tasks: [modality_fusion]
+  inputs:
+    a:
+      types: [embedding, matrix]
+    b:
+      types: [embedding, matrix]
+  outputs: {paired_embedding: paired_embedding, embedding: embedding}
+  params:
+    d: {default: 20, type: int, doc: shared dimension}
+    hidden: {default: 256, type: int, doc: hidden width}
+    depth: {default: 2, type: int, doc: MLP depth}
+    epochs: {default: 100, type: int, doc: maximum epochs (early stopping on validation pairs)}
+    batch_size: {default: 512, type: int, doc: minibatch size (CCA needs large batches)}
+    lr: {default: 0.001, type: float, doc: learning rate}
+    standardize: {default: true, type: bool, doc: standardize inputs with training-row statistics}
+  requires: [paired]
+  gpu: true
+  timeout_s: 1200
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget, mean_canonical_corr_train, val_pair_cosine]
+  description: 'Deep CCA: MLP towers maximising total canonical correlation between two views, then linear CCA on the tower outputs; fused = mean of canonical variates. Keeps only shared (correlated) signal; modality-specific structure is discarded.'
+- id: clip_fusion
+  module: bioagent.tools.mmrl_methods
+  stage: integrate
+  heritage: mmrl
+  goals: {integration: primary}
+  tasks: [modality_fusion]
+  inputs:
+    a:
+      types: [embedding, matrix]
+    b:
+      types: [embedding, matrix]
+  outputs: {paired_embedding: paired_embedding, embedding: embedding}
+  params:
+    d: {default: 64, type: int, doc: shared dimension}
+    hidden: {default: 256, type: int, doc: hidden width}
+    depth: {default: 2, type: int, doc: MLP depth}
+    epochs: {default: 100, type: int, doc: maximum epochs (early stopping on validation pairs)}
+    batch_size: {default: 256, type: int, doc: minibatch size}
+    lr: {default: 0.001, type: float, doc: learning rate}
+    temperature: {default: 0.07, type: float, doc: InfoNCE temperature}
+    standardize: {default: true, type: bool, doc: standardize inputs with training-row statistics}
+  requires: [paired]
+  gpu: true
+  timeout_s: 1200
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget, val_pair_cosine]
+  description: CLIP-style contrastive alignment of two views (MLP towers, symmetric InfoNCE); aligned unit vectors suit cross-modal retrieval. Needs many paired samples; fused = mean of unit vectors.
+- id: vicreg_fusion
+  module: bioagent.tools.mmrl_methods
+  stage: integrate
+  heritage: mmrl
+  goals: {integration: primary}
+  tasks: [modality_fusion]
+  inputs:
+    a:
+      types: [embedding, matrix]
+    b:
+      types: [embedding, matrix]
+  outputs: {paired_embedding: paired_embedding, embedding: embedding}
+  params:
+    d: {default: 64, type: int, doc: shared dimension}
+    hidden: {default: 256, type: int, doc: hidden width}
+    depth: {default: 2, type: int, doc: MLP depth}
+    epochs: {default: 100, type: int, doc: maximum epochs (early stopping on validation pairs)}
+    batch_size: {default: 256, type: int, doc: minibatch size}
+    lr: {default: 0.001, type: float, doc: learning rate}
+    standardize: {default: true, type: bool, doc: standardize inputs with training-row statistics}
+  requires: [paired]
+  gpu: true
+  timeout_s: 1200
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget, val_pair_cosine]
+  description: 'Cross-modal VICReg: invariance between the two views'' embeddings plus variance/covariance regularisers, no negatives. A robust default at moderate sample sizes; fused = mean of views.'
+- id: barlow_fusion
+  module: bioagent.tools.mmrl_methods
+  stage: integrate
+  heritage: mmrl
+  goals: {integration: primary}
+  tasks: [modality_fusion]
+  inputs:
+    a:
+      types: [embedding, matrix]
+    b:
+      types: [embedding, matrix]
+  outputs: {paired_embedding: paired_embedding, embedding: embedding}
+  params:
+    d: {default: 64, type: int, doc: shared dimension}
+    hidden: {default: 256, type: int, doc: hidden width}
+    depth: {default: 2, type: int, doc: MLP depth}
+    epochs: {default: 100, type: int, doc: maximum epochs (early stopping on validation pairs)}
+    batch_size: {default: 256, type: int, doc: minibatch size}
+    lr: {default: 0.001, type: float, doc: learning rate}
+    standardize: {default: true, type: bool, doc: standardize inputs with training-row statistics}
+  requires: [paired]
+  gpu: true
+  timeout_s: 1200
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget, val_pair_cosine]
+  description: 'Cross-modal Barlow Twins: cross-correlation of the two views'' embeddings driven to identity, giving a redundancy-reduced shared space. Sensitive to the output dimension; fused = mean of views.'
+- id: mvae_fusion
+  module: bioagent.tools.mmrl_methods
+  stage: integrate
+  heritage: mmrl
+  goals: {integration: primary}
+  tasks: [modality_fusion]
+  inputs:
+    a:
+      types: [embedding, matrix]
+    b:
+      types: [embedding, matrix]
+  outputs: {paired_embedding: paired_embedding, embedding: embedding}
+  params:
+    d: {default: 20, type: int, doc: latent dimension}
+    hidden: {default: 256, type: int, doc: hidden width}
+    depth: {default: 2, type: int, doc: MLP depth}
+    epochs: {default: 150, type: int, doc: maximum epochs (early stopping on validation pairs)}
+    batch_size: {default: 256, type: int, doc: minibatch size}
+    lr: {default: 0.001, type: float, doc: learning rate}
+    beta: {default: 1.0, type: float, doc: KL weight}
+    standardize: {default: true, type: bool, doc: standardize inputs with training-row statistics}
+  requires: [paired]
+  gpu: true
+  timeout_s: 1200
+  evaluates: [final_train_loss, final_val_loss, epochs_run, seconds, stopped_by_budget]
+  description: Product-of-experts multimodal VAE with Gaussian likelihoods on two embeddings; fused = joint posterior mean, paired views = each expert alone. Keeps modality-specific as well as shared variation; inputs are standardized.

@@ -1,0 +1,185 @@
+# Dimension-reduction family (heritage: dr-agent). Module: bioagent.tools.dr
+- id: umap
+  module: bioagent.tools.dr
+  stage: visualize
+  heritage: dr
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding, matrix]}
+  outputs: {viz2d: viz2d}
+  params:
+    n_neighbors: {default: 15, type: int, doc: "neighbourhood size; larger keeps more global structure"}
+    min_dist: {default: 0.1, type: float, doc: "display packing; does not change the data"}
+    metric: {default: euclidean, type: str, doc: "input-space metric (euclidean, cosine, correlation)"}
+  transductive: true
+  timeout_s: 600
+  baseline: true
+  evaluates: [seconds]
+  description: "UMAP 2-D layout of an analytical embedding (dense, <= 3000 dims); the default picture for clusters and neighbourhoods. Cluster sizes and inter-cluster gaps are not metric."
+- id: tsne
+  module: bioagent.tools.dr
+  stage: visualize
+  heritage: dr
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding, matrix]}
+  outputs: {viz2d: viz2d}
+  params:
+    perplexity: {default: 30.0, type: float, doc: "effective neighbourhood size; must be < n/3"}
+    n_iter: {default: 500, type: int, doc: "optimisation iterations after early exaggeration"}
+  transductive: true
+  timeout_s: 600
+  evaluates: [seconds, kl_divergence]
+  description: "t-SNE 2-D layout (openTSNE, FFT-accelerated); strongest local neighbourhood preservation. Global arrangement, cluster sizes and distances between clusters are not interpretable."
+- id: pacmap
+  module: bioagent.tools.dr
+  stage: visualize
+  heritage: dr
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding, matrix]}
+  outputs: {viz2d: viz2d}
+  params:
+    n_neighbors: {default: 10, type: int, doc: "near-pair count per point"}
+  transductive: true
+  timeout_s: 600
+  evaluates: [seconds]
+  description: "PaCMAP 2-D layout; fast and keeps the arrangement of groups better than t-SNE/UMAP. Distances and group sizes are still not to scale."
+- id: phate
+  module: bioagent.tools.dr
+  stage: visualize
+  heritage: dr
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding, matrix]}
+  outputs: {viz2d: viz2d}
+  params:
+    knn: {default: 5, type: int, doc: "kNN for the adaptive kernel"}
+    t: {default: auto, type: str, doc: "diffusion time ('auto' = von Neumann entropy knee) or an integer"}
+  transductive: true
+  timeout_s: 900
+  evaluates: [seconds, diffusion_t]
+  description: "PHATE 2-D layout; use for continuous trajectories and gradients (differentiation, time courses). Diffusion can draw paths that bridge genuinely separate groups."
+- id: mds
+  module: bioagent.tools.dr
+  stage: visualize
+  heritage: dr
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding, matrix]}
+  outputs: {viz2d: viz2d}
+  params:
+    metric: {default: true, type: bool, doc: "metric (true) or non-metric/ordinal (false) MDS"}
+    n_init: {default: 1, type: int, doc: "SMACOF restarts"}
+    max_samples: {default: 3000, type: int, doc: "refuse above this many samples (O(n^2), no out-of-sample extension)"}
+  transductive: true
+  timeout_s: 900
+  evaluates: [seconds, kruskal_stress]
+  description: "Metric MDS (SMACOF) 2-D layout that tries to keep all pairwise distances; for small datasets (<= 3000 samples) where global distances matter. Refuses larger inputs."
+- id: isomap
+  module: bioagent.tools.dr
+  stage: visualize
+  heritage: dr
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding, matrix]}
+  outputs: {viz2d: viz2d, embedding: embedding}
+  params:
+    n_components: {default: 2, type: int, doc: "2 -> viz2d; >2 -> analytical embedding"}
+    n_neighbors: {default: 10, type: int, doc: "kNN graph size; the graph must be connected"}
+    max_fit: {default: 3000, type: int, doc: "training rows fitted (seeded subsample); others are transformed"}
+  timeout_s: 600
+  evaluates: [seconds, n_fit, reconstruction_error]
+  description: "Isomap (geodesic MDS on a kNN graph) fitted on training rows and applied to all; use for a single smooth manifold. Refuses disconnected graphs; one shortcut edge corrupts the whole embedding."
+- id: kernel_pca
+  module: bioagent.tools.dr
+  stage: visualize
+  heritage: dr
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding, matrix]}
+  outputs: {viz2d: viz2d, embedding: embedding}
+  params:
+    n_components: {default: 2, type: int, doc: "2 -> viz2d; >2 -> analytical embedding"}
+    kernel: {default: rbf, type: str, doc: "rbf, poly, sigmoid, cosine, laplacian"}
+    gamma: {default: null, type: float, doc: "kernel width; null = 1/median squared distance"}
+    max_fit: {default: 3000, type: int, doc: "training rows fitted (seeded subsample); others are transformed"}
+  timeout_s: 600
+  evaluates: [seconds, n_fit, gamma, top_eigenvalue_share]
+  description: "Kernel PCA (RBF by default, median-heuristic width) fitted on training rows; a nonlinear but deterministic projection, usable as an analytical embedding with n_components > 2. Sensitive to the kernel width."
+- id: laplacian_eigenmaps
+  module: bioagent.tools.dr
+  stage: visualize
+  heritage: dr
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding, matrix]}
+  outputs: {viz2d: viz2d, embedding: embedding}
+  params:
+    n_components: {default: 2, type: int, doc: "2 -> viz2d; >2 -> analytical embedding"}
+    n_neighbors: {default: 15, type: int, doc: "kNN graph size; the graph must be connected"}
+    max_fit: {default: 5000, type: int, doc: "training rows fitted; others placed by Nystrom extension"}
+  timeout_s: 600
+  evaluates: [seconds, n_fit, first_eigenvalue]
+  description: "Laplacian Eigenmaps (spectral embedding of the kNN graph) fitted on training rows with Nystrom extension; keeps local neighbourhoods only. Refuses disconnected graphs (it would return component indicators)."
+- id: diffusion_map
+  module: bioagent.tools.dr
+  stage: visualize
+  heritage: dr
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark]
+  inputs:
+    embedding: {types: [embedding, matrix]}
+  outputs: {viz2d: viz2d, embedding: embedding}
+  params:
+    n_components: {default: 2, type: int, doc: "2 -> viz2d; >2 -> analytical embedding"}
+    epsilon: {default: null, type: float, doc: "kernel bandwidth; null = kernel-sum rule + connectivity floor"}
+    alpha: {default: 1.0, type: float, doc: "density normalisation (1 = Laplace-Beltrami)"}
+    t: {default: 1, type: int, doc: "diffusion time"}
+    max_fit: {default: 2000, type: int, doc: "training rows fitted (dense n x n eigenproblem); others by Nystrom"}
+  timeout_s: 600
+  evaluates: [seconds, n_fit, epsilon, spectral_gap, implied_dimension]
+  description: "Diffusion map (Coifman-Lafon, automatic bandwidth) fitted on up to 2000 training rows with Nystrom extension; good for pseudotime-like continuous structure. The geometry depends on the diffusion time t."
+- id: viz_rank
+  module: bioagent.tools.dr
+  stage: evaluate
+  heritage: dr
+  goals: {structure_discovery: primary}
+  tasks: [representation_benchmark]
+  inputs:
+    candidates: {types: [viz2d], variadic: true}
+    reference: {types: [embedding, matrix]}
+    color: {types: [labels], optional: true}
+  outputs: {}
+  params:
+    k: {default: 15, type: int, doc: "neighbourhood size for trustworthiness / continuity / kNN preservation"}
+    max_points: {default: 3000, type: int, doc: "seeded subsample scored (metrics are O(n^2))"}
+  transductive: true
+  timeout_s: 600
+  evaluates: [trustworthiness, continuity, knn_preservation, distance_spearman]
+  description: "Ranks 2-D layouts by how faithfully they keep the reference embedding's structure (trustworthiness, continuity, kNN overlap, Spearman distance correlation) and draws them side by side. Optional color labels are display-only and never enter the metrics."
+- id: viz_plot
+  module: bioagent.tools.dr
+  stage: describe
+  heritage: dr
+  goals: {structure_discovery: supporting}
+  tasks: [representation_benchmark, clustering]
+  inputs:
+    viz2d: {types: [viz2d]}
+    color: {types: [labels], optional: true}
+    scores: {types: [scores], optional: true}
+  outputs: {}
+  params:
+    title: {default: "", type: str, doc: "figure title (default: layout method)"}
+  transductive: true
+  timeout_s: 120
+  evaluates: [n_points]
+  description: "Scatter plot of a 2-D layout, coloured by labels (legend outside the axes) and/or by scores (colorbar); one panel per colouring. Display only."
