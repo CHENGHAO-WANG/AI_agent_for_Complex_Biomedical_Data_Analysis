@@ -1,0 +1,1824 @@
+{
+  "augment_ablation": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "delta_macro_f1_mean": 0.0,
+      "delta_macro_f1_sd": 0.0,
+      "delta_minority_f1_mean": 0.0,
+      "delta_minority_f1_sd": 0.0,
+      "val_macro_f1_augmented_mean": 1.0,
+      "val_macro_f1_class_weighted": 1.0,
+      "val_macro_f1_real": 1.0,
+      "val_minority_f1_real": 1.0
+    },
+    "outputs": {
+      "table": {
+        "shape": [
+          1,
+          9
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 2.4,
+    "status": "verified",
+    "wall_seconds": 5.7
+  },
+  "barlow_fusion": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 5,
+      "final_train_loss": 22.0318,
+      "final_val_loss": 17.3942,
+      "seconds": 0.4,
+      "stopped_by_budget": false,
+      "val_pair_cosine": 0.5537
+    },
+    "outputs": {
+      "embedding": {
+        "method": "barlow_fusion",
+        "modalities": [
+          "m1",
+          "m2"
+        ],
+        "shape": [
+          600,
+          64
+        ],
+        "type": "embedding"
+      },
+      "paired_embedding": {
+        "method": "barlow_fusion",
+        "modalities": [
+          "m1",
+          "m2"
+        ],
+        "shape": [
+          [
+            600,
+            64
+          ],
+          [
+            600,
+            64
+          ]
+        ],
+        "type": "paired_embedding"
+      }
+    },
+    "seconds": 2.1,
+    "status": "verified",
+    "wall_seconds": 5.5
+  },
+  "byol": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 5,
+      "final_train_loss": -0.2879,
+      "final_val_loss": -0.2492,
+      "seconds": 0.4,
+      "stopped_by_budget": false
+    },
+    "outputs": {
+      "embedding": {
+        "method": "byol",
+        "modality": "m1",
+        "shape": [
+          600,
+          32
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 2.2,
+    "status": "verified",
+    "wall_seconds": 5.6
+  },
+  "cca_align": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "canon_corr_1": 0.9971,
+      "canon_corr_mean": 0.9922,
+      "d": 16
+    },
+    "outputs": {
+      "paired_embedding": {
+        "method": "CCA (d=16, reg=0.1) on frozen biomedclip",
+        "modalities": [
+          "image",
+          "text"
+        ],
+        "shape": [
+          [
+            100,
+            16
+          ],
+          [
+            100,
+            16
+          ]
+        ],
+        "type": "paired_embedding"
+      }
+    },
+    "seconds": 10.4,
+    "status": "verified",
+    "wall_seconds": 14.1
+  },
+  "classify": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "n_classes": 3,
+      "n_train": 479,
+      "test_accuracy": 1.0,
+      "test_balanced_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "val_accuracy": 1.0,
+      "val_balanced_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    "outputs": {
+      "labels": {
+        "kind": "predicted",
+        "method": "logreg classifier",
+        "shape": [
+          600
+        ],
+        "type": "labels"
+      },
+      "table": {
+        "shape": [
+          3,
+          6
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 1.9,
+    "status": "verified",
+    "wall_seconds": 5.3
+  },
+  "classify_compare": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {},
+    "outputs": {},
+    "seconds": 1.3,
+    "status": "verified",
+    "wall_seconds": 4.6
+  },
+  "clip_encode": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "from_cache": 0,
+      "image_dim": 512,
+      "matched_cosine_train": 0.4578,
+      "n": 100,
+      "text_dim": 512
+    },
+    "outputs": {
+      "image": {
+        "method": "frozen biomedclip",
+        "modality": "image",
+        "shape": [
+          100,
+          512
+        ],
+        "type": "embedding"
+      },
+      "paired_embedding": {
+        "method": "frozen biomedclip",
+        "modalities": [
+          "image",
+          "text"
+        ],
+        "shape": [
+          [
+            100,
+            512
+          ],
+          [
+            100,
+            512
+          ]
+        ],
+        "type": "paired_embedding"
+      },
+      "text": {
+        "method": "frozen biomedclip",
+        "modality": "text",
+        "shape": [
+          100,
+          512
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 9.9,
+    "status": "verified",
+    "wall_seconds": 13.5
+  },
+  "clip_fusion": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 5,
+      "final_train_loss": 3.931,
+      "final_val_loss": 3.1542,
+      "seconds": 0.4,
+      "stopped_by_budget": false,
+      "val_pair_cosine": 0.44
+    },
+    "outputs": {
+      "embedding": {
+        "method": "clip_fusion",
+        "modalities": [
+          "m1",
+          "m2"
+        ],
+        "shape": [
+          600,
+          64
+        ],
+        "type": "embedding"
+      },
+      "paired_embedding": {
+        "method": "clip_fusion",
+        "modalities": [
+          "m1",
+          "m2"
+        ],
+        "shape": [
+          [
+            600,
+            64
+          ],
+          [
+            600,
+            64
+          ]
+        ],
+        "type": "paired_embedding"
+      }
+    },
+    "seconds": 2.1,
+    "status": "verified",
+    "wall_seconds": 5.5
+  },
+  "cluster_topic_agreement": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "ari": 0.2213,
+      "n_a": 8,
+      "n_b": 4,
+      "n_compared": 88,
+      "nmi": 0.3727
+    },
+    "outputs": {
+      "table": {
+        "shape": [
+          8,
+          5
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 17.5,
+    "status": "verified",
+    "wall_seconds": 21.6
+  },
+  "clvm": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "d": 5,
+      "epochs_run": 50,
+      "final_train_loss": 86.6183,
+      "n_background": 232,
+      "n_foreground": 247,
+      "seconds": 2.0171,
+      "sigma2": 3.2052,
+      "stopped_by_budget": false
+    },
+    "outputs": {
+      "embedding": {
+        "method": "clvm",
+        "modality": "m1",
+        "shape": [
+          600,
+          5
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 2.2,
+    "status": "verified",
+    "wall_seconds": 5.6
+  },
+  "concat_fusion": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "explained_variance_ratio_sum": 0.7224,
+      "n_blocks": 2,
+      "n_comps": 20
+    },
+    "outputs": {
+      "embedding": {
+        "method": "concat_pca",
+        "modalities": [
+          "rna",
+          "atac"
+        ],
+        "shape": [
+          500,
+          20
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 6.1,
+    "status": "verified",
+    "wall_seconds": 9.6
+  },
+  "contrastive_align": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "best_epoch": 0,
+      "d": 512,
+      "epochs_run": 5,
+      "stopped_by_deadline": 0,
+      "train_loss_last": 0.0264,
+      "val_loss_best": 0.0694,
+      "val_loss_init": 0.0694
+    },
+    "outputs": {
+      "paired_embedding": {
+        "method": "contrastive heads (InfoNCE, d=512, init identity (frozen embedding)) on frozen biomedclip",
+        "modalities": [
+          "image",
+          "text"
+        ],
+        "shape": [
+          [
+            100,
+            512
+          ],
+          [
+            100,
+            512
+          ]
+        ],
+        "type": "paired_embedding"
+      }
+    },
+    "seconds": 9.9,
+    "status": "verified",
+    "wall_seconds": 13.6
+  },
+  "cpca": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "d": 5,
+      "n_background": 232,
+      "n_foreground": 247,
+      "top_eigenvalue": 64.6132
+    },
+    "outputs": {
+      "embedding": {
+        "method": "cpca",
+        "modality": "m1",
+        "shape": [
+          600,
+          5
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 0.1,
+    "status": "verified",
+    "wall_seconds": 3.3
+  },
+  "cvae_encode": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "active_latent_dims": 10,
+      "best_holdout_neg_elbo": 49.624,
+      "epochs_run": 5,
+      "latent_dim": 10
+    },
+    "outputs": {
+      "embedding": {
+        "method": "vae",
+        "modality": "m1",
+        "shape": [
+          600,
+          10
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 2.1,
+    "status": "verified",
+    "wall_seconds": 5.4
+  },
+  "dcca": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 5,
+      "final_train_loss": -7.8473,
+      "final_val_loss": -10.2085,
+      "mean_canonical_corr_train": 0.2839,
+      "seconds": 0.4,
+      "stopped_by_budget": false,
+      "val_pair_cosine": 0.1988
+    },
+    "outputs": {
+      "embedding": {
+        "method": "dcca",
+        "modalities": [
+          "m1",
+          "m2"
+        ],
+        "shape": [
+          600,
+          20
+        ],
+        "type": "embedding"
+      },
+      "paired_embedding": {
+        "method": "dcca",
+        "modalities": [
+          "m1",
+          "m2"
+        ],
+        "shape": [
+          [
+            600,
+            20
+          ],
+          [
+            600,
+            20
+          ]
+        ],
+        "type": "paired_embedding"
+      }
+    },
+    "seconds": 2.1,
+    "status": "verified",
+    "wall_seconds": 5.5
+  },
+  "diffusion_map": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "epsilon": 541.0606,
+      "implied_dimension": 5.2494,
+      "n_fit": 479,
+      "seconds": 0.3155,
+      "spectral_gap": 0.0806
+    },
+    "outputs": {
+      "viz2d": {
+        "method": "diffusion_map",
+        "modality": "m1",
+        "shape": [
+          600,
+          2
+        ],
+        "type": "viz2d"
+      }
+    },
+    "seconds": 1.5,
+    "status": "verified",
+    "wall_seconds": 4.8
+  },
+  "flow_score": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "best_holdout_nll": 48.184,
+      "epochs_run": 5,
+      "score_median_heldout": 46.9274,
+      "score_median_train": 46.1378,
+      "stress_auroc": 0.9767,
+      "stress_n_injected": 5,
+      "train_vs_heldout_auroc": 0.5408
+    },
+    "outputs": {
+      "scores": {
+        "method": "flow",
+        "modality": "m1",
+        "shape": [
+          600
+        ],
+        "type": "scores"
+      }
+    },
+    "seconds": 4.2,
+    "status": "verified",
+    "wall_seconds": 7.7
+  },
+  "gat": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 20,
+      "final_train_loss": 2.1171,
+      "n_edges": 13280,
+      "seconds": 3.4653,
+      "stopped_by_budget": false
+    },
+    "outputs": {
+      "embedding": {
+        "method": "gat",
+        "modality": "m1",
+        "shape": [
+          600,
+          32
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 3.6,
+    "status": "verified",
+    "wall_seconds": 7.1
+  },
+  "gcn": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 20,
+      "final_train_loss": 2.1296,
+      "n_edges": 13280,
+      "seconds": 3.4656,
+      "stopped_by_budget": false
+    },
+    "outputs": {
+      "embedding": {
+        "method": "gcn",
+        "modality": "m1",
+        "shape": [
+          600,
+          32
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 3.6,
+    "status": "verified",
+    "wall_seconds": 7.0
+  },
+  "gplvm_encode": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "epochs_run": 3,
+      "final_neg_elbo_per_point": 77.0114,
+      "latent_dim": 5,
+      "points_used": 479
+    },
+    "outputs": {
+      "embedding": {
+        "method": "gplvm",
+        "modality": "m1",
+        "shape": [
+          600,
+          5
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 4.3,
+    "status": "verified",
+    "wall_seconds": 7.8
+  },
+  "graph_compare": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {},
+    "outputs": {},
+    "seconds": 12.1,
+    "status": "verified",
+    "wall_seconds": 15.7
+  },
+  "isomap": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "n_fit": 479,
+      "reconstruction_error": 108.8608,
+      "seconds": 0.0444
+    },
+    "outputs": {
+      "viz2d": {
+        "method": "isomap",
+        "modality": null,
+        "shape": [
+          600,
+          2
+        ],
+        "type": "viz2d"
+      }
+    },
+    "seconds": 1.4,
+    "status": "verified",
+    "wall_seconds": 4.6
+  },
+  "kernel_pca": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "gamma": 0.0003,
+      "n_fit": 479,
+      "seconds": 0.036,
+      "top_eigenvalue_share": 0.6404
+    },
+    "outputs": {
+      "embedding": {
+        "method": "kernel_pca",
+        "modality": "m1",
+        "shape": [
+          600,
+          5
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 1.3,
+    "status": "verified",
+    "wall_seconds": 4.5
+  },
+  "knn_graph": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "k": 15,
+      "mean_degree": 21.06
+    },
+    "outputs": {
+      "graph": {
+        "method": "knn",
+        "shape": [
+          600,
+          600
+        ],
+        "type": "graph"
+      }
+    },
+    "seconds": 7.6,
+    "status": "verified",
+    "wall_seconds": 10.9
+  },
+  "knn_score": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "k": 10,
+      "score_median_heldout": 4.2051,
+      "score_median_train": 4.1901,
+      "stress_auroc": 1.0,
+      "stress_n_injected": 5,
+      "train_vs_heldout_auroc": 0.4955
+    },
+    "outputs": {
+      "scores": {
+        "method": "knn",
+        "modality": "m1",
+        "shape": [
+          600
+        ],
+        "type": "scores"
+      }
+    },
+    "seconds": 2.0,
+    "status": "verified",
+    "wall_seconds": 5.2
+  },
+  "label_audit": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "abstention_rate": 0.0,
+      "ari": 0.4936,
+      "n_matched": 500,
+      "n_unmatched": 0,
+      "nmi": 0.6699
+    },
+    "outputs": {},
+    "seconds": 10.9,
+    "status": "verified",
+    "wall_seconds": 14.6
+  },
+  "laplacian_eigenmaps": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "first_eigenvalue": 0.9877,
+      "n_fit": 479,
+      "seconds": 0.017
+    },
+    "outputs": {
+      "embedding": {
+        "method": "laplacian_eigenmaps",
+        "modality": null,
+        "shape": [
+          600,
+          3
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 1.4,
+    "status": "verified",
+    "wall_seconds": 4.6
+  },
+  "leiden": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "largest_cluster_frac": 0.3717,
+      "n_clusters": 3,
+      "smallest_cluster": 188
+    },
+    "outputs": {
+      "labels": {
+        "kind": "cluster",
+        "method": "leiden",
+        "shape": [
+          600
+        ],
+        "type": "labels"
+      }
+    },
+    "seconds": 7.6,
+    "status": "verified",
+    "wall_seconds": 11.0
+  },
+  "mae": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 5,
+      "final_train_loss": 0.9093,
+      "final_val_loss": 0.9074,
+      "seconds": 0.3,
+      "stopped_by_budget": false
+    },
+    "outputs": {
+      "embedding": {
+        "method": "mae",
+        "modality": "m1",
+        "shape": [
+          600,
+          32
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 2.0,
+    "status": "verified",
+    "wall_seconds": 5.4
+  },
+  "marker_annotation": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "abstention_rate": 0.03,
+      "frac_cells_finest_level": 0.772,
+      "n_types_assigned": 7
+    },
+    "outputs": {
+      "labels": {
+        "kind": "annotation",
+        "method": "marker_panel",
+        "shape": [
+          500
+        ],
+        "type": "labels"
+      },
+      "table": {
+        "shape": [
+          11,
+          7
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 10.6,
+    "status": "verified",
+    "wall_seconds": 14.1
+  },
+  "markers": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "median_n_sig_markers": 142.0,
+      "n_features_tested": 13640,
+      "n_groups": 11
+    },
+    "outputs": {
+      "table": {
+        "modality": "rna",
+        "shape": [
+          110,
+          7
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 11.5,
+    "status": "verified",
+    "wall_seconds": 14.9
+  },
+  "mds": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "kruskal_stress": 0.1674,
+      "seconds": 0.3438
+    },
+    "outputs": {
+      "viz2d": {
+        "method": "mds",
+        "modality": "m1",
+        "shape": [
+          600,
+          2
+        ],
+        "type": "viz2d"
+      }
+    },
+    "seconds": 1.5,
+    "status": "verified",
+    "wall_seconds": 4.5
+  },
+  "moco": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 5,
+      "final_train_loss": 6.6277,
+      "final_val_loss": 5.6541,
+      "seconds": 0.3,
+      "stopped_by_budget": false
+    },
+    "outputs": {
+      "embedding": {
+        "method": "moco",
+        "modality": "m1",
+        "shape": [
+          600,
+          32
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 2.0,
+    "status": "verified",
+    "wall_seconds": 5.1
+  },
+  "mvae_fusion": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 5,
+      "final_train_loss": 114.8885,
+      "final_val_loss": 103.3749,
+      "seconds": 0.5,
+      "stopped_by_budget": false
+    },
+    "outputs": {
+      "embedding": {
+        "method": "mvae_fusion",
+        "modalities": [
+          "m1",
+          "m2"
+        ],
+        "shape": [
+          600,
+          20
+        ],
+        "type": "embedding"
+      },
+      "paired_embedding": {
+        "method": "mvae_fusion",
+        "modalities": [
+          "m1",
+          "m2"
+        ],
+        "shape": [
+          [
+            600,
+            20
+          ],
+          [
+            600,
+            20
+          ]
+        ],
+        "type": "paired_embedding"
+      }
+    },
+    "seconds": 2.1,
+    "status": "verified",
+    "wall_seconds": 5.2
+  },
+  "nca": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "d": 5,
+      "n_train_labelled": 479
+    },
+    "outputs": {
+      "embedding": {
+        "method": "nca",
+        "modality": "m1",
+        "shape": [
+          600,
+          5
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 1.3,
+    "status": "verified",
+    "wall_seconds": 4.2
+  },
+  "near_duplicates": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "test_near_dup_frac": 0.0,
+      "test_near_dup_n": 0,
+      "test_nn_cosine_median": 0.7472,
+      "threshold": 0.95,
+      "val_exact_dup_captions": 0,
+      "val_near_dup_frac": 0.0,
+      "val_near_dup_n": 0,
+      "val_nn_cosine_median": 0.6938
+    },
+    "outputs": {
+      "table": {
+        "shape": [
+          0,
+          5
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 9.2,
+    "status": "verified",
+    "wall_seconds": 12.6
+  },
+  "normalize_hvg": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "n_genes_input": 36601,
+      "n_hvg": 1000
+    },
+    "outputs": {
+      "matrix": {
+        "modality": "rna",
+        "shape": [
+          500,
+          1000
+        ],
+        "type": "matrix"
+      }
+    },
+    "seconds": 4.8,
+    "status": "verified",
+    "wall_seconds": 8.0
+  },
+  "pacmap": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "n_neighbors": 10,
+      "seconds": 0.2055
+    },
+    "outputs": {
+      "viz2d": {
+        "method": "pacmap",
+        "modality": "rna",
+        "shape": [
+          500,
+          2
+        ],
+        "type": "viz2d"
+      }
+    },
+    "seconds": 2.0,
+    "status": "verified",
+    "wall_seconds": 5.2
+  },
+  "pair_discordance": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "stress_auroc": 1.0,
+      "stress_n_swapped": 4,
+      "test_score_mean": 0.5491,
+      "train_score_mean": 0.5422,
+      "val_score_mean": 0.5656
+    },
+    "outputs": {
+      "scores": {
+        "method": "pair discordance (cosine)",
+        "shape": [
+          100
+        ],
+        "type": "scores"
+      },
+      "table": {
+        "shape": [
+          20,
+          3
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 10.9,
+    "status": "verified",
+    "wall_seconds": 14.5
+  },
+  "pca": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "explained_variance_ratio_sum": 0.3811,
+      "n_comps": 20
+    },
+    "outputs": {
+      "embedding": {
+        "method": "pca",
+        "modality": "rna",
+        "shape": [
+          500,
+          20
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 5.1,
+    "status": "verified",
+    "wall_seconds": 8.4
+  },
+  "pcpca": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "d": 5,
+      "n_background": 232,
+      "n_foreground": 247,
+      "sigma2": 7.9928
+    },
+    "outputs": {
+      "embedding": {
+        "method": "pcpca",
+        "modality": "m1",
+        "shape": [
+          600,
+          5
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 0.1,
+    "status": "verified",
+    "wall_seconds": 3.1
+  },
+  "peak_gene_links": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "frac_positive_among_sig": 0.0,
+      "median_r_sig": 0.0,
+      "median_r_tested": 0.1638,
+      "n_genes_tested": 40,
+      "n_metacells": 24,
+      "n_pairs_tested": 911,
+      "n_significant": 0,
+      "null_median_r": -0.0142
+    },
+    "outputs": {
+      "table": {
+        "shape": [
+          911,
+          7
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 5.9,
+    "status": "verified",
+    "wall_seconds": 9.2
+  },
+  "phate": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "diffusion_t": 14,
+      "seconds": 3.209
+    },
+    "outputs": {
+      "viz2d": {
+        "method": "phate",
+        "modality": "m1",
+        "shape": [
+          600,
+          2
+        ],
+        "type": "viz2d"
+      }
+    },
+    "seconds": 6.0,
+    "status": "verified",
+    "wall_seconds": 9.3
+  },
+  "pls": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "d": 5,
+      "n_train_labelled": 479
+    },
+    "outputs": {
+      "embedding": {
+        "method": "pls",
+        "modality": "m1",
+        "shape": [
+          600,
+          5
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 1.1,
+    "status": "verified",
+    "wall_seconds": 4.1
+  },
+  "ppca_encode": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "explained_variance_ratio": 0.7449,
+      "n_components": 5,
+      "noise_variance": 0.2915
+    },
+    "outputs": {
+      "embedding": {
+        "method": "ppca",
+        "modality": "m1",
+        "shape": [
+          600,
+          5
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 0.1,
+    "status": "verified",
+    "wall_seconds": 3.1
+  },
+  "ppca_score": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "explained_variance_ratio": 0.8261,
+      "n_components": 10,
+      "score_median_heldout": 35.8304,
+      "score_median_train": 36.1433,
+      "stress_auroc": 1.0,
+      "stress_n_injected": 5,
+      "train_vs_heldout_auroc": 0.5124
+    },
+    "outputs": {
+      "scores": {
+        "method": "ppca",
+        "modality": "m1",
+        "shape": [
+          600
+        ],
+        "type": "scores"
+      }
+    },
+    "seconds": 1.8,
+    "status": "verified",
+    "wall_seconds": 4.8
+  },
+  "qc_metrics": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "frac_outliers": 0.0,
+      "median_mito_frac": 0.0954,
+      "median_n_features": 1795.0,
+      "median_total_counts": 3690.5,
+      "n_outliers": 0
+    },
+    "outputs": {
+      "scores": {
+        "modality": "rna",
+        "shape": [
+          500
+        ],
+        "type": "scores"
+      },
+      "table": {
+        "shape": [
+          500,
+          6
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 0.9,
+    "status": "verified",
+    "wall_seconds": 3.9
+  },
+  "retrieval_compare": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "n_pairs": 20,
+      "random_r1": 0.05,
+      "random_r10": 0.5,
+      "random_r5": 0.25
+    },
+    "outputs": {},
+    "seconds": 9.6,
+    "status": "verified",
+    "wall_seconds": 13.1
+  },
+  "retrieval_test": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "i2t_r1": 0.95,
+      "i2t_r10": 1.0,
+      "i2t_r5": 1.0,
+      "mean_r10": 1.0,
+      "median_rank": 1.0,
+      "t2i_r1": 0.9,
+      "t2i_r10": 1.0,
+      "t2i_r5": 1.0
+    },
+    "outputs": {
+      "table": {
+        "shape": [
+          5,
+          5
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 9.8,
+    "status": "verified",
+    "wall_seconds": 13.3
+  },
+  "save": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "d": 5,
+      "n_train_labelled": 479
+    },
+    "outputs": {
+      "embedding": {
+        "method": "save",
+        "modality": "m1",
+        "shape": [
+          600,
+          5
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 0.1,
+    "status": "verified",
+    "wall_seconds": 3.1
+  },
+  "scanvi_transfer": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "n_classes_train": 18,
+      "n_hvg": 500,
+      "test_accuracy": 0.3333,
+      "test_macro_f1": 0.1251,
+      "train_accuracy": 0.4832,
+      "val_accuracy": 0.4677,
+      "val_macro_f1": 0.285
+    },
+    "outputs": {
+      "embedding": {
+        "method": "scanvi",
+        "modality": "rna",
+        "shape": [
+          500,
+          10
+        ],
+        "type": "embedding"
+      },
+      "labels": {
+        "kind": "predicted",
+        "method": "scanvi",
+        "modality": "rna",
+        "shape": [
+          500
+        ],
+        "type": "labels"
+      }
+    },
+    "seconds": 8.4,
+    "status": "verified",
+    "wall_seconds": 12.0
+  },
+  "scvi_encode": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "elbo_validation_final": 922.7834,
+      "epochs_run": 5,
+      "n_hvg": 500,
+      "n_latent": 10,
+      "recon_nll_library_spearman": 0.9761
+    },
+    "outputs": {
+      "embedding": {
+        "method": "scvi",
+        "modality": "rna",
+        "shape": [
+          500,
+          10
+        ],
+        "type": "embedding"
+      },
+      "scores": {
+        "method": "scvi",
+        "modality": "rna",
+        "shape": [
+          500
+        ],
+        "type": "scores"
+      }
+    },
+    "seconds": 7.7,
+    "status": "verified",
+    "wall_seconds": 11.2
+  },
+  "scvi_score": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "elbo_validation_final": 922.7834,
+      "epochs_run": 5,
+      "n_hvg": 500,
+      "score_median_heldout": 973.9445,
+      "score_median_train": 981.8126,
+      "stress_auroc": 0.7569,
+      "stress_n_injected": 5,
+      "train_vs_heldout_auroc": 0.5133
+    },
+    "outputs": {
+      "scores": {
+        "method": "scvi",
+        "modality": "rna",
+        "shape": [
+          500
+        ],
+        "type": "scores"
+      }
+    },
+    "seconds": 7.9,
+    "status": "verified",
+    "wall_seconds": 11.5
+  },
+  "simclr": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 5,
+      "final_train_loss": 3.5105,
+      "final_val_loss": 2.7408,
+      "seconds": 0.4,
+      "stopped_by_budget": false
+    },
+    "outputs": {
+      "embedding": {
+        "method": "simclr",
+        "modality": "m1",
+        "shape": [
+          600,
+          32
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 2.0,
+    "status": "verified",
+    "wall_seconds": 5.2
+  },
+  "simsiam": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 5,
+      "final_train_loss": -0.3026,
+      "final_val_loss": -0.3137,
+      "seconds": 0.4,
+      "stopped_by_budget": false
+    },
+    "outputs": {
+      "embedding": {
+        "method": "simsiam",
+        "modality": "m1",
+        "shape": [
+          600,
+          32
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 2.0,
+    "status": "verified",
+    "wall_seconds": 5.3
+  },
+  "sir": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "d": 2,
+      "n_train_labelled": 479
+    },
+    "outputs": {
+      "embedding": {
+        "method": "sir",
+        "modality": "m1",
+        "shape": [
+          600,
+          2
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 0.1,
+    "status": "verified",
+    "wall_seconds": 3.1
+  },
+  "spca": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "d": 5,
+      "explained_variance_ratio_sum": 0.8216,
+      "n_features_kept": 40,
+      "n_train_labelled": 479
+    },
+    "outputs": {
+      "embedding": {
+        "method": "spca",
+        "modality": "m1",
+        "shape": [
+          600,
+          5
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 1.2,
+    "status": "verified",
+    "wall_seconds": 4.2
+  },
+  "synthesize": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "c2st_auroc": 0.7556,
+      "coverage": 0.0,
+      "dcr_ratio": 1.625,
+      "density": 0.0,
+      "mmd": 0.0206,
+      "mmd_real_reference": -0.0054,
+      "precision": 0.0,
+      "recall": 1.0
+    },
+    "outputs": {
+      "table": {
+        "shape": [
+          2,
+          7
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 4.1,
+    "status": "verified",
+    "wall_seconds": 7.4
+  },
+  "term_enrichment": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "median_terms_abs_z_gt3": 1.5,
+      "n_groups": 8,
+      "vocabulary": 208
+    },
+    "outputs": {
+      "table": {
+        "shape": [
+          80,
+          7
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 16.5,
+    "status": "verified",
+    "wall_seconds": 20.3
+  },
+  "tfidf_lsi": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "depth_r_comp1": 0.9505,
+      "depth_r_comp2": 0.2402,
+      "depth_r_comp3": 0.1653,
+      "dropped_comp1": 1,
+      "n_comps": 19,
+      "n_peaks_used": 50000
+    },
+    "outputs": {
+      "embedding": {
+        "method": "tfidf_lsi",
+        "modality": "atac",
+        "shape": [
+          500,
+          19
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 1.9,
+    "status": "verified",
+    "wall_seconds": 4.9
+  },
+  "topic_model": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "largest_topic_frac": 0.375,
+      "n_topics": 4,
+      "reconstruction_error": 6.5587,
+      "reconstruction_error_rel": 0.8687,
+      "smallest_topic_frac": 0.1477,
+      "unassigned_frac": 0.12,
+      "vocabulary": 101
+    },
+    "outputs": {
+      "labels": {
+        "kind": "cluster",
+        "method": "NMF topics (k=4)",
+        "shape": [
+          100
+        ],
+        "type": "labels"
+      },
+      "table": {
+        "shape": [
+          4,
+          3
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 1.2,
+    "status": "verified",
+    "wall_seconds": 4.2
+  },
+  "tsne": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "kl_divergence": 1.2212,
+      "perplexity": 30.0,
+      "seconds": 1.3659
+    },
+    "outputs": {
+      "viz2d": {
+        "method": "tsne",
+        "modality": "m1",
+        "shape": [
+          600,
+          2
+        ],
+        "type": "viz2d"
+      }
+    },
+    "seconds": 2.6,
+    "status": "verified",
+    "wall_seconds": 5.7
+  },
+  "umap": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "n_neighbors": 15,
+      "seconds": 9.2064
+    },
+    "outputs": {
+      "viz2d": {
+        "method": "umap",
+        "modality": "rna",
+        "shape": [
+          500,
+          2
+        ],
+        "type": "viz2d"
+      }
+    },
+    "seconds": 11.6,
+    "status": "verified",
+    "wall_seconds": 14.9
+  },
+  "vae_score": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "best_holdout_neg_elbo": 49.624,
+      "epochs_run": 5,
+      "score_median_heldout": 48.6345,
+      "score_median_train": 48.7824,
+      "stress_auroc": 1.0,
+      "stress_n_injected": 5,
+      "train_vs_heldout_auroc": 0.4948
+    },
+    "outputs": {
+      "scores": {
+        "method": "vae",
+        "modality": "m1",
+        "shape": [
+          600
+        ],
+        "type": "scores"
+      }
+    },
+    "seconds": 3.7,
+    "status": "verified",
+    "wall_seconds": 7.0
+  },
+  "vicreg_fusion": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "early_stopped": false,
+      "epochs_run": 5,
+      "final_train_loss": 35.1026,
+      "final_val_loss": 37.2253,
+      "seconds": 0.4,
+      "stopped_by_budget": false,
+      "val_pair_cosine": 0.6158
+    },
+    "outputs": {
+      "embedding": {
+        "method": "vicreg_fusion",
+        "modalities": [
+          "m1",
+          "m2"
+        ],
+        "shape": [
+          600,
+          64
+        ],
+        "type": "embedding"
+      },
+      "paired_embedding": {
+        "method": "vicreg_fusion",
+        "modalities": [
+          "m1",
+          "m2"
+        ],
+        "shape": [
+          [
+            600,
+            64
+          ],
+          [
+            600,
+            64
+          ]
+        ],
+        "type": "paired_embedding"
+      }
+    },
+    "seconds": 2.1,
+    "status": "verified",
+    "wall_seconds": 5.2
+  },
+  "view": {
+    "data": "roco",
+    "date": "2026-11-30",
+    "metrics": {
+      "dim": 512
+    },
+    "outputs": {
+      "embedding": {
+        "method": "frozen biomedclip [a]",
+        "modality": "image",
+        "shape": [
+          100,
+          512
+        ],
+        "type": "embedding"
+      }
+    },
+    "seconds": 9.3,
+    "status": "verified",
+    "wall_seconds": 12.7
+  },
+  "viz_plot": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "n_label_levels": 3,
+      "n_points": 600
+    },
+    "outputs": {},
+    "seconds": 2.6,
+    "status": "verified",
+    "wall_seconds": 5.8
+  },
+  "viz_rank": {
+    "data": "synthetic",
+    "date": "2026-11-30",
+    "metrics": {
+      "k": 15,
+      "n_scored": 600,
+      "seconds": 0.1535
+    },
+    "outputs": {},
+    "seconds": 12.7,
+    "status": "verified",
+    "wall_seconds": 16.0
+  },
+  "wnn": {
+    "data": "pbmc",
+    "date": "2026-11-30",
+    "metrics": {
+      "frac_weight_a_gt_half": 0.654,
+      "mean_degree": 23.78,
+      "mean_weight_a": 0.5873
+    },
+    "outputs": {
+      "graph": {
+        "method": "wnn",
+        "modalities": [
+          "rna",
+          "atac"
+        ],
+        "shape": [
+          500,
+          500
+        ],
+        "type": "graph"
+      },
+      "table": {
+        "shape": [
+          500,
+          2
+        ],
+        "type": "table"
+      }
+    },
+    "seconds": 39.9,
+    "status": "verified",
+    "wall_seconds": 43.5
+  }
+}

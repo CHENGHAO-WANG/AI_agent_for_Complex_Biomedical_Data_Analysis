@@ -50,3 +50,17 @@ def leiden(ctx: ToolContext, inputs: dict, resolution: float = 1.0, **_) -> Tool
                                                                   "resolution": resolution})},
                       metrics={"n_clusters": int(len(vals)), "smallest_cluster": int(cnt.min()),
                                "largest_cluster_frac": round(float(cnt.max() / cnt.sum()), 4)})
+
+
+def _smoke_graph(ds, ctx):
+    from ..invoke import invoke
+
+    E = Artifact("embedding", np.asarray(ds.modalities["m1"].X, np.float32))
+    return {"graph": invoke("knn_graph", ctx, {"embedding": E}).outputs["graph"]}, {"resolution": 1.0}
+
+
+SMOKE = {
+    "knn_graph": {"data": "synthetic", "build": lambda ds, ctx: (
+        {"embedding": Artifact("embedding", np.asarray(ds.modalities["m1"].X, np.float32))}, {"k": 15})},
+    "leiden": {"data": "synthetic", "build": _smoke_graph},
+}
