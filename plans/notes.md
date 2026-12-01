@@ -89,5 +89,8 @@ named in the objective becomes a constraint on a step, not a goal.
 
 ## Status
 
-- Implemented: nothing yet beyond the repository skeleton (2026-11-30).
+- Implemented (2026-11-30): the whole loop above; 69 registered tools in 7 families, all passing the
+  2-minute smoke test; plugin skill and references; headless launcher; replay; tests. See
+  `docs/overview.md`.
+- Not ported: dr-agent's TriMap (needs a `--no-deps` install).
 - Open questions: none recorded.
