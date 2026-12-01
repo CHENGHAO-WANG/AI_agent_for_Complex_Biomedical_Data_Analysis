@@ -73,12 +73,49 @@ def comparison_ready(run: Run, c: dict) -> bool:
 
 # ================================================================ subprocess jobs
 
+def _pid_alive(pid: int) -> bool:
+    """Whether a process exists (Windows: OpenProcess + exit code; elsewhere: signal 0)."""
+    if os.name == "nt":
+        import ctypes
+
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x1000, False, int(pid))   # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return False
+        code = ctypes.c_ulong()
+        ok = k.GetExitCodeProcess(h, ctypes.byref(code))
+        k.CloseHandle(h)
+        return bool(ok) and code.value == 259          # STILL_ACTIVE
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except OSError:
+        return False
+
+
+def wait_for_orphan(run: Run, rec_name: str) -> dict | None:
+    """If a previous `execute` call was interrupted while a worker kept running (the worker is a
+    separate process and survives its parent on Windows), wait for that worker instead of starting
+    the same job twice. Returns the finished record, or None if there is nothing to wait for."""
+    rec = run.json(rec_name)
+    if not rec or rec.get("status") != "running" or not rec.get("pid") or not _pid_alive(rec["pid"]):
+        return None
+    deadline = rec.get("started_epoch", time.time()) + rec.get("timeout_s", 600) + 60
+    while _pid_alive(rec["pid"]) and time.time() < deadline:
+        time.sleep(2)
+        rec = run.json(rec_name) or rec
+    rec = run.json(rec_name) or rec
+    return rec if rec.get("status") != "running" else None
+
 def _run_job(run: Run, job_id: str, kind: str, timeout_s: float) -> dict:
     """Run one step/comparison job in a child process; synthesize a record if it dies."""
     cmd = [sys.executable, "-m", "bioagent._worker", str(run.path), kind, job_id, str(int(timeout_s))]
     t0 = time.time()
     rec_name = f"steps/{job_id}.json" if kind == "step" else f"steps/cmp__{job_id}.json"
-    env = {**os.environ, "PYTHONWARNINGS": "ignore", "TOKENIZERS_PARALLELISM": "false"}
+    prev = wait_for_orphan(run, rec_name)
+    if prev is not None and prev.get("status") == "ok":
+        return prev
+    env ={**os.environ, "PYTHONWARNINGS": "ignore", "TOKENIZERS_PARALLELISM": "false"}
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s + 60, env=env,
                               encoding="utf-8", errors="replace")

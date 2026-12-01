@@ -132,7 +132,8 @@ def main(argv=None) -> int:
     prev = run.json(rec_name) or {}
     if tool_id == "custom":
         base["attempts"] = prev.get("attempts", 0)
-    run.write(rec_name, {**base, "status": "running"})
+    run.write(rec_name, {**base, "status": "running", "pid": os.getpid(), "started_epoch": time.time(),
+                         "timeout_s": timeout})
     t0 = time.time()
     seed = int(run.info.get("seed", 0))
     seed_everything(seed)

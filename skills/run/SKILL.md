@@ -15,7 +15,7 @@ Call the toolkit as `BA <subcommand> ...`, where `BA` is the first that works:
 - `bioagent` when it is on PATH (headless launcher; check with `bioagent --help`);
 - `python -m uv run --project "${CLAUDE_PLUGIN_ROOT}" bioagent` otherwise (first call may build the environment).
 
-Every command prints JSON after `=== RESULT ===`; an `"error"` key means the step failed and says why. `execute` can exceed the Bash timeout: run it with `run_in_background: true` and continue when it completes.
+Every command prints JSON after `=== RESULT ===`; an `"error"` key means the step failed and says why. Run every command in the foreground — never with `run_in_background` and never end your turn while something is running: in a headless run nothing wakes you up again, and the analysis would stop half-done. `execute` can take longer than one Bash call: call it with the maximum timeout (600000 ms); if the call times out, simply call `BA execute --run <run_dir>` again — completed steps are kept and it resumes where it stopped. Repeat until it returns its JSON summary. Keep shell commands simple (one `BA` command per call, no pipes or redirections).
 
 ## Steps
 
@@ -29,7 +29,7 @@ Every command prints JSON after `=== RESULT ===`; an `"error"` key means the ste
 
 5. **Write and lock the plan.** Format: [reference/plan-schema.md](reference/plan-schema.md). Answer every high/medium challenge (`addressed` with the step that handles it, or `dismissed` with why), give every step a rationale (cite evidence keys such as `profile.modalities.atac.fraction_zero` or `challenge.high_sparsity__atac.value`), declare comparisons with baselines and margins, and pre-register criteria for each goal before seeing results. Write `<run_dir>/inputs/plan.json` and run `BA plan --run <run_dir> --file <run_dir>/inputs/plan.json`; fix and rerun until it succeeds. Then log the key planning decisions with `BA note --run <run_dir> --step planning --decision "..." --rationale "..." --evidence <keys>`. Done when the plan is locked.
 
-6. **Execute.** `BA execute --run <run_dir>` (background). Done when it returns: read `ran`, `failed` (with errors), `comparisons` (selected) and `criteria`.
+6. **Execute.** `BA execute --run <run_dir>` (foreground, timeout 600000; re-run if the call times out). Done when it returns: read `ran`, `failed` (with errors), `comparisons` (selected) and `criteria`.
 
 7. **Inspect results.** `BA show --run <run_dir> <step_id>` for metrics/tables/notes, `BA show --run <run_dir> cmp:<id>` for selections, `BA show --run <run_dir> criteria`. Look at the important figures (`<run_dir>/figures/*.png`) with the Read tool. Done when you can state, per goal, the finding, the numbers behind it, and whether its criteria passed.
 
