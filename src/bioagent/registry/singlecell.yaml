@@ -134,6 +134,8 @@
   module: bioagent.tools.singlecell
   stage: annotate
   heritage: new
+  caveats:
+    - "The bundled PBMC panel's NK markers were revised once during tool development after inspecting agreement with the GLUE reference labels of the 10x PBMC 10k dataset (cytotoxic T/MAIT cells were being called NK; accuracy 0.80 before the revision). Agreement of marker annotation with those labels is therefore not a fully independent estimate."
   goals: {prediction_annotation: primary, differential_characterization: supporting}
   tasks: [marker_annotation]
   inputs:

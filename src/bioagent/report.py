@@ -327,6 +327,9 @@ def render(run, narrative_file: str | None = None) -> Path:
         L += ["## 9. Conclusions\n", _bullets(nar["conclusions"]) + "\n",
               "## 10. Recommendations\n", _bullets(nar["recommendations"]) + "\n",
               "## 11. Limitations\n", _bullets(nar["limitations"]) + "\n"]
+    dev = sorted({c for s in plan["steps"] for c in recs.get(s["tool"], {}).get("caveats", [])})
+    if dev:
+        L += ["\n**Tool development caveats** (recorded in the tool registry):\n", _bullets(dev) + "\n"]
     notes = sorted({n for r in recs_steps.values() for n in r.get("notes", [])})
     if notes:
         L += ["\n**Caveats recorded by the tools:**\n", _bullets(notes) + "\n"]
