@@ -74,6 +74,19 @@ def test_plan_rejects_bad_wiring_and_unknown_goal(run_dir, tmp_path):
     assert "accepts ['graph']" in str(e.value) and "magic" in str(e.value)
 
 
+def test_plan_rejects_bool_higher_is_better(run_dir, tmp_path):
+    # a bare bool used to pass validation and crash execute in select_winner (ROCO run, 2026-11-30)
+    bad = _plan()
+    bad["comparisons"][0]["higher_is_better"] = True
+    with pytest.raises(PlanError) as e:
+        P.set_plan(Run(run_dir), _write(tmp_path, bad), strict_smoke=False)
+    assert "must map each metric" in str(e.value)
+    bad["comparisons"][0]["higher_is_better"] = {"other": True}
+    with pytest.raises(PlanError) as e:
+        P.set_plan(Run(run_dir), _write(tmp_path, bad), strict_smoke=False)
+    assert "no direction for ['n_clusters']" in str(e.value)
+
+
 def test_plan_rejects_label_evaluator_outside_prediction(run_dir, tmp_path):
     if "classify_compare" not in load_records():
         pytest.skip("prediction family not installed")

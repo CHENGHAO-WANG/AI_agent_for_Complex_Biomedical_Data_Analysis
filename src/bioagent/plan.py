@@ -257,6 +257,16 @@ def validate(plan: dict, ds, profile: dict, strict_smoke: bool = True) -> list[s
         if ev == "step_metrics":
             if not c.get("metrics") or not c.get("higher_is_better"):
                 err(f"comparison {cid}: step_metrics needs 'metrics' and 'higher_is_better'")
+            else:
+                # the runner reads a per-metric direction; a bare bool used to pass here and crash execute
+                hib = c["higher_is_better"]
+                if not isinstance(hib, dict) or not all(isinstance(v, bool) for v in hib.values()):
+                    err(f"comparison {cid}: higher_is_better must map each metric to true/false, "
+                        f"e.g. {{\"{c['metrics'][0]}\": true}}")
+                else:
+                    missing = [m for m in c["metrics"] if m not in hib]
+                    if missing:
+                        err(f"comparison {cid}: higher_is_better has no direction for {missing}")
             for nm, r in cands.items():
                 if r.startswith(("data:", "select:")):
                     err(f"comparison {cid}: step_metrics candidates must be step references ({nm}={r})")
