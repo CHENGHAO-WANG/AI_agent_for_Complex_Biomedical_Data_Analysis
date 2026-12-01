@@ -1,0 +1,8 @@
+*.pdf binary
+*.png binary
+*.jpg binary
+*.pkl binary
+*.npy binary
+*.npz binary
+*.h5 binary
+*.h5ad binary
