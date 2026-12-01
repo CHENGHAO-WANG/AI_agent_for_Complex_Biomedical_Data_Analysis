@@ -609,6 +609,11 @@ def marker_annotation(ctx: ToolContext, inputs: dict, panel: str = "pbmc", min_m
     n_leaf = int(sum(x not in parents for x in assigned))   # cells labelled at the finest panel level
     notes = [f"label-free annotation from the '{panel}' marker panel ({mode}-level mean scanpy score_genes; "
              f"tree descent stops at the coarser type when the sibling margin < {min_margin})"]
+    if panel == "pbmc":
+        notes.append("panel provenance: the bundled PBMC panel's NK markers were revised once during tool "
+                     "development after inspecting agreement with the GLUE reference labels of this 10x PBMC dataset "
+                     "(cytotoxic T/MAIT cells were being called NK); agreement of this annotation with those labels is "
+                     "therefore not a fully independent estimate")
     missing = [t["name"] for t in types if t["name"] not in used]
     if missing:
         notes.append(f"panel types skipped (< 2 marker genes present): {missing}")
